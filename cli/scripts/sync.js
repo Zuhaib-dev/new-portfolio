@@ -44,14 +44,21 @@ function portfolio() {
   const categories = fromSite('components/skills.tsx', 'skillCategories', ['title', ['skills', ['name']]]);
   const names = (file, name) => fromSite(file, name, 'name').map(item => item.name);
   const gear = 'app/gears/page.tsx';
+  // These two site links point to a Pages demo and an obsolete repo name.
+  // Only replace the known URLs so future site corrections take precedence.
+  const repository = new Map([
+    ['https://zuhaib-dev.github.io/Friend-circle', 'https://github.com/Zuhaib-dev/Friend-circle'],
+    ['https://github.com/Zuhaib-dev/DealDrop', 'https://github.com/Zuhaib-dev/pricetracker'],
+  ]);
   return {
     projects: projects.map(p => ({
       slug: p.slug,
       name: p.slug === 'roomify' ? 'Roomify' : p.title,
-      description: p.description,
+      // Keep changing usage figures out of the offline snapshot.
+      description: p.description.replace(/ Used by [\d,.]+K?\+? developers per week\.$/i, ''),
       stack: p.tags,
       url: p.demoUrl?.replace(/\/\/$/, '/'),
-      ...(p.githubUrl?.startsWith('https://github.com/') && { github: p.githubUrl }),
+      github: repository.get(p.githubUrl) || (p.githubUrl?.startsWith('https://github.com/') ? p.githubUrl : undefined),
       ...(p.npmUrl && { npm: p.npmUrl }),
       ...(p.quickstart && { quickstart: p.quickstart }),
     })),

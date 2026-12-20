@@ -1,5 +1,6 @@
 const site = require('../assets/portfolio.json');
 const pkg = require('../package.json');
+const { buildSearch } = require('./search');
 
 const web = pkg.homepage;
 const profile = {
@@ -26,7 +27,8 @@ const skills = {
   backend: [...site.skills['Backend & Databases'], 'PostgreSQL'],
   toolsAndAI: [...site.skills['Tools & Platforms'], 'OpenAI', 'LangChain', 'MCP'],
 };
-const resume = { page: web + '/resume', pdf: web + '/July_2026.pdf' };
+const deployment = 'https://zuhaib-dev.vercel.app';
+const resume = { page: web + '/resume', pdf: deployment + '/July_2026.pdf' };
 const developers = {
   portal: web + '/developers',
   mcp: web + '/api/mcp',
@@ -81,6 +83,22 @@ const overview = page('profile', profile.name + '  /  ' + profile.handle, [
   [profile.role, profile.bio], ['Location', profile.location], ['Work', profile.availability],
 ], [email, website, github, cv, source]);
 
+const featured = projects.filter(p => ['flourish-ui', 'traceora'].includes(p.slug));
+const recruiterData = {
+  profile, resume,
+  experience: data.experience.map(({ company, title, period }) => ({ company, title, period })),
+  projects: featured.map(p => ({ name: p.name, url: p.url || p.caseStudy })),
+};
+const recruiter = page('recruiter', profile.name, [
+  ['', 'I build web apps and developer tools with React, TypeScript and Node.js.'],
+  ['Experience', data.experience.map(job => join([job.period, job.company, job.title])).join('\n')],
+  ['Selected work', featured.map(p => p.name + '  /  ' + (p.slug === 'traceora'
+    ? 'Browser and backend events on a single timeline.'
+    : 'A library of animated React and WebGL components.')).join('\n')],
+], [link('Resume PDF', resume.pdf), email, github, ...recruiterData.projects.map(p => link(p.name, p.url))],
+  profile.role + '\n' + profile.location + '  ·  ' + profile.availability);
+recruiter.summary = 'Recruiter brief';
+
 const work = list('projects', 'Projects', projects.map(p => {
   const entry = page(p.slug, p.name, [
     ['', p.description], ['Built with', join(p.stack)],
@@ -90,6 +108,12 @@ const work = list('projects', 'Projects', projects.map(p => {
     ...(p.npm ? [link('npm', p.npm)] : []),
     link('Project page', p.caseStudy),
   ], '', join(p.stack.slice(0, 3)));
+  if (p.github || p.npm) {
+    entry.stats = {
+      ...page('stats', p.name + ' activity', [], entry.links.filter(l => ['Code', 'npm'].includes(l.label))),
+      live: true, project: p,
+    };
+  }
   if (p.quickstart) {
     entry.guide = page(p.slug + '-guide', p.name + ' quickstart', [
       ['', p.quickstart.intro],
@@ -161,27 +185,6 @@ const sections = [
   card,
 ];
 
-const entries = sections.flatMap(section => [
-  { entry: section, group: 'Menu' },
-  ...(section.items || []).map(entry => ({ entry, group: section.title })),
-]);
+const search = buildSearch(sections, recruiter, profile.name);
 
-function search(query) {
-  const text = query.toLowerCase().trim();
-  const words = text.split(/\s+/);
-  const results = [];
-  for (const { entry, group } of entries) {
-    const title = entry.title.toLowerCase();
-    const id = entry.id.toLowerCase();
-    const content = [group, id, title, entry.meta, ...(entry.blocks || []).flat(),
-      ...(entry.links || []).map(item => item.label)].join(' ').toLowerCase();
-    if (!words.every(word => content.includes(word))) continue;
-    // A named project should appear above a passing mention in the bio.
-    const rank = !text || title === text || id === text ? 0
-      : title.includes(text) ? 1 : group === 'Menu' ? 3 : 2;
-    results.push({ rank, entry: { ...entry, group } });
-  }
-  return results.sort((a, b) => a.rank - b.rank).map(result => result.entry);
-}
-
-module.exports = { data, sections, search, page, link, overview, work };
+module.exports = { data, sections, search, page, link, overview, work, recruiter, recruiterData, deployment };

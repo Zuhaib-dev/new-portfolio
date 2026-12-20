@@ -1,9 +1,9 @@
 const readline = require('node:readline');
-const { dimensions, theme } = require('./design');
+const { dimensions, theme, themes } = require('./design');
 const { createView, frame, searchView, help } = require('./screens');
 const { loadLive, livePage, unavailable } = require('./live');
 const { useLink } = require('./actions');
-const { sections } = require('./portfolio');
+const { recruiter } = require('./portfolio');
 
 function interactive(options, level, {
   input = process.stdin, output = process.stdout, load = loadLive, action = useLink,
@@ -13,7 +13,7 @@ function interactive(options, level, {
   const layout = () => dimensions(output.columns || 80, output.rows || 24);
   let motion = options.motion;
   let palette = options.theme;
-  let t = theme(palette === 'mono' ? 0 : level, palette === 'light');
+  let t = theme(level, palette);
   let status = '';
   let progress = 1;
   let focusProgress = 1;
@@ -53,7 +53,7 @@ function interactive(options, level, {
 
   function transition(kind = 'page') {
     clearInterval(animation);
-    const duration = { intro: 850, page: 180, focus: 135 }[kind];
+    const duration = { intro: 850, page: 180, focus: 135, timeline: 480, farewell: 850, secret: 400 }[kind];
     const animate = motion && (kind !== 'page' || history.length > 1);
     function paint(p) {
       progress = kind === 'focus' ? 1 : p;
@@ -67,6 +67,7 @@ function interactive(options, level, {
       const p = Math.min(1, (Date.now() - start) / duration);
       if (p === 1) clearInterval(animation);
       paint(p);
+      if (p === 1 && kind === 'farewell') stop();
     }, 34);
   }
 
@@ -86,7 +87,7 @@ function interactive(options, level, {
   }
 
   async function refresh(view) {
-    const section = sections.find(s => s.id === view.entry.id);
+    const section = view.source;
     if (view.loading) return;
     if (options.offline) {
       view.entry = unavailable(section, true);
@@ -99,7 +100,7 @@ function interactive(options, level, {
     draw();
     updateSpinner();
     try {
-      const value = await load(section.id, { signal: view.controller.signal });
+      const value = await load(section.id, { signal: view.controller.signal, project: section.project });
       view.entry = livePage(section, value);
     } catch {
       view.entry = unavailable(section);
@@ -115,8 +116,11 @@ function interactive(options, level, {
   function open(view) {
     history.push(view);
     updateSpinner();
-    if (view.entry.live) refresh(view);
-    transition();
+    if (view.entry.live) {
+      view.source = view.entry;
+      refresh(view);
+    }
+    transition(view.entry.id === 'experience' ? 'timeline' : view.entry.secret ? 'secret' : 'page');
   }
 
   function back() {
@@ -140,6 +144,32 @@ function interactive(options, level, {
     );
   }
 
+  function applyTheme(name) {
+    palette = name;
+    t = theme(level, name);
+    notify('Theme  /  ' + name);
+  }
+
+  function toggleMotion() {
+    motion = !motion;
+    updateSpinner();
+    notify('Motion ' + (motion ? 'on' : 'off'));
+  }
+
+  function select(view) {
+    const item = view.entry.items[view.index];
+    if (view.palette) {
+      history.pop();
+      if (item.theme) {
+        updateSpinner();
+        return applyTheme(item.theme);
+      }
+      if (item.toggleMotion) return toggleMotion();
+      if (item.guidePage) return open(createView(help));
+    }
+    open(createView(item, view.entry.title));
+  }
+
   function keypress(text, key = {}) {
     const view = current();
     const { entry } = view;
@@ -149,30 +179,30 @@ function interactive(options, level, {
     clearInterval(animation);
     progress = focusProgress = 1;
     status = '';
-    if (key.ctrl && (name === 'c' || name === 'd')) return stop();
+    if (stopped || entry.id === 'farewell' || (key.ctrl && (name === 'c' || name === 'd'))) return stop();
     const { size, height, cols } = layout();
     if (size < 16 || height < 8) return name === 'q' ? stop() : draw();
     if (name === 'escape' || (!searching && name === 'backspace')) return back();
+    if (key.ctrl && name === 'k') return view.palette ? back() : open(searchView('', true));
     if (searching && (name === 'backspace' || /^[ -~]$/.test(text || ''))) {
       const next = name === 'backspace' ? view.query.slice(0, -1) : (view.query + text).slice(0, 80);
-      history[history.length - 1] = searchView(next);
+      history[history.length - 1] = searchView(next, view.palette);
       return draw();
     }
     if (!searching) {
-      if (name === 'q') return stop();
+      if (name === 'q') {
+        if (!motion) return stop();
+        history.push(createView({ id: 'farewell' }));
+        updateSpinner();
+        return transition('farewell');
+      }
       if (text === '/') return open(searchView());
       if (text === '?') return entry === help ? back() : open(createView(help));
       if (name === 'space' && home) return transition('intro');
-      if (name === 'm') {
-        motion = !motion;
-        updateSpinner();
-        return notify('Motion ' + (motion ? 'on' : 'off'));
-      }
-      if (name === 't') {
-        palette = { dark: 'light', light: 'mono', mono: 'dark' }[palette];
-        t = theme(palette === 'mono' ? 0 : level, palette === 'light');
-        return notify('Theme  /  ' + palette);
-      }
+      if (name === 'r' && home) return open(createView(recruiter, 'Recruiter brief'));
+      if (name === 'm') return toggleMotion();
+      if (name === 't') return applyTheme(themes[(themes.indexOf(palette) + 1) % themes.length]);
+      if (entry.secret) return back();
     }
     const move = { up: -1, down: 1, k: -1, j: 1, left: -1, right: 1, h: -1, l: 1 }[name];
     const vertical = ['up', 'down', 'k', 'j'].includes(name);
@@ -180,7 +210,7 @@ function interactive(options, level, {
     const enter = name === 'return' || name === 'enter';
     if (entry.items) {
       const length = entry.items.length;
-      if (enter && length) return open(createView(entry.items[view.index], entry.title));
+      if (enter && length) return select(view);
       if (length) {
         const before = view.index;
         if (move) {
@@ -195,6 +225,7 @@ function interactive(options, level, {
       }
     } else if (!view.loading) {
       if (name === 'g' && entry.guide) return open(createView(entry.guide, 'Projects'));
+      if (name === 's' && entry.stats) return open(createView(entry.stats, 'Project stats'));
       if (name === 'r' && entry.live) return refresh(view);
       if (name === 'left' || name === 'h') return back();
       if (vertical) view.offset += move;

@@ -20,18 +20,29 @@ const words = [
   ],
 ];
 
-function theme(level, light = false) {
+const palettes = {
+  dark: ['#58e7cf', '#ffbd79', '#a2adbc', '#526172', '#101b21', '#f0f6fc', '#c1e8ed', '#83d6d3', '#5cb7b4', '#528f99'],
+  light: ['#00675c', '#9c4300', '#525d6e', '#97a3ad', '#ffffff', '#1a2230', '#233f4a', '#116466', '#177479', '#297b81'],
+  'tokyo-night': ['#7aa2f7', '#ff9e64', '#a9b1d6', '#565f89', '#1a1b26', '#c0caf5', '#b4c5fc', '#7dcfff', '#7aa2f7', '#9d7cd8'],
+  catppuccin: ['#cba6f7', '#f9e2af', '#bac2de', '#6c7086', '#1e1e2e', '#f5e0dc', '#f5c2e7', '#cba6f7', '#b4befe', '#89b4fa'],
+  dracula: ['#ff79c6', '#50fa7b', '#c9c9dc', '#6272a4', '#282a36', '#f8f8f2', '#8be9fd', '#bd93f9', '#ff79c6', '#b478ac'],
+};
+const themes = [...Object.keys(palettes), 'mono'];
+
+function theme(level, name = 'dark') {
+  if (name === 'mono') level = 0;
   const c = new chalk.Instance({ level });
-  const tone = (darkHex, lightHex, basic) => level >= 2 ? c.hex(light ? lightHex : darkHex) : c[basic];
+  const [accent, gold, soft, line, contrast, ...portrait] = palettes[name] || palettes.dark;
+  const tone = (hex, basic) => level >= 2 ? c.hex(hex) : c[basic];
   return {
+    level,
     ink: c.bold,
-    accent: tone('#58e7cf', '#00675c', 'cyan'),
-    gold: tone('#ffbd79', '#9c4300', 'yellow'),
-    soft: tone('#a2adbc', '#525d6e', 'gray'),
-    rule: tone('#526172', '#97a3ad', 'gray'),
-    active: level >= 2 ? c.bgHex(light ? '#00675c' : '#58e7cf').hex(light ? '#ffffff' : '#101b21').bold : c.inverse.bold,
-    portrait: ['#f0f6fc', '#c1e8ed', '#83d6d3', '#5cb7b4', '#528f99'].map((hex, i) =>
-      tone(hex, ['#1a2230', '#233f4a', '#116466', '#177479', '#297b81'][i], i < 2 ? 'bold' : 'cyan')),
+    accent: tone(accent, name === 'dracula' || name === 'catppuccin' ? 'magenta' : name === 'tokyo-night' ? 'blue' : 'cyan'),
+    gold: tone(gold, name === 'dracula' ? 'green' : 'yellow'),
+    soft: tone(soft, 'gray'),
+    rule: tone(line, 'gray'),
+    active: level >= 2 ? c.bgHex(accent).hex(contrast).bold : c.inverse.bold,
+    portrait: portrait.map((hex, i) => tone(hex, i < 2 ? 'bold' : 'cyan')),
   };
 }
 
@@ -222,4 +233,4 @@ function home(view, { size, height, cols }, t, p, focusProgress) {
   return lines;
 }
 
-module.exports = { theme, fit, pad, wrap, spread, rule, highlight, documentLines, dimensions, home };
+module.exports = { theme, themes, fit, pad, wrap, spread, rule, reveal, highlight, documentLines, dimensions, home };

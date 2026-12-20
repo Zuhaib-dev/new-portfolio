@@ -1,27 +1,74 @@
 const { version, homepage } = require('../package.json');
-const { link } = require('./portfolio');
+const { link, deployment } = require('./portfolio');
 
 const counts = ['stars', 'forks', 'reposCount'];
 const isCount = n => Number.isSafeInteger(n) && n >= 0;
 const clean = text => String(text || '').replace(/[\x00-\x1f\x7f-\x9f]/g, ' ').trim().slice(0, 300);
 
-async function loadLive(id, { signal, request = fetch } = {}) {
+async function projectStats(project, fetchJson) {
+  const metrics = [];
+  if (project.github) {
+    const repo = new URL(project.github).pathname;
+    if (/^\/[\w.-]+\/[\w.-]+\/?$/.test(repo)) {
+      metrics.push(['stars', 'https://api.github.com/repos' + repo, 'stargazers_count']);
+    }
+  }
+  const packageName = project.npm && new URL(project.npm).pathname.split('/package/')[1];
+  if (packageName && /^(?:@[\w.-]+\/)?[\w.-]+$/.test(packageName)) {
+    metrics.push(['weeklyDownloads', 'https://api.npmjs.org/downloads/point/last-week/' + packageName, 'downloads']);
+  }
+  const values = await Promise.all(metrics.map(async ([key, url, field]) => {
+    try {
+      const data = await fetchJson(url);
+      if (isCount(data?.[field])) return [key, data[field]];
+    } catch {
+      // A failed registry request should not discard a valid star count.
+    }
+    return [key, null];
+  }));
+  if (!values.some(([, count]) => count !== null)) throw new Error('No project metrics available');
+  return { slug: project.slug, ...(packageName && { package: packageName }), ...Object.fromEntries(values) };
+}
+
+async function loadLive(id, { signal, request = fetch, project } = {}) {
   const controller = new AbortController();
   const cancel = () => controller.abort();
   const timer = setTimeout(cancel, 8000);
   signal?.addEventListener('abort', cancel, { once: true });
 
+  async function fetchJson(url, budget) {
+    const attempt = new AbortController();
+    const abort = () => attempt.abort();
+    const timeout = budget && setTimeout(abort, budget);
+    controller.signal.addEventListener('abort', abort, { once: true });
+    try {
+      if (controller.signal.aborted) throw new Error('Cancelled');
+      const response = await request(url, {
+        headers: { 'user-agent': 'zuhaibrashid-cli/' + version, accept: 'application/json' },
+        signal: attempt.signal,
+      });
+      if (!response.ok) throw Object.assign(new Error('HTTP ' + response.status), { status: response.status });
+      return await response.json();
+    } finally {
+      clearTimeout(timeout);
+      controller.signal.removeEventListener('abort', abort);
+    }
+  }
+
+  let origin = homepage;
   async function get(path) {
-    const response = await request(homepage + path, {
-      headers: { 'user-agent': 'zuhaibrashid-cli/' + version, accept: 'application/json' },
-      signal: controller.signal,
-    });
-    if (!response.ok) throw new Error('HTTP ' + response.status);
-    return response.json();
+    try {
+      return await fetchJson(origin + path, origin === homepage ? 3500 : undefined);
+    } catch (error) {
+      if (controller.signal.aborted || origin === deployment || (error.status && error.status < 500)) throw error;
+      origin = deployment;
+      return fetchJson(origin + path);
+    }
   }
 
   try {
     if (signal?.aborted) throw new Error('Cancelled');
+    if (id === 'stats') return await projectStats(project, fetchJson);
     if (id === 'music') {
       const track = await get('/api/spotify');
       if (track?.hasTrack === false) return { hasTrack: false };
@@ -62,6 +109,13 @@ async function loadLive(id, { signal, request = fetch } = {}) {
 }
 
 function livePage(section, value) {
+  if (section.id === 'stats') {
+    const display = count => count === null ? 'Unavailable' : count.toLocaleString('en-US');
+    return { ...section, blocks: [
+      ...('stars' in value ? [['GitHub stars', display(value.stars)]] : []),
+      ...('weeklyDownloads' in value ? [['npm downloads · last 7 days', display(value.weeklyDownloads) + '  /  ' + value.package]] : []),
+    ] };
+  }
   if (section.id === 'github') {
     return { ...section, blocks: [
       ['Public repositories', value.reposCount.toLocaleString('en-US')],
@@ -81,7 +135,8 @@ function livePage(section, value) {
 }
 
 function unavailable(section, offline = false) {
-  const message = offline ? 'Offline mode is on.' : 'Could not load ' + (section.id === 'github' ? 'GitHub stats' : 'the latest track') + '.';
+  const labels = { github: 'GitHub stats', music: 'the latest track', stats: 'project activity' };
+  const message = offline ? 'Offline mode is on.' : 'Could not load ' + labels[section.id] + '.';
   return { ...section, blocks: [['Unavailable', message]] };
 }
 

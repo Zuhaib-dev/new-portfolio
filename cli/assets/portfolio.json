@@ -51,7 +51,7 @@
     {
       "slug": "traceora",
       "name": "Traceora",
-      "description": "Next-generation runtime intelligence and telemetry for modern applications. Traceora connects browser and backend events in a bounded local timeline, with optional trace ID propagation through trace.fetch(). Used by 4K+ developers per week.",
+      "description": "Next-generation runtime intelligence and telemetry for modern applications. Traceora connects browser and backend events in a bounded local timeline, with optional trace ID propagation through trace.fetch().",
       "stack": [
         "TypeScript",
         "React",
@@ -189,7 +189,8 @@
         "Zod",
         "Radix UI"
       ],
-      "url": "https://friendcirclee.netlify.app/"
+      "url": "https://friendcirclee.netlify.app/",
+      "github": "https://github.com/Zuhaib-dev/Friend-circle"
     },
     {
       "slug": "kilamate",
@@ -234,7 +235,7 @@
         "Recharts"
       ],
       "url": "https://dealdropp.netlify.app/",
-      "github": "https://github.com/Zuhaib-dev/DealDrop"
+      "github": "https://github.com/Zuhaib-dev/pricetracker"
     },
     {
       "slug": "repoviz",

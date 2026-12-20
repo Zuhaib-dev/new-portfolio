@@ -68,6 +68,53 @@ test('search prioritizes names, matches all words, and handles empty results', (
   assert.deepEqual(find('zzzznoresults'), []);
 });
 
+test('direct search returns the requested link instead of the first link', () => {
+  const traceora = data.projects.find(p => p.slug === 'traceora');
+  for (const [query, url] of [
+    ['linkedin', data.profile.linkedin], ['leetcode', data.profile.leetcode],
+    ['resume pdf', data.resume.pdf], ['traceora npm', traceora.npm],
+    ['traceora code', traceora.github], ['traceora github', traceora.github],
+    ['email', 'mailto:' + data.profile.email],
+  ]) {
+    assert.equal(json(0, 'search', ...query.split(' '), '--json').results[0].url, url, query);
+  }
+});
+
+test('search normalizes JS names and indexes setup guides and fuzzy project names', () => {
+  const { search } = require('../lib/portfolio');
+  const ids = term => search(term).map(entry => entry.id);
+  for (const name of ['node', 'next', 'react']) {
+    assert.deepEqual(ids(name + '.js'), ids(name + 'js'));
+    assert.deepEqual(ids(name + ' js'), ids(name + 'js'));
+  }
+  assert.equal(ids('tracoera')[0], 'traceora');
+  assert.equal(ids('trcr')[0], 'traceora');
+  assert.equal(ids('api')[0], 'developers');
+  assert.equal(ids('github stats')[0], 'github');
+  assert.deepEqual(ids('ts'), ids('typescript'));
+  assert.ok(!ids('node').includes('contact'));
+  assert.deepEqual(ids('quickstart'), ['flourish-ui-guide', 'traceora-guide']);
+  assert.equal(ids('traceora quickstart')[0], 'traceora-guide');
+  assert.equal(json(0, 'search', 'traceora', 'stats', '--offline', '--json').results[0].command, 'stats traceora');
+});
+
+test('recruiter mode includes the public PDF, jobs, contact and two featured projects', () => {
+  const { recruiter } = json(0, '--json', 'recruiter');
+  assert.equal(recruiter.profile.email, data.profile.email);
+  assert.equal(recruiter.experience.length, data.experience.length);
+  assert.equal(recruiter.resume.pdf, data.resume.pdf);
+  assert.deepEqual(recruiter.projects.map(p => p.name), ['Flourish UI', 'Traceora']);
+  const plain = run('recruiter', '--plain').stdout;
+  for (const text of [data.resume.pdf, data.profile.email, 'Internpe', 'Traceora']) assert.ok(plain.includes(text));
+  assert.doesNotMatch(plain, /\x1b/);
+});
+
+test('stats reports missing projects and offline state without a network request', () => {
+  assert.equal(json(1, 'stats', 'missing', '--json').error, 'project_not_found');
+  assert.equal(json(1, 'stats', 'traceora', '--offline', '--json').error.code, 'stats_unavailable');
+  for (const p of data.projects) assert.match(p.github, /^https:\/\/github\.com\/zuhaib-dev\//i);
+});
+
 test('piped and plain output never paints a screen or waits for input', () => {
   for (const args of [[], ['--plain'], ['--no-interactive'], ['about'], ['--plain', 'project', 'traceora']]) {
     const result = run(...args);
