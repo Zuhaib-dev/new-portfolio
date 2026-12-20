@@ -1,0 +1,684 @@
+{
+  "projects": [
+    {
+      "slug": "flourish-ui",
+      "name": "Flourish UI",
+      "description": "A premium, highly interactive UI component library for modern web apps, with 54+ crafted components and design experiments built with React, Next.js, WebGL, Framer Motion, and Tailwind CSS.",
+      "stack": [
+        "React",
+        "Next.js",
+        "Tailwind CSS",
+        "Framer Motion",
+        "WebGL",
+        "UI Components"
+      ],
+      "url": "https://flourish-ui.vercel.app",
+      "github": "https://github.com/Zuhaib-dev/Flourish-UI",
+      "quickstart": {
+        "intro": "Install a component directly into your app, then own and customize the source code.",
+        "dependencies": [
+          "framer-motion",
+          "lucide-react"
+        ],
+        "steps": [
+          {
+            "title": "Initialize shadcn/ui",
+            "description": "Run once in a Next.js or React project that uses shadcn/ui.",
+            "language": "shell",
+            "code": "pnpm dlx shadcn@latest init"
+          },
+          {
+            "title": "Add Botanical Pixel Dispersion",
+            "description": "The registry copies editable source into components/flourish/.",
+            "language": "shell",
+            "code": "pnpm dlx shadcn@latest add https://flourish-ui.vercel.app/r/botanical-pixel-dispersion.json"
+          },
+          {
+            "title": "Install its dependencies",
+            "description": "Add the animation and icon packages used by this registry component.",
+            "language": "shell",
+            "code": "pnpm add framer-motion lucide-react"
+          },
+          {
+            "title": "Render the component",
+            "description": "Import the generated component into any page or section.",
+            "language": "tsx",
+            "code": "import { BotanicalPixelDispersion } from \"@/components/flourish/botanical-pixel-dispersion\";\n\nexport default function Page() {\n  return <BotanicalPixelDispersion />;\n}"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "traceora",
+      "name": "Traceora",
+      "description": "Next-generation runtime intelligence and telemetry for modern applications. Traceora connects browser and backend events in a bounded local timeline, with optional trace ID propagation through trace.fetch(). Used by 4K+ developers per week.",
+      "stack": [
+        "TypeScript",
+        "React",
+        "Next.js",
+        "Vite",
+        "OpenTelemetry",
+        "Playwright",
+        "Express.js"
+      ],
+      "url": "https://traceora-web.vercel.app/",
+      "github": "https://github.com/zuhaib-dev/traceora",
+      "npm": "https://www.npmjs.com/package/@traceora/core",
+      "quickstart": {
+        "intro": "Add Traceora to a React + Vite app and open its floating timeline while you work.",
+        "dependencies": [
+          "@traceora/core",
+          "@traceora/react",
+          "@traceora/vite-plugin"
+        ],
+        "steps": [
+          {
+            "title": "Install the React + Vite packages",
+            "description": "The core event engine, React bindings, and Vite instrumentation plugin.",
+            "language": "shell",
+            "code": "npm install @traceora/core @traceora/react @traceora/vite-plugin"
+          },
+          {
+            "title": "Enable component instrumentation",
+            "description": "Place Traceora before the React plugin so it can transform supported components.",
+            "language": "tsx",
+            "code": "import { defineConfig } from \"vite\";\nimport react from \"@vitejs/plugin-react\";\nimport { traceoraPlugin } from \"@traceora/vite-plugin\";\n\nexport default defineConfig({\n  plugins: [traceoraPlugin(), react()],\n});"
+          },
+          {
+            "title": "Wrap the app and mount DevTools",
+            "description": "The provider, error boundary, and floating timeline capture local development activity.",
+            "language": "tsx",
+            "code": "import {\n  TraceoraProvider,\n  TraceoraErrorBoundary,\n  TraceoraDevtools,\n} from \"@traceora/react\";\n\n<TraceoraProvider>\n  <TraceoraErrorBoundary>\n    <App />\n    <TraceoraDevtools />\n  </TraceoraErrorBoundary>\n</TraceoraProvider>"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "healos",
+      "name": "HealOS",
+      "description": "A comprehensive, centralized platform designed to streamline healthcare operations with a sleek, intuitive, and highly responsive interface.",
+      "stack": [
+        "Next.js 15",
+        "React 19",
+        "Tailwind",
+        "Framer Motion",
+        "Zustand",
+        "React Query",
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "Socket.io"
+      ],
+      "url": "https://healos-theta.vercel.app/",
+      "github": "https://github.com/zuhaib-dev/HealOS"
+    },
+    {
+      "slug": "rydexx",
+      "name": "Rydexx",
+      "description": "Rydex lets you book bikes, cars, and trucks instantly. Fast, affordable, and reliable vehicle booking at your fingertips.",
+      "stack": [
+        "Next.js",
+        "TypeScript",
+        "Tailwind CSS",
+        "Auth.js",
+        "NextAuth",
+        "Framer Motion",
+        "Axios",
+        "ZegoCloud",
+        "MongoDB",
+        "Cloudinary"
+      ],
+      "url": "https://rydexx.netlify.app/",
+      "github": "https://github.com/zuhaib-dev/rydex"
+    },
+    {
+      "slug": "resumind",
+      "name": "Resumind",
+      "description": "A full-stack AI resume builder leveraging GPT-3.5 to generate optimized, role-specific content with instant editing and export features.",
+      "stack": [
+        "Next.js",
+        "TypeScript",
+        "Tailwind CSS",
+        "React"
+      ],
+      "url": "https://resumind-ebon.vercel.app/",
+      "github": "https://github.com/Zuhaib-dev/Resumind"
+    },
+    {
+      "slug": "roomify",
+      "name": "Roomify",
+      "description": "AI-powered architectural visualization SaaS that transforms 2D floor plans into photorealistic 3D renders. Powered by Claude & Gemini with permanent hosting, KV storage, and a global community feed.",
+      "stack": [
+        "React",
+        "Vite",
+        "TypeScript",
+        "Tailwind CSS",
+        "Puter",
+        "Claude",
+        "Gemini"
+      ],
+      "url": "https://airoomify.netlify.app/",
+      "github": "https://github.com/Zuhaib-dev/Roomify"
+    },
+    {
+      "slug": "carepulse",
+      "name": "CarePulse",
+      "description": "A real-time healthcare dashboard for hospitals, tracking patient vitals via API integrations and providing automated, actionable alerts to healthcare professionals.",
+      "stack": [
+        "React.js",
+        "Nextjs",
+        "Tailwind CSS",
+        "Typescript",
+        "Appwrite"
+      ],
+      "url": "https://hms-seven-green.vercel.app/",
+      "github": "https://github.com/Zuhaib-dev/HMS"
+    },
+    {
+      "slug": "friend-circle",
+      "name": "Friend Circle",
+      "description": "A dynamic website showcasing my adventurous friend circle with profiles, testimonials, and stunning visuals of our trips and hobbies.",
+      "stack": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "Framer Motion",
+        "MongoDB",
+        "NextAuth",
+        "Zod",
+        "Radix UI"
+      ],
+      "url": "https://friendcirclee.netlify.app/"
+    },
+    {
+      "slug": "kilamate",
+      "name": "Kilamate",
+      "description": "A modern weather forecasting app displaying real-time weather data with interactive charts, a sleek UI, and responsive design.",
+      "stack": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "Recharts"
+      ],
+      "url": "https://kilamate.netlify.app/",
+      "github": "https://github.com/Zuhaib-dev/Kilamate"
+    },
+    {
+      "slug": "lenscapes",
+      "name": "Lenscapes",
+      "description": "A visually stunning photography portfolio showcasing creative works, breathtaking landscapes, and timeless portraits — built to highlight artistry and storytelling.",
+      "stack": [
+        "Next.js",
+        "React.js",
+        "TypeScript",
+        "Tailwind CSS",
+        "Framer Motion",
+        "PWA"
+      ],
+      "url": "https://lenscapes.netlify.app/",
+      "github": "https://github.com/Zuhaib-dev/photography"
+    },
+    {
+      "slug": "dealdrop",
+      "name": "DealDrop",
+      "description": "A full-stack price tracker with lightning-fast scraping via Firecrawl, interactive price history charts, instant email alerts via Resend, smart anti-bot proxies, and Google OAuth via Supabase.",
+      "stack": [
+        "Next.js",
+        "TypeScript",
+        "Tailwind CSS",
+        "Supabase",
+        "Firecrawl",
+        "Resend",
+        "Recharts"
+      ],
+      "url": "https://dealdropp.netlify.app/",
+      "github": "https://github.com/Zuhaib-dev/DealDrop"
+    },
+    {
+      "slug": "repoviz",
+      "name": "Repoviz",
+      "description": "A modern web app to visualize GitHub repository README files and folder structures instantly — with syntax highlighting, interactive tree views, repo stats, export options, and a premium glassmorphism UI.",
+      "stack": [
+        "React",
+        "Vite",
+        "TypeScript",
+        "Tailwind CSS",
+        "Axios",
+        "Lenis"
+      ],
+      "url": "https://repoviz.netlify.app/",
+      "github": "https://github.com/Zuhaib-dev/Repoviz"
+    }
+  ],
+  "blogs": [
+    {
+      "slug": "the-human-element-in-an-agi-world",
+      "title": "The Human Element in an AGI World: Why Our Imperfections Are Our Greatest Feature",
+      "date": "September 7, 2026",
+      "readTime": "8 min read",
+      "description": "As Artificial General Intelligence inches closer to reality, our focus shouldn't just be on what machines can do, but on preserving the beautifully flawed essence of human creativity and connection.",
+      "tags": [
+        "AGI",
+        "Philosophy",
+        "Technology",
+        "Future"
+      ]
+    },
+    {
+      "slug": "from-lighthouse-to-agentic-scores-building-for-ai-agents",
+      "title": "From Lighthouse to Agentic Scores: The Architectural Evolution of Web Development for AI Agents",
+      "date": "August 29, 2026",
+      "readTime": "12 min read",
+      "description": "How web architecture evolved from sitemaps, meta tags, and Lighthouse 100/100 to llms.txt, agents.md, MCP, and AI Readiness audits on is-agentic and ora.ai.",
+      "tags": [
+        "AI Agents",
+        "Web Development",
+        "Architecture",
+        "SEO",
+        "Next.js"
+      ]
+    },
+    {
+      "slug": "escaping-tutorial-hell-as-a-developer",
+      "title": "Stop Tutorial Hell: How I Actually Got Good at Full Stack",
+      "date": "May 11, 2026",
+      "readTime": "7 min read",
+      "description": "My journey from watching endless 10-hour bootcamp videos to actually shipping real production applications.",
+      "tags": [
+        "Career",
+        "Web Development",
+        "Learning"
+      ]
+    },
+    {
+      "slug": "nextjs-security-issues-and-prevention",
+      "title": "Next.js Security: Recent Vulnerabilities and How to Prevent Them",
+      "date": "April 23, 2026",
+      "readTime": "8 min read",
+      "description": "A deep dive into recent Next.js security issues like SSRF in Server Actions and RSC vulnerabilities, with practical steps to secure your app.",
+      "tags": [
+        "Next.js",
+        "Security",
+        "Web Development",
+        "DevOps"
+      ]
+    },
+    {
+      "slug": "how-to-optimize-a-nextjs-app",
+      "title": "How to Optimize a Next.js App",
+      "date": "January 31, 2026",
+      "readTime": "6 min read",
+      "description": "Optimize your Next.js web app to make it lightning fast — from image optimization to code splitting and caching strategies.",
+      "tags": [
+        "Frontend",
+        "Next.js",
+        "JavaScript",
+        "Performance"
+      ]
+    },
+    {
+      "slug": "what-is-taste-and-how-to-develop-it",
+      "title": "What is Taste and How Can You Develop It?",
+      "date": "December 7, 2025",
+      "readTime": "4 min read",
+      "description": "Understanding what taste means in design and development, and practical ways to sharpen your aesthetic sense.",
+      "tags": [
+        "Frontend",
+        "Design",
+        "Career"
+      ]
+    }
+  ],
+  "skills": {
+    "Languages": [
+      "JavaScript",
+      "Java",
+      "TypeScript",
+      "HTML5",
+      "CSS3"
+    ],
+    "Frontend": [
+      "React.js",
+      "Next.js",
+      "Tailwind CSS",
+      "Framer Motion",
+      "Redux",
+      "Zustand",
+      "Shadcn/ui",
+      "Bootstrap",
+      "Vite",
+      "Recharts",
+      "Zod",
+      "PWA"
+    ],
+    "Backend & Databases": [
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "MySQL",
+      "Appwrite",
+      "Supabase",
+      "Prisma"
+    ],
+    "Tools & Platforms": [
+      "Git",
+      "GitHub",
+      "VS Code",
+      "Figma",
+      "Vercel",
+      "Postman",
+      "Axios"
+    ]
+  },
+  "experience": [
+    {
+      "company": "Internpe",
+      "title": "Frontend Developer",
+      "type": "Internship · Remote",
+      "period": "Nov 2025 – Dec 2025",
+      "responsibilities": [
+        "Built and shipped 12+ pixel-perfect, responsive UI components with React, Next.js, Tailwind, and shadcn/ui, improving UI consistency and reducing CSS duplication by 35%.",
+        "Integrated RESTful APIs with loading states, skeletons, and optimistic UI, decreasing perceived wait time by 25% and reducing error retries by 18% across core user flows.",
+        "Improved Core Web Vitals (CLS 0.11 → 0.03, LCP +28%) via image optimization, preloading, and route-level code splitting, raising Lighthouse Performance from 67 to 92."
+      ],
+      "skills": [
+        "React.js",
+        "TypeScript",
+        "Redux",
+        "Appwrite",
+        "Tailwind"
+      ]
+    },
+    {
+      "company": "Perfect Health Care",
+      "title": "Frontend Developer",
+      "type": "Freelance · Remote",
+      "period": "Jun 2024 – Oct 2024",
+      "responsibilities": [
+        "Developed a healthcare portal supporting 200+ bookings, user authentication, and real-time doctor scheduling (React.js, TypeScript, Zustand).",
+        "Engineered reusable UI components, dynamic form validation, and API integrations with Appwrite and Twilio for secure notifications.",
+        "Led automated testing (Jest, Cypress) and CI/CD configuration for reliable and maintainable delivery."
+      ],
+      "skills": [
+        "React.js",
+        "TypeScript",
+        "Zustand",
+        "Appwrite",
+        "Twilio",
+        "Jest",
+        "Cypress"
+      ]
+    },
+    {
+      "company": "TravelwithTehseen",
+      "title": "Frontend Developer",
+      "type": "Freelance · Remote",
+      "period": "Apr 2024 – Sep 2024",
+      "responsibilities": [
+        "Built and maintained a responsive travel booking platform (React.js, Zustand, Tailwind CSS), serving 50+ daily visitor sessions.",
+        "Implemented modular component architecture and complex state management for booking workflows.",
+        "Enhanced user experience with animated SVG interfaces, boosting booking conversions by 20%."
+      ],
+      "skills": [
+        "React.js",
+        "Zustand",
+        "Tailwind CSS"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "Cluster University of Srinagar",
+      "degree": "Bachelor of Computer Applications (BCA)",
+      "period": "2026 – Present",
+      "highlights": [
+        "Currently in my 1st semester, building a strong academic foundation in computer science.",
+        "Learning core computer science concepts, algorithms, and software engineering principles.",
+        "Actively applying theoretical knowledge to real-world full-stack web development projects."
+      ]
+    },
+    {
+      "institution": "Sheryians Coding School",
+      "degree": "Full Stack Web Development Bootcamp",
+      "period": "Mar 2025 – Sep 2025",
+      "highlights": [
+        "Intensive full-stack bootcamp covering React, Next.js, Node.js, and modern web tooling.",
+        "Built and shipped multiple real-world projects with a focus on performance and clean architecture.",
+        "Gained hands-on experience with TypeScript, Tailwind CSS, and REST API integration."
+      ]
+    },
+    {
+      "institution": "Govt. Higher Secondary School Zoohama",
+      "degree": "Higher Secondary Certificate — Medical Stream",
+      "period": "Apr 2023 – Jun 2025",
+      "highlights": [
+        "Graduated with 88.1% — among the top performers in the batch.",
+        "Developed strong analytical and problem-solving skills through the science curriculum.",
+        "Pursued self-taught programming alongside academics, building the foundation for a tech career."
+      ]
+    }
+  ],
+  "books": [
+    {
+      "title": "The Pragmatic Programmer",
+      "author": "David Thomas & Andrew Hunt",
+      "status": "Read",
+      "genre": "Software Engineering",
+      "rating": 5,
+      "note": "A must-read for every developer. Changed how I think about writing clean, maintainable code."
+    },
+    {
+      "title": "Clean Code",
+      "author": "Robert C. Martin",
+      "status": "Read",
+      "genre": "Software Engineering",
+      "rating": 5,
+      "note": "Taught me that code is read far more than it is written. Every line matters."
+    },
+    {
+      "title": "Atomic Habits",
+      "author": "James Clear",
+      "status": "Read",
+      "genre": "Self-Improvement",
+      "rating": 5,
+      "note": "Small changes compound into remarkable results. Applied this to my learning and coding habits."
+    },
+    {
+      "title": "Deep Work",
+      "author": "Cal Newport",
+      "status": "Read",
+      "genre": "Productivity",
+      "rating": 4,
+      "note": "Convinced me to protect focused time blocks for building real things without distraction."
+    },
+    {
+      "title": "You Don't Know JS",
+      "author": "Kyle Simpson",
+      "status": "Reading",
+      "genre": "JavaScript",
+      "rating": 4,
+      "note": "Goes deep into the JavaScript engine. Cleared up so many misconceptions I had about the language."
+    },
+    {
+      "title": "The Psychology of Money",
+      "author": "Morgan Housel",
+      "status": "Read",
+      "genre": "Finance",
+      "rating": 5,
+      "note": "Money is more about behavior than knowledge. A short, powerful read."
+    }
+  ],
+  "movies": [
+    {
+      "title": "Ford v Ferrari",
+      "genre": "Drama / Sport",
+      "year": "2019",
+      "rating": 5,
+      "note": "Pure obsession with craft and winning. Le Mans '66 is one of the greatest final race sequences ever put on screen."
+    },
+    {
+      "title": "Whiplash",
+      "genre": "Drama / Music",
+      "year": "2014",
+      "rating": 5,
+      "note": "What does it cost to be great? This film answers that brutally. Fletcher's last scene is legendary."
+    },
+    {
+      "title": "The Social Network",
+      "genre": "Drama / Tech",
+      "year": "2010",
+      "rating": 5,
+      "note": "The best film about ambition, betrayal, and building something from nothing. Sorkin's dialogue is relentless."
+    },
+    {
+      "title": "Rush",
+      "genre": "Drama / Sport",
+      "year": "2013",
+      "rating": 5,
+      "note": "Hunt vs Lauda — two completely different philosophies of life competing at 200mph. Absolutely gripping."
+    },
+    {
+      "title": "Steve Jobs",
+      "genre": "Drama / Biopic",
+      "year": "2015",
+      "rating": 4,
+      "note": "Three product launches, one portrait of a hard-to-love genius. Fassbender and Sorkin are an unstoppable duo."
+    },
+    {
+      "title": "The Founder",
+      "genre": "Drama / Biopic",
+      "year": "2016",
+      "rating": 4,
+      "note": "Ray Kroc stole a dream and built an empire. Uncomfortable, fascinating, and totally honest about ambition."
+    },
+    {
+      "title": "Silicon Valley",
+      "genre": "Comedy / Tech",
+      "year": "2014",
+      "rating": 5,
+      "note": "The most accurate depiction of startup culture ever made. Erlich Bachman is an icon."
+    },
+    {
+      "title": "Black Swan",
+      "genre": "Psychological Thriller",
+      "year": "2010",
+      "rating": 4,
+      "note": "The price of perfection told through ballet. Natalie Portman's performance is one for the ages."
+    },
+    {
+      "title": "The Big Short",
+      "genre": "Drama / Finance",
+      "year": "2015",
+      "rating": 5,
+      "note": "How a handful of outsiders saw the 2008 crash coming. Made complex finance entertaining and terrifying."
+    },
+    {
+      "title": "F1",
+      "genre": "Action / Sport",
+      "year": "2025",
+      "rating": 4,
+      "note": "Stunning cinematography shot trackside at real races. Loud, visceral, and a love letter to Formula 1."
+    }
+  ],
+  "setup": [
+    {
+      "name": "Editor",
+      "value": "Cursor / VS Code"
+    },
+    {
+      "name": "Theme",
+      "value": "Tokyo Night Dark"
+    },
+    {
+      "name": "Font Family",
+      "value": "JetBrains Mono"
+    },
+    {
+      "name": "Font Ligatures",
+      "value": "Enabled"
+    },
+    {
+      "name": "Font Size",
+      "value": "14px"
+    },
+    {
+      "name": "Line Height",
+      "value": "1.6"
+    },
+    {
+      "name": "Format On Save",
+      "value": "Enabled"
+    }
+  ],
+  "extensions": [
+    "Prettier - Code formatter",
+    "ESLint",
+    "Tailwind CSS IntelliSense",
+    "Prisma",
+    "Error Lens",
+    "GitLens",
+    "Auto Rename Tag",
+    "Color Highlight"
+  ],
+  "terminal": [
+    {
+      "name": "Terminal Emulator",
+      "value": "Ghostty"
+    },
+    {
+      "name": "Shell",
+      "value": "Zsh (Z shell)"
+    },
+    {
+      "name": "Prompt",
+      "value": "Starship"
+    },
+    {
+      "name": "Multiplexer",
+      "value": "Tmux"
+    },
+    {
+      "name": "Font",
+      "value": "JetBrains Mono Nerd Font"
+    },
+    {
+      "name": "Theme",
+      "value": "Tokyo Night"
+    }
+  ],
+  "utilities": [
+    "Fastfetch",
+    "zsh-autosuggestions",
+    "zsh-syntax-highlighting",
+    "fzf",
+    "bat",
+    "eza",
+    "zoxide",
+    "NVM"
+  ],
+  "gear": {
+    "devices": [
+      "Macbook M3 pro",
+      "Redmi 13 C mobile"
+    ],
+    "software": [
+      "Dia",
+      "Notion",
+      "TickTick",
+      "OBS Studio",
+      "VLC",
+      "Ghostty"
+    ],
+    "extensions": [
+      "Unhook",
+      "uBlock Origin",
+      "React Developer Tools",
+      "daily.dev",
+      "Grammarly",
+      "Wappalyzer",
+      "ColorZilla"
+    ]
+  }
+}

@@ -1,7 +1,7 @@
 {
   "name": "zuhaibrashid",
-  "version": "1.2.0",
-  "description": "Premium Interactive CLI for Zuhaib Rashid's Developer Portfolio and AI Agent Interfaces",
+  "version": "2.0.0",
+  "description": "Zuhaib Rashid's terminal portfolio with a pixel portrait, searchable projects, live activity and JSON output.",
   "keywords": [
     "portfolio",
     "cli",
@@ -13,28 +13,33 @@
     "npx"
   ],
   "main": "index.js",
+  "files": ["index.js", "lib", "assets"],
+  "engines": {
+    "node": ">=18"
+  },
   "bin": {
     "zuhaibrashid": "index.js"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/zuhaib-dev/new-portfolio.git"
+    "url": "git+https://github.com/zuhaib-dev/new-portfolio.git",
+    "directory": "cli"
   },
   "homepage": "https://www.zuhaibrashid.com",
   "bugs": {
     "url": "https://github.com/zuhaib-dev/new-portfolio/issues"
   },
   "scripts": {
-    "test": "node --test test/cli.test.js"
+    "sync": "node scripts/sync.js",
+    "test": "node --test",
+    "start": "node index.js"
   },
   "author": "Zuhaib Rashid",
   "license": "MIT",
   "dependencies": {
-    "boxen": "^5.1.2",
     "chalk": "^4.1.2",
-    "clear": "^0.1.0",
     "commander": "^11.0.0",
-    "figlet": "^1.11.4",
-    "inquirer": "^8.2.6"
+    "string-width": "^4.2.3",
+    "wrap-ansi": "^7.0.0"
   }
 }

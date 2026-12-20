@@ -1,76 +1,87 @@
-# zuhaibrashid
+# Zuhaib Rashid in your terminal
 
-> **The Official CLI & AI Agent Interface for Zuhaib Rashid's Developer Portfolio**
+Explore my work from Srinagar, Kashmir. Browse 12 projects, read about my experience, or look through the books, films and tools I keep coming back to.
 
-[![npm version](https://badge.fury.io/js/zuhaibrashid.svg)](https://badge.fury.io/js/zuhaibrashid)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+![Animated tour of the portrait, project browser, link selection and search](media/preview.gif)
 
-`zuhaibrashid` is an interactive CLI business card and toolset. It gives developers, recruiters, and autonomous AI agents a concise way to inspect profile data, selected work, technical writing, and live GitHub analytics from the terminal.
+[Portfolio](https://www.zuhaibrashid.com) · [Source on GitHub](https://github.com/zuhaib-dev/new-portfolio/tree/main/cli) · [Developer portal](https://www.zuhaibrashid.com/developers) · [npm](https://www.npmjs.com/package/zuhaibrashid)
 
-Source: [github.com/zuhaib-dev/new-portfolio](https://github.com/zuhaib-dev/new-portfolio)
+## Run it
 
-## Installation
+For the version in this checkout, use Node.js 18 or newer and run these commands from the repository root.
 
-You can run the CLI instantly without installing it globally by using `npx`:
-
-```bash
-npx zuhaibrashid
+```sh
+npm ci --prefix cli
+node cli/index.js
 ```
 
-Or, install it globally via npm:
+To run the latest **published** version, use `npx zuhaibrashid`. It may differ from the checkout.
 
-```bash
-npm install -g zuhaibrashid
+The home screen scales from a one-column list to a four-column menu. At 80 × 24 you get the full animated lettering and portrait. A wider terminal gives you more room for project summaries. Use a monospace font with Unicode block and Braille support, or pass `--plain` for text only.
+
+## A quick tour
+
+Press **/** and type **webgl**. Open **Flourish UI** with **Enter**, then press **Tab** to choose a link. Press **Y** to copy its address or **O** to open it. **Esc** takes you back to the same search.
+
+| Key | Action |
+| --- | --- |
+| Arrows or `h j k l` | Navigate menus or scroll a page |
+| Enter | Read the selected entry |
+| `/` | Search titles, descriptions, skills and link labels |
+| Esc | Go back or leave search |
+| Home / End | Jump to the start or end |
+| Page Up / Page Down | Move by a screen |
+| Tab / Shift+Tab | Select the next or previous link |
+| `G` | Read a setup guide from the Flourish UI or Traceora project page |
+| `O` / `Y` | Open or copy the selected address. A hidden link is revealed first. |
+| `R` | Refresh GitHub or Listening |
+| `T` / `M` | Cycle themes or toggle motion |
+| Space | Replay the intro at home or scroll down in a reader |
+| `?` | Toggle the keyboard guide |
+| `Q` / Ctrl+C | Quit outside search or exit from anywhere with Ctrl+C |
+
+## Direct commands
+
+Every section also works without the menu. Run these examples from the repository root.
+
+```sh
+node cli/index.js project traceora
+node cli/index.js quickstart flourish-ui
+node cli/index.js search react webgl
+node cli/index.js writing --plain
+node cli/index.js projects --json
+node cli/index.js --preview --theme light
 ```
 
-## Usage
+| Explore | Commands |
+| --- | --- |
+| Profile and availability | `about`, `experience`, `education`, `resume`, `contact` |
+| Work and writing | `projects`, `project <slug>`, `quickstart <slug>`, `skills`, `blogs`, `developers` |
+| Workspace | `setup`, `terminal`, `gear` |
+| Off the keyboard | `books`, `movies` |
+| Live activity | `github`, `music` |
 
-### Interactive Business Card
-Run the CLI without any arguments to print the interactive, styled terminal business card containing all relevant social links, emails, and technology stack information.
+`writing`, `links` and `listening` are aliases for `blogs`, `contact` and `music`. Use `--help` for the full command list.
 
-```bash
-npx zuhaibrashid
+## Output and privacy
+
+- `--preview` prints one frame. `--no-interactive` prints a profile. `--no-clear` keeps the final interactive screen in scrollback.
+- `--theme dark`, `--theme light` and `--theme mono` change the palette. `--no-color` and `NO_COLOR` disable styling.
+- `--no-motion` skips the intro, transitions and spinner. `NO_MOTION=1` and `CI=1` do the same.
+- `--plain` and redirected output skip prompts and styling. `--json` returns the local portfolio snapshot or a single command's result. Unknown project slugs and failed live requests return a nonzero exit status.
+- The portrait, project data and search index work offline. Only GitHub and Listening request live data from `www.zuhaibrashid.com`, with an eight-second deadline. `--offline` disables those requests.
+- Quickstarts display commands and example code for you to review. Nothing runs automatically.
+- Links open only on `O`. Copy uses the system clipboard on `Y`. Linux needs `wl-copy`, `xclip` or `xsel` for clipboard support.
+
+## Refresh the bundled content
+
+The CLI reads two small JSON files in `cli/assets/`. To rebuild them, install the website's dependencies at the repository root, then run the following commands.
+
+```sh
+npm run sync --prefix cli
+npm test --prefix cli
 ```
 
-### Structured Output for Agents
+The sync script reads static data from the site with TypeScript and generates six portrait sizes from [profilePic.png](../public/profilePic.png) using Sharp. Review the resulting JSON together with the short bio and contact information in [lib/portfolio.js](lib/portfolio.js). The published CLI runs independently of Next.js, TypeScript and Sharp.
 
-Use `--json` whenever another tool needs reliable, machine-readable output. JSON mode never clears the terminal or uses ANSI styling.
-
-```bash
-npx zuhaibrashid --json
-npx zuhaibrashid --json projects
-npx zuhaibrashid --json project healos
-npx zuhaibrashid --json github
-```
-
-Use `--plain` for a concise human-readable profile in pipelines and CI:
-
-```bash
-npx zuhaibrashid --plain
-```
-
-### Live GitHub Statistics
-Query the live `api/v1/github` endpoint from the portfolio backend to fetch real-time aggregated repository statistics (Stars, Forks, Total Repositories).
-
-```bash
-npx zuhaibrashid github
-```
-
-## AI Agent Integration
-
-This CLI is designed for both people and automated tools. Its interactive mode is a terminal business card; its `--json` mode is a lightweight companion to the official [Model Context Protocol (MCP)](https://www.zuhaibrashid.com/.well-known/mcp.json) server.
-
-For the full agent-friendly API documentation, visit the [Developer Portal](https://www.zuhaibrashid.com/developers).
-
-## Author
-
-**Zuhaib Rashid**
-- **Website:** [zuhaibrashid.com](https://zuhaibrashid.com)
-- **Twitter:** [@xuhaib_x9](https://x.com/xuhaib_x9)
-- **GitHub:** [@zuhaib-dev](https://github.com/zuhaib-dev)
-- **Source:** [zuhaib-dev/new-portfolio](https://github.com/zuhaib-dev/new-portfolio)
-- **LinkedIn:** [zuhaib-rashid](https://linkedin.com/in/zuhaib-rashid)
-
-## License
-
-This project is licensed under the MIT License.
+[MIT license](LICENSE) · [zuhaib-dev/new-portfolio](https://github.com/zuhaib-dev/new-portfolio)
