@@ -22,6 +22,26 @@
 
 ---
 
+## 💻 Try my portfolio in your terminal
+
+Explore my projects, experience, and writing from any directory with Node.js 18 or newer.
+
+```sh
+npx zuhaibrashid
+```
+
+Press <kbd>/</kbd> to search, <kbd>R</kbd> on the home screen for my résumé, or <kbd>Q</kbd> to quit.
+
+<p align="center">
+  <img src="./cli/media/preview.gif" alt="Animated tour of Zuhaib Rashid’s terminal portfolio showing projects, the command palette, experience timeline, and résumé" width="700" />
+</p>
+
+<p align="center">
+  <a href="./cli/README.md">CLI guide</a> · <a href="https://www.npmjs.com/package/zuhaibrashid">View on npm</a>
+</p>
+
+---
+
 ## 🤖 Global Agent Readiness: Top 100 Worldwide (#97 of 58,997)
 
 <p align="center">
