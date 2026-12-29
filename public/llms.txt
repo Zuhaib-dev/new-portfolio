@@ -36,6 +36,7 @@ We provide public, keyless REST endpoints with zero-auth access. Additionally, t
 - [Resumind](/projects/resumind): AI-powered resume analyzer and builder.
 
 ## Technical Articles
+- [Why I Built Traceora](/blogs/why-i-built-traceora): Follow a failed checkout through React, Express and a database call, inspect a report with read-only MCP tools, and save Playwright diagnostics.
 - [From Lighthouse to Agentic Scores: The Architectural Evolution of Web Development for AI Agents](/blogs/from-lighthouse-to-agentic-scores-building-for-ai-agents): In-depth guide on llms.txt, agents.md, WebMCP, and AI readiness scores (is-agentic.org, ora.ai).
 - [Stop Tutorial Hell: How I Actually Got Good at Full Stack](/blogs/escaping-tutorial-hell-as-a-developer): Practical guide to escaping tutorial loops and building production apps.
 - [Next.js Security: Recent Vulnerabilities and How to Prevent Them](/blogs/nextjs-security-issues-and-prevention): Deep dive into SSRF in Server Actions and RSC security.

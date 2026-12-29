@@ -5,11 +5,126 @@ export interface Blog {
   date: string;
   tags: string[];
   coverImage: string;   // path in /public
+  showFullCover?: boolean;
+  inlineImages?: string[];
   readTime: string;
   content: string;      // HTML string (code blocks use <pre><code class="language-*">)
 }
 
 export const blogs: Blog[] = [
+  {
+    slug: "why-i-built-traceora",
+    title: "Why I Built Traceora",
+    description: "Checkout failed. Did the order go through? Here’s how I’d debug it with Traceora, from a React click to a database call and a second opinion over MCP.",
+    date: "December 29, 2026",
+    tags: ["Traceora", "Debugging", "MCP", "React", "Node.js", "Playwright"],
+    coverImage: "/why-i-built-traceora.png",
+    showFullCover: true,
+    inlineImages: ["/traceora-devtools.png"],
+    readTime: "6 min read",
+    content: `
+<p>Would you click Checkout again?</p>
+<p>The button’s back. The cart still has your stuff in it. There’s a red “Checkout failed” message on the screen. I’d probably open my order history in another tab first.</p>
+<p>Now say I wrote the checkout. I can open the Network tab and see that <code>POST /api/checkout</code> came back with a 400. I can scroll up in my terminal and find a query against the orders table. But was that query part of checkout? Or did I just cause it by opening my order history?</p>
+<p>That’s why I built <a href="https://traceora-web.vercel.app/">Traceora</a>. I wanted to pick <em>Checkout</em> in a local timeline and see the work that particular click started, all the way back to the message on screen.</p>
+
+<h2>Five events and a missing answer</h2>
+<p>There’s a simulated checkout in the <a href="https://github.com/zuhaib-dev/traceora">GitHub repo</a>. The whole thing fits in a <a href="https://github.com/zuhaib-dev/traceora/blob/main/tools/mcp/demo.json">short JSON file</a>. All five events share one trace ID.</p>
+<ol>
+  <li><code>evt_1</code> records the Checkout interaction.</li>
+  <li><code>evt_2</code> is the POST. The saved stack points to line 42 of <code>src/Checkout.tsx</code>.</li>
+  <li><code>evt_3</code> records 15 ms in Prisma’s <code>Order.create</code> under that request.</li>
+  <li><code>evt_4</code> is the HTTP 400 response. The request took 33 ms.</li>
+  <li><code>evt_5</code> records the app changing state to “Checkout failed”.</li>
+</ol>
+<p>So the query belonged to checkout. I know because <code>evt_3</code> names the POST, <code>evt_2</code>, as its parent. That little field saves me a trip through the logs.</p>
+<p>It’s tempting to go one step further and say “Prisma failed, so the API returned a 400.” But 15 ms tells me how long the operation took. The report doesn’t say whether the transaction committed. Before trying again, I’d look for the order in the database and check whether the handler recognises a second attempt at the same purchase.</p>
+<p>That gap makes this a useful example for the <a href="https://traceora-web.vercel.app/docs/checkout">Model Context Protocol (MCP) demo</a>. A coding assistant can get all five events right and still give you terrible advice about that button.</p>
+
+<h2>Give your assistant the same checkout</h2>
+<p>With Node.js 22.13 or newer, run these commands in a project directory. The <a href="https://www.npmjs.com/package/@traceora/cli">CLI</a> includes the MCP server and the sample, so you can try this without starting an API or connecting your own app.</p>
+<pre><code class="language-bash">npm install -D @traceora/cli
+npx traceora mcp setup --demo</code></pre>
+<p>Pick your client, review the config path and confirm. Restart the client and open a fresh chat. Here’s what I’d ask in Codex.</p>
+<blockquote><p>Use traceora-demo. Call traceora_issues, then inspect the matching trace with traceora_trace. Which request failed? Did it create an order? Cite the event IDs for each claim and tell me what you’d check before retrying.</p></blockquote>
+<p>Look for <code>evt_4</code> in the answer. If the assistant says it’s safe to retry, ask which event proves that. You can <a href="https://traceora-web.vercel.app/docs/checkout">check its work against the sample</a> yourself.</p>
+<p>For a bug in your own app, you can point the <a href="https://www.npmjs.com/package/@traceora/mcp">MCP server</a> at a report you’ve reviewed or <a href="https://traceora-web.vercel.app/docs/mcp">pair a live session</a> on macOS or Linux. I kept the <a href="https://traceora-web.vercel.app/docs/tools">eight MCP tools</a> read-only. An assistant can compare two traces or find repeated requests. It can’t use Traceora to replay a payment or edit your files.</p>
+<p>Once you’ve paired the browser, ask the assistant to call <code>traceora_status</code>. Approve its code in the collector terminal within two minutes. Access lasts up to 30 minutes, and <code>revoke-mcp</code> ends it early. The tools omit raw bodies, SQL, state values and free-text errors. If you use a cloud assistant, its provider may still receive the summaries it reads.</p>
+
+<h2>What I can see in the browser</h2>
+<p>Here’s a different checkout, this time from the <a href="https://github.com/zuhaib-dev/traceora/tree/main/examples/react-vite">React and Express playground</a>. I made the payment step fail on purpose.</p>
+<figure>
+  <img src="/traceora-devtools.png" width="810" height="524" class="w-full h-auto" loading="lazy" alt="Traceora Network panel showing the checkout POST, a simulated insufficient funds error, HTTP 400 and the request status update." />
+  <figcaption>The playground’s Express handler records the payment error about two milliseconds before the browser sees the 400.</figcaption>
+</figure>
+<p>The browser gets “Payment failed”. The <a href="https://github.com/zuhaib-dev/traceora/blob/main/examples/express-server/src/index.ts">example server</a> also records “Insufficient funds in test account”. That extra line is why I can explain this failure. It would be easy to carry that explanation back to the five-event report, especially with the same URL and status code. They’re two separate runs.</p>
+<p>Try changing the response in the <a href="https://traceora-web.vercel.app/docs/devtools">Network panel</a>. Mock a slow request, then a 500. Does the button stay disabled while you wait? Does it come back when the request fails? Remove the mock when you’re done so you’re talking to your API again.</p>
+
+<h2>Follow a click in your own React app</h2>
+<p>For a Vite app with React 18 or 19, start with <a href="https://www.npmjs.com/package/@traceora/core">@traceora/core</a> and the <a href="https://traceora-web.vercel.app/docs/react">React bindings</a>. The core keeps a bounded local timeline. Put the provider above your router so it stays mounted when you change pages.</p>
+<pre><code class="language-bash">npm install @traceora/core @traceora/react</code></pre>
+<pre><code class="language-tsx">import { createRoot } from "react-dom/client";
+import { TraceoraProvider, TraceoraErrorBoundary } from "@traceora/react";
+import App from "./App";
+
+createRoot(document.getElementById("root")!).render(
+  &lt;TraceoraProvider config={{ devtools: true, storageKey: "shop" }}&gt;
+    &lt;TraceoraErrorBoundary&gt;
+      &lt;App /&gt;
+    &lt;/TraceoraErrorBoundary&gt;
+  &lt;/TraceoraProvider&gt;
+);</code></pre>
+<p>I’d start with the order history button. Swap in a GET route that already exists in your app and render this component inside <code>App</code>.</p>
+<pre><code class="language-tsx">import { useState } from "react";
+import { useTrace } from "@traceora/react";
+
+export function OrderHistory() {
+  const startTrace = useTrace();
+  const [status, setStatus] = useState("Check orders");
+
+  async function checkOrders() {
+    const trace = startTrace("Check orders");
+    setStatus("Checking…");
+    try {
+      const response = await trace.fetch("/api/orders");
+      const next = response.ok ? "Orders loaded" : "Couldn’t load orders";
+      setStatus(next);
+      trace.emit({
+        type: "STATE_CHANGE",
+        source: next,
+        metadata: { status: response.status },
+      });
+    } catch {
+      setStatus("Network error");
+      trace.emit({ type: "STATE_CHANGE", source: "Network error" });
+    }
+  }
+
+  return &lt;button onClick={checkOrders}&gt;{status}&lt;/button&gt;;
+}</code></pre>
+<p>Click the button and select <strong>Check orders</strong> in the floating panel. The request and the status update share the ID you got from <code>startTrace</code>. An HTTP 400 still resolves the fetch promise. In that case <code>response.ok</code> is false and the button reads “Couldn’t load orders”. Put all your error handling in <code>catch</code> and you’ll miss it.</p>
+<p>You can also enable <code>autoTrace</code> for ordinary clicks. I reach for the explicit handle when there’s an <code>await</code> between the click and the request. By then the user might have clicked something else. Keeping the handle in the function makes it clear which click I mean.</p>
+
+<h2>Where the server events come from</h2>
+<p>Adding the React provider alone won’t show you a Prisma query. In development, register the <a href="https://traceora-web.vercel.app/docs/express">Express middleware</a> before your routes. The browser sends a trace ID in <code>X-Traceora-TraceId</code>. The middleware sends recorded events back in <code>X-Traceora-Events</code>. The <a href="https://traceora-web.vercel.app/docs/node">Node adapter</a> keeps track of the request across async calls and can time Prisma or Mongoose operations.</p>
+<p>There’s a catch I’d check first if your trace looks incomplete. Once Express has sent the response headers, it’s too late to put anything else in them. A job that finishes after <code>res.json()</code> can be missing from that browser view even if it ran. The <a href="https://traceora-web.vercel.app/docs/next">Next.js guide</a> covers a similar distinction between Node Route Handlers and Server Actions.</p>
+<p>Suppose you change the quantity in your cart from one to two. The total doubles, then a second later you’re back to one. I’d open <a href="https://traceora-web.vercel.app/docs/state">State</a> and look for the update that put the old value back. Did a TanStack Query mutation roll back after a failed request? Did another write to the Zustand store land while the request was in flight?</p>
+<p>When the quantity is right but the cart takes forever to update, I use the <a href="https://traceora-web.vercel.app/docs/performance">performance view</a> to check the timing behind each suggestion. You can send spans to your own OpenTelemetry adapter, too. If the cart crashes during a render, the <a href="https://traceora-web.vercel.app/docs/vite-plugin">Vite plugin</a> lets you jump from the error frame to your editor.</p>
+
+<h2>When it only happens in CI</h2>
+<p>The most annoying green checkmark is the one you get after clicking “Re-run failed jobs” without changing a thing. I want the first run back.</p>
+<p>The <a href="https://traceora-web.vercel.app/docs/playwright">Playwright integration</a> lets you save it. Install <code>@traceora/playwright</code> as a dev dependency and enable the provider in the app you’re testing. This hook reads the timeline while the page is still open.</p>
+<pre><code class="language-typescript">import { test } from "@playwright/test";
+import { attachTraceoraReport } from "@traceora/playwright";
+
+test.afterEach(async ({ page }, testInfo) =&gt; {
+  await attachTraceoraReport(page, testInfo, { maxEvents: 300 });
+});</code></pre>
+<p>Download <code>traceora-report.json</code> from the failed run and choose <strong>Open report</strong> in DevTools. Request bodies, headers and database arguments are off by default. I’d still <a href="https://traceora-web.vercel.app/docs/reports">review the JSON</a> before sharing it. An email address in a URL is still an email address.</p>
+<p>If you try <a href="https://traceora-web.vercel.app/docs">Traceora</a> and still have to open another tab to figure out what happened, <a href="https://github.com/zuhaib-dev/traceora/issues">tell me what you went looking for</a>. That’s the feedback I can use.</p>
+<p>For my checkout, I’d add one event just after the transaction commits. I’d call it <code>Order saved</code>. If that ever shows up next to “Checkout failed”, I know exactly where I’m picking up the investigation.</p>
+    `.trim(),
+  },
   {
     slug: "the-human-element-in-an-agi-world",
     title: "The Human Element in an AGI World: Why Our Imperfections Are Our Greatest Feature",

@@ -2,5 +2,6 @@
 
 This section contains technical articles focusing on software architecture, AI agents, and web development.
 
+- [Why I Built Traceora](https://www.zuhaibrashid.com/blogs/why-i-built-traceora) — Debug a failed checkout using a local timeline, MCP and Playwright.
 - [Escaping Tutorial Hell](https://zuhaibrashid.com/blogs/escaping-tutorial-hell-as-a-developer)
 - [Next.js Security](https://zuhaibrashid.com/blogs/nextjs-security-issues-and-prevention)

@@ -131,7 +131,7 @@ export default function BlogsClient() {
                   src={blog.coverImage}
                   alt={blog.title}
                   fill
-                  className="object-cover group-hover:scale-105 transition-transform duration-500"
+                  className={blog.showFullCover ? "object-contain bg-white" : "object-cover group-hover:scale-105 transition-transform duration-500"}
                   unoptimized={blog.coverImage.endsWith(".gif")}
                 />
               </div>

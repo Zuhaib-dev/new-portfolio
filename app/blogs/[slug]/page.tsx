@@ -99,12 +99,12 @@ export default async function BlogPostPage({ params }: Props) {
       </Link>
 
       {/* Cover image */}
-      <div className="relative w-full h-56 rounded-2xl overflow-hidden mb-8">
+      <div className={`relative w-full rounded-2xl overflow-hidden mb-8 ${blog.showFullCover ? "aspect-[1200/630]" : "h-56"}`}>
         <Image
           src={blog.coverImage}
           alt={blog.title}
           fill
-          className="object-cover"
+          className={blog.showFullCover ? "object-contain" : "object-cover"}
           priority
           unoptimized={blog.coverImage.endsWith(".gif")}
         />
@@ -157,6 +157,7 @@ export default async function BlogPostPage({ params }: Props) {
         dangerouslySetInnerHTML={{ __html: sanitizeHtml(highlightedContent, {
           allowedTags: [
             ...sanitizeHtml.defaults.allowedTags,
+            ...(blog.inlineImages?.length ? ["img"] : []),
             'pre', 'code', 'span', 'figure', 'figcaption',
             'h1', 'h2', 'h3', 'h4', 'h5', 'h6',
             'details', 'summary', 'mark', 'kbd', 'abbr',
@@ -165,7 +166,7 @@ export default async function BlogPostPage({ params }: Props) {
             ...sanitizeHtml.defaults.allowedAttributes,
             '*':  ['class', 'id', 'data-*', 'aria-*', 'style'],
             'a':  ['href', 'name', 'target', 'rel'],
-            'img': ['src', 'srcset', 'alt', 'title', 'width', 'height', 'loading'],
+            'img': [{ name: 'src', values: blog.inlineImages ?? [] }, 'alt', 'title', 'width', 'height', 'loading'],
             'pre': ['class', 'data-language'],
             'code': ['class', 'data-language'],
           },
