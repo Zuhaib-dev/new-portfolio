@@ -1,26 +1,29 @@
-import { getNowPlaying } from '@/lib/lastfm';
-import { NextResponse } from 'next/server';
-import { rateLimit, getClientIp } from '@/lib/rate-limit';
+import { getSpotifyTrack } from "@/lib/spotify";
+import { getNowPlaying } from "@/lib/lastfm";
+import { NextResponse } from "next/server";
+import { rateLimit, getClientIp } from "@/lib/rate-limit";
 
-export const dynamic = 'force-dynamic';
+export const dynamic = "force-dynamic";
 
 export async function GET(request: Request) {
   const ip = getClientIp(request);
-  const { limited, retryAfterMs } = rateLimit(ip, 'spotify', 30, 60_000);
+  const { limited, retryAfterMs } = rateLimit(ip, "spotify", 30, 60_000);
 
   if (limited) {
     return NextResponse.json(
-      { error: 'Too many requests' },
+      { error: "Too many requests" },
       {
         status: 429,
-        headers: { 'Retry-After': String(Math.ceil(retryAfterMs / 1000)) },
-      }
+        headers: { "Retry-After": String(Math.ceil(retryAfterMs / 1000)) },
+      },
     );
   }
   try {
+    const spotify=await getSpotifyTrack().catch(()=>null);
+    if(spotify) return NextResponse.json(spotify);
     const response = await getNowPlaying();
 
-    if (!response || response.status === 204 || response.status > 400) {
+    if (!response || response.status === 204 || !response.ok) {
       return NextResponse.json({ hasTrack: false });
     }
 
@@ -32,20 +35,22 @@ export async function GET(request: Request) {
     }
 
     const track = tracks[0];
-    
-    // Check if the track is currently playing ("@attr" property with "nowplaying": "true")
-    const isPlaying = track['@attr']?.nowplaying === 'true';
 
-    // Last.fm doesn't provide a direct Spotify URL, but we can provide a Last.fm URL
-    // or keep the UI generic
+    // Check if the track is currently playing ("@attr" property with "nowplaying": "true")
+    const isPlaying = track["@attr"]?.nowplaying === "true";
+
     const songUrl = track.url;
     const title = track.name;
-    const artist = track.artist['#text'];
-    const album = track.album['#text'];
-    const albumImageUrl = track.image.find((img: any) => img.size === 'extralarge')?.['#text'] || 
-                          track.image.find((img: any) => img.size === 'large')?.['#text'] || '';
+    const artist = track.artist["#text"];
+    const album = track.album?.["#text"];
+    const images: { size: string; "#text": string }[] = track.image ?? [];
+    const albumImageUrl =
+      images.find((img) => img.size === "extralarge")?.["#text"] ||
+      images.find((img) => img.size === "large")?.["#text"] ||
+      "";
 
     return NextResponse.json({
+      source: "lastfm",
       album,
       albumImageUrl,
       artist,
@@ -54,8 +59,7 @@ export async function GET(request: Request) {
       songUrl,
       title,
     });
-  } catch (error) {
+  } catch {
     return NextResponse.json({ hasTrack: false });
   }
 }
-

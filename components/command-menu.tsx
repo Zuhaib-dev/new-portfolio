@@ -1,20 +1,48 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
 import {
-  ArrowDown, ArrowUp, ArrowUpRight, BookOpen, BriefcaseBusiness, Cat,
-  Check, CodeXml, CornerDownLeft, FileText, Film, FolderOpen, GraduationCap,
-  House, Laptop, Mail, Monitor, Moon, MousePointer2, Newspaper, SearchX,
-  Shield, Sun, Terminal, UserRound, Volume2, VolumeX,
+  ArrowDown,
+  ArrowUp,
+  ArrowUpRight,
+  BookOpen,
+  BriefcaseBusiness,
+  Cat,
+  Check,
+  CodeXml,
+  CornerDownLeft,
+  FileText,
+  Film,
+  FolderOpen,
+  GraduationCap,
+  House,
+  Laptop,
+  Mail,
+  Monitor,
+  Moon,
+  MousePointer2,
+  Newspaper,
+  SearchX,
+  Shield,
+  Sun,
+  Terminal,
+  UserRound,
+  Volume2,
+  VolumeX,
 } from "lucide-react";
 import { socialLinks } from "@/lib/social-links";
 import { useFollower, type FollowerType } from "@/hooks/use-follower";
-import { useFeedback } from "./sound-provider";
+import { feedback, useFeedback } from "./sound-provider";
 import {
-  CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList,
+  CommandDialog,
+  CommandEmpty,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
 } from "@/components/ui/command";
 
 const navigation = [
@@ -37,8 +65,11 @@ const navigation = [
 ];
 
 const followers: [FollowerType, string][] = [
-  ["oneko", "Pixel cat"], ["oneko-white", "White pixel cat"],
-  ["oneko-multiple", "Pack of cats"], ["custom", "Modern cat"], ["off", "Disable cursor follower"],
+  ["oneko", "Pixel cat"],
+  ["oneko-white", "White pixel cat"],
+  ["oneko-multiple", "Pack of cats"],
+  ["custom", "Modern cat"],
+  ["off", "Disable cursor follower"],
 ];
 
 type SearchEntry = { slug: string; title: string; image: string; tags: string[] };
@@ -64,13 +95,18 @@ function PaletteResults({ projects, articles, close }: SearchIndex & { close: ()
   const { enabled, toggle } = useFeedback();
   const dark = resolvedTheme === "dark";
   const go = (href: string) => {
+    feedback("collapse");
     close();
     router.push(href);
   };
 
   return (
     <>
-      <CommandInput placeholder="Search pages, projects, posts…" value={query} onValueChange={setQuery} />
+      <CommandInput
+        placeholder="Search pages, projects, posts…"
+        value={query}
+        onValueChange={setQuery}
+      />
       <CommandList>
         <CommandEmpty>
           <SearchX size={22} />
@@ -80,15 +116,30 @@ function PaletteResults({ projects, articles, close }: SearchIndex & { close: ()
         </CommandEmpty>
         <CommandGroup heading="Navigate">
           {navigation.map(({ title, href, Icon, key }) => (
-            <CommandItem key={href} value={title} keywords={[href, ...(key === "w" ? ["work"] : [])]} onSelect={() => go(href)}>
-              <Icon /><span>{title}</span>{key && <kbd>{key.toUpperCase()}</kbd>}
+            <CommandItem
+              key={href}
+              value={title}
+              keywords={[href, ...(key === "w" ? ["work"] : [])]}
+              onSelect={() => go(href)}
+            >
+              <Icon />
+              <span>{title}</span>
+              {key && <kbd>{key.toUpperCase()}</kbd>}
             </CommandItem>
           ))}
         </CommandGroup>
-        {[{ heading: "Projects", base: "/projects/", entries: projects }, {heading: "Blog posts", base: "/blogs/", entries: articles}].map(({heading,base,entries}) => (
+        {[
+          { heading: "Projects", base: "/projects/", entries: projects },
+          { heading: "Blog posts", base: "/blogs/", entries: articles },
+        ].map(({ heading, base, entries }) => (
           <CommandGroup key={heading} heading={heading}>
-            {entries.map(({slug, title, image, tags}) => (
-              <CommandItem key={slug} value={title} keywords={[heading, ...tags]} onSelect={() => go(base + slug)}>
+            {entries.map(({ slug, title, image, tags }) => (
+              <CommandItem
+                key={slug}
+                value={title}
+                keywords={[heading, ...tags]}
+                onSelect={() => go(base + slug)}
+              >
                 <Image width={44} height={26} src={image} alt="" />
                 <span>{title}</span>
               </CommandItem>
@@ -96,30 +147,80 @@ function PaletteResults({ projects, articles, close }: SearchIndex & { close: ()
           </CommandGroup>
         ))}
         <CommandGroup heading="Preferences">
-          <CommandItem keywords={["toggle theme", "appearance"]} onSelect={() => { setTheme(dark ? "light" : "dark"); close(); }}>
-            {dark ? <Sun /> : <Moon />}<span>Switch to {dark ? "light" : "dark"} mode</span><kbd>T</kbd>
+          <CommandItem
+            keywords={["toggle theme", "appearance"]}
+            onSelect={() => {
+              feedback("toggle");
+              setTheme(dark ? "light" : "dark");
+              close();
+            }}
+          >
+            {dark ? <Sun /> : <Moon />}
+            <span>Switch to {dark ? "light" : "dark"} mode</span>
+            <kbd>T</kbd>
           </CommandItem>
-          <CommandItem data-feedback-toggle keywords={["mute","volume","feedback"]} onSelect={() => { toggle(); close(); }}>
-            {enabled ? <VolumeX /> : <Volume2 />}<span>Turn {enabled ? "off" : "on"} sound and haptics</span>
+          <CommandItem
+            value="Sound and haptics"
+            data-feedback-toggle
+            keywords={["mute", "unmute", "volume", "feedback", "audio", "turn on sound", "turn off sound"]}
+            onSelect={() => {
+              toggle();
+              close();
+            }}
+          >
+            {enabled ? <VolumeX /> : <Volume2 />}
+            <span>Turn {enabled ? "off" : "on"} sound and haptics</span>
           </CommandItem>
-          {followers.map(([value,title]) => (
-            <CommandItem key={value} keywords={["cursor follower"]} onSelect={() => { setFollowerType(value); close(); }}>
-              {value === "off" ? <MousePointer2 /> : <Cat />}<span>{title}</span>
+          {followers.map(([value, title]) => (
+            <CommandItem
+              key={value}
+              keywords={["cursor follower"]}
+              onSelect={() => {
+                feedback("select");
+                setFollowerType(value);
+                close();
+              }}
+            >
+              {value === "off" ? <MousePointer2 /> : <Cat />}
+              <span>{title}</span>
               {value === followerType && <Check className="ml-auto" aria-label="Active" />}
             </CommandItem>
           ))}
         </CommandGroup>
         <CommandGroup heading="Elsewhere">
-          {socialLinks.map(({icon: Icon, href, label}) => (
-            <CommandItem key={href} value={label} onSelect={() => { window.open(href,"_blank","noopener,noreferrer"); close(); }}>
-              <Icon /><span>{label}</span><ArrowUpRight className="ml-auto" />
+          {socialLinks.map(({ icon: Icon, href, label }) => (
+            <CommandItem
+              key={href}
+              value={label}
+              onSelect={() => {
+                feedback("collapse");
+                window.open(href, "_blank", "noopener,noreferrer");
+                close();
+              }}
+            >
+              <Icon />
+              <span>{label}</span>
+              <ArrowUpRight className="ml-auto" />
             </CommandItem>
           ))}
         </CommandGroup>
       </CommandList>
       <div className="palette-footer" aria-hidden>
-        <span><kbd><ArrowUp /></kbd><kbd><ArrowDown /></kbd> Navigate</span>
-        <span><kbd><CornerDownLeft /></kbd> Select</span>
+        <span>
+          <kbd>
+            <ArrowUp />
+          </kbd>
+          <kbd>
+            <ArrowDown />
+          </kbd>{" "}
+          Navigate
+        </span>
+        <span>
+          <kbd>
+            <CornerDownLeft />
+          </kbd>{" "}
+          Select
+        </span>
         <span>Zuhaib Rashid</span>
       </div>
     </>
@@ -128,25 +229,43 @@ function PaletteResults({ projects, articles, close }: SearchIndex & { close: ()
 
 export function CommandMenu(index: SearchIndex) {
   const [open, setOpen] = useState(false);
+  const changeOpen = useCallback((value: boolean) => {
+    feedback(value ? "expand" : "collapse");
+    setOpen(value);
+  }, []);
   const router = useRouter();
   const { resolvedTheme, setTheme } = useTheme();
 
   useEffect(() => {
-    const show = () => setOpen(true);
+    const show = () => changeOpen(true);
     function handleKey(event: KeyboardEvent) {
       if (event.isComposing || event.defaultPrevented || event.altKey) return;
       const key = event.key.toLowerCase();
       if (key === "k" && (event.metaKey || event.ctrlKey)) {
         event.preventDefault();
-        if (!event.repeat) setOpen(value => !value);
+        if (!event.repeat) changeOpen(!open);
         return;
       }
       if (open || event.metaKey || event.ctrlKey || event.repeat || event.shiftKey) return;
-      if (event.target instanceof HTMLElement &&
-        (event.target.isContentEditable || event.target.closest('input, textarea, select, [role="menu"], [role="dialog"], [role="textbox"]'))) return;
-      const page = navigation.find(item => item.key === key);
-      if (page) router.push(page.href);
-      if (key === "t") setTheme(resolvedTheme === "dark" ? "light" : "dark");
+      if (
+        event.target instanceof HTMLElement &&
+        (event.target.isContentEditable ||
+          event.target.closest(
+            'input, textarea, select, [role="menu"], [role="dialog"], [role="textbox"]',
+          ))
+      )
+        return;
+      if(key==="/") {event.preventDefault(); changeOpen(true);return;}
+      const page = navigation.find((item) => item.key === key);
+      if (page) {
+        if(page.href.includes("#"))feedback("section");
+        router.push(page.href);
+      }
+      if (key === "t") {
+        const next = resolvedTheme === "dark" ? "light" : "dark";
+        feedback("toggle");
+        setTheme(next);
+      }
     }
     window.addEventListener(searchEvent, show);
     document.addEventListener("keydown", handleKey);
@@ -154,10 +273,10 @@ export function CommandMenu(index: SearchIndex) {
       window.removeEventListener(searchEvent, show);
       document.removeEventListener("keydown", handleKey);
     };
-  }, [open, router, resolvedTheme, setTheme]);
+  }, [open, router, resolvedTheme, setTheme, changeOpen]);
 
   return (
-    <CommandDialog open={open} onOpenChange={setOpen}>
+    <CommandDialog open={open} onOpenChange={changeOpen}>
       <PaletteResults {...index} close={() => setOpen(false)} />
     </CommandDialog>
   );

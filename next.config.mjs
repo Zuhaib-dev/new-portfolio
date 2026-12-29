@@ -44,7 +44,7 @@ const nextConfig = {
               default-src 'self';
               script-src 'self' 'unsafe-inline' https://vercel.live https://va.vercel-scripts.com https://www.clarity.ms https://scripts.clarity.ms https://c.bing.com https://www.googletagmanager.com https://tagassistant.google.com;
               style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://tagassistant.google.com;
-              img-src 'self' https://lastfm.freetls.fastly.net blob: data: https://*.clarity.ms https://c.bing.com https://github-readme-stats.vercel.app https://github-readme-streak-stats.herokuapp.com https://github-readme-activity-graph.vercel.app https://github-profile-trophy.vercel.app https://rydexx.netlify.app https://www.googletagmanager.com https://www.google-analytics.com;
+              img-src 'self' https://i.scdn.co https://lastfm.freetls.fastly.net blob: data: https://*.clarity.ms https://c.bing.com https://github-readme-stats.vercel.app https://github-readme-streak-stats.herokuapp.com https://github-readme-activity-graph.vercel.app https://github-profile-trophy.vercel.app https://rydexx.netlify.app https://www.googletagmanager.com https://www.google-analytics.com;
               font-src 'self' https://fonts.gstatic.com;
               connect-src 'self' https://sentry.io https://*.sentry.io https://*.ingest.us.sentry.io https://*.clarity.ms https://c.bing.com https://github-readme-activity-graph.vercel.app https://www.googletagmanager.com https://www.google-analytics.com https://analytics.google.com https://stats.g.doubleclick.net https://github-contributions-api.jogruber.de;
               object-src 'none';

@@ -1,3 +1,4 @@
+import { articleSections } from "@/lib/article-sections";
 import { getProjectBySlug, projects } from "@/lib/projects-data";
 import { notFound } from "next/navigation";
 
@@ -6,8 +7,10 @@ export function generateStaticParams() {
     slug: project.slug,
   }));
 }
-import Image from "next/image";
-import { ExternalLink, Layers } from "lucide-react";
+import Link from "next/link";
+import ProjectPreview from "@/components/project-preview";
+import ArticleOutline from "@/components/article-outline";
+import { ArrowLeft, ExternalLink, Layers } from "lucide-react";
 import { FaGithub, FaNpm } from "react-icons/fa6";
 import type { Metadata } from "next";
 import sanitizeHtml from "sanitize-html";
@@ -54,8 +57,9 @@ export default async function ProjectCaseStudy({ params }: Props) {
     notFound();
   }
 
+  const { content, items } = articleSections(project.content ?? "", !!project.quickstart);
   return (
-    <div className="archive">
+    <div className="archive reading">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -76,7 +80,12 @@ export default async function ProjectCaseStudy({ params }: Props) {
           }),
         }}
       />
-      <header className="mb-10">
+      <header className="mb-10 reading-head">
+        <div className="reading-meta">
+          <Link href="/projects">
+            <ArrowLeft size={15} /> Projects
+          </Link>
+        </div>
         <h1>{project.title}</h1>
         <p className="leading-relaxed text-muted-foreground">{project.description}</p>
         {(project.weeklyDownloads || project.label) && (
@@ -131,27 +140,18 @@ export default async function ProjectCaseStudy({ params }: Props) {
           ))}
         </div>
 
-        <div className="preview" data-project={project.slug}>
-          <Image
-            src={project.image}
-            alt={project.title}
-            fill
-            className="object-cover"
-            priority
-            sizes="(max-width: 700px) 100vw, 880px"
-            unoptimized={project.image.endsWith(".gif")}
-          />
-        </div>
+        <ProjectPreview slug={project.slug} image={project.image} title={project.title} priority />
       </header>
 
-      <ProjectQuickstart project={project} />
+      <ArticleOutline items={items} />
+      <ProjectQuickstart slug={project.slug} quickstart={project.quickstart} />
 
       {/* Case Study Content */}
       <article className="prose dark:prose-invert max-w-none prose-h2:font-semibold prose-h2:tracking-tight prose-a:text-[var(--lake)]">
         {project.content ? (
           <div
             dangerouslySetInnerHTML={{
-              __html: sanitizeHtml(project.content, {
+              __html: sanitizeHtml(content, {
                 allowedTags: [
                   ...sanitizeHtml.defaults.allowedTags,
                   "pre",

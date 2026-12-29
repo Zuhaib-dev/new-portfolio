@@ -1,9 +1,11 @@
 "use client";
+import { feedback } from "./sound-provider";
 
 import Link from "next/link";
 import LakeCover from "./lake-cover";
 import { ProfileActions } from "./header";
-import { Copy, Mail, Terminal, Check, ArrowUpRight, MapPin, Music2 } from "lucide-react";
+import { Copy, Mail, Terminal, Check, ArrowUpRight, MapPin } from "lucide-react";
+import { FaSpotify } from "react-icons/fa6";
 import { socialLinks, email } from "@/lib/social-links";
 import Image from "next/image";
 import { useState, useEffect, useRef } from "react";
@@ -33,8 +35,10 @@ function CopyButton({ value, label }: { value: string; label: string }) {
   async function copy() {
     try {
       await navigator.clipboard.writeText(value);
+      feedback("copied");
       setStatus("Copied");
     } catch {
+      feedback("error");
       setStatus(value);
     }
     clearTimeout(timer.current);
@@ -42,7 +46,12 @@ function CopyButton({ value, label }: { value: string; label: string }) {
   }
 
   return (
-    <button onClick={copy} aria-label={label} title={label} className="copy-action">
+    <button
+      onClick={copy}
+      aria-label={label}
+      title={label}
+      className="copy-action"
+    >
       {status === "Copied" ? <Check size={14} /> : <Copy size={14} />}
       <span role="status">{status}</span>
     </button>
@@ -51,10 +60,12 @@ function CopyButton({ value, label }: { value: string; label: string }) {
 
 type Track = {
   isPlaying: boolean;
+  source: "spotify" | "lastfm";
   songUrl: string;
   title: string;
   artist: string;
   albumImageUrl: string;
+  album: string;
 };
 
 function Listening() {
@@ -65,36 +76,53 @@ function Listening() {
       if (document.hidden) return;
       try {
         const res = await fetch("/api/spotify", { signal: controller.signal });
-        if (!res.ok) return;
+        if (!res.ok) {
+          setTrack(null);
+          return;
+        }
         const data = await res.json();
         setTrack(data.hasTrack ? data : null);
       } catch {
-        // A missing listening history shouldn't block the profile.
+        if (!controller.signal.aborted) setTrack(null);
       }
     }
     refresh();
-    const timer = setInterval(refresh, 30000);
+    document.addEventListener("visibilitychange", refresh);
+    const timer = setInterval(refresh, 60000);
     return () => {
+      document.removeEventListener("visibilitychange", refresh);
       controller.abort();
       clearInterval(timer);
     };
   }, []);
-  if (!track) return null;
+  const playing = !!track?.isPlaying;
+  const spotifyUrl=track?.source==="spotify" ? track.songUrl :
+    track ? "https://open.spotify.com/search/" + encodeURIComponent(track.title+" "+track.artist) :
+    "https://open.spotify.com/";
   return (
-    <a className="listening" href={track.songUrl} target="_blank" rel="noreferrer">
-      {track.albumImageUrl ? (
-        <Image unoptimized src={track.albumImageUrl} width={46} height={46} alt="" />
-      ) : (
-        <Music2 size={24} />
-      )}
-      <span className="min-w-0">
-        <span className="block text-xs">{track.isPlaying ? "Listening now" : "Last played"}</span>
-        <span className="block truncate">
-          <strong>{track.title}</strong> · {track.artist}
-        </span>
+    <div className="listening" data-playing={playing}>
+      <span className="turntable" aria-hidden="true">
+        <span className="vinyl" />
+        {track?.albumImageUrl ?
+          <Image unoptimized src={track.albumImageUrl} width={60} height={60} alt="" /> :
+          <span className="sleeve"/>}
       </span>
-      <ArrowUpRight className="ml-auto shrink-0" size={16} />
-    </a>
+      <div className="min-w-0">
+        <span className="player-status">
+          <FaSpotify size={15}/> Spotify
+          {playing && <span className="equalizer" aria-hidden="true">
+            {[8,13,6,10].map((height,i)=><i key={i} style={{height, animationDelay: -i*.16+"s"}}/>)}
+          </span>}
+        </span>
+        <strong className="block truncate">{track?.title || "Player idle"}</strong>
+        {track ? <a className="block truncate text-xs" href={track.songUrl} target="_blank" rel="noreferrer">
+          {playing ? "" : "Last played · "}{track.artist}{track.album ? " · "+track.album : ""}
+        </a> : <span className="block text-xs">Nothing playing right now</span>}
+      </div>
+      <a className="spotify-action" href={spotifyUrl} aria-label={track?"Find "+track.title+" on Spotify":"Open Spotify"} target="_blank" rel="noreferrer">
+        <span>{track?"Listen":"Open Spotify"}</span><ArrowUpRight size={16}/>
+      </a>
+    </div>
   );
 }
 

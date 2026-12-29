@@ -1,4 +1,5 @@
 "use client";
+import { feedback } from "./sound-provider";
 
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -47,12 +48,14 @@ export default function Contact({ standalone = false }: { standalone?: boolean }
       const data = await response.json();
 
       if (response.ok) {
+        feedback("success");
         setIsSuccess(true);
         setFormData({ name: "", email: "", subject: "", message: "", website: "" });
       } else {
         throw new Error(data.message || "Failed to send message");
       }
     } catch (error) {
+      feedback("error");
       toast({
         title: "Error",
         description: error instanceof Error ? error.message : "Failed to send message",

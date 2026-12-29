@@ -43,7 +43,7 @@
     --rule: #dedee2;
     --panel: #f7f7f9;
     --edge: clamp(16px, 4vw, 24px);
-    --column: 36rem;
+    --column: 42.5rem;
     --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
     --display: "Playfair Display Variable", Georgia, serif;
   }
@@ -339,7 +339,7 @@ html:not(.dark) .bloom { display: none; }
 .section-index li[data-visited] a::before { background: hsl(var(--border)); border-color: hsl(var(--border)); }
 .section-index button { gap: 10px; margin-top: 10px; height: 33px; }
 .section-index kbd { font-size: 11px; border: 1px solid var(--rule); border-radius: 4px; padding: 1px 5px; }
-@media (min-width: 980px) and (min-height: 510px) {
+@media (min-width: 1060px) and (min-height: 510px) {
   .section-index { display: block; top: min(22vh, 196px, calc(100vh - 410px)); }
 }
 .site-footer { padding: 22px var(--edge); color: hsl(var(--muted-foreground)); font-size: 12px; flex-wrap: wrap; gap: 12px; }
@@ -353,14 +353,14 @@ html:not(.dark) .bloom { display: none; }
 .chapter > :is(h1,h2), .chapter-head { margin-bottom: 18px; }
 .chapter-head, .chapter-head a, .activity-summary, .activity-summary span, .project-links,
 .project-links a, .project ul, .skill-group ul, .skill-group li, .contact-links, .contact-links a,
-#contact form button, .blog-row, .directory-link, .project h3 {
+#contact form button, .directory-link, .project h3 {
   display: flex;
   align-items: center;
   gap: 7px;
 }
 .chapter-head, .activity-summary, .project h3 { justify-content: space-between; }
 .chapter-head a, .activity-summary, .history summary span span, .period, .skill-group h3,
-.blog-row p, .directory-link, .contact-links, .quote figcaption {
+.directory-link, .contact-links, .quote figcaption {
   color: hsl(var(--muted-foreground));
   font-size: 13px;
 }
@@ -391,11 +391,11 @@ html:not(.dark) .bloom { display: none; }
   align-items: center;
 }
 .history summary::-webkit-details-marker { display: none; }
-.history + .history, .skill-group + .skill-group, .blog-row + .blog-row, .directory-link + .directory-link, #personal-life {
+.history + .history, .skill-group + .skill-group, .directory-link + .directory-link, #personal-life {
   border-top: 1px dashed var(--rule);
 }
 .history summary span span, .directory-link strong { display: block; margin-top: 3px; }
-.history strong, .directory-link strong, .blog-row h3, .project h3 { font-size: 15px; font-weight: 570; line-height: 1.4; color: hsl(var(--foreground)); }
+.history strong, .directory-link strong, .project h3 { font-size: 15px; font-weight: 570; line-height: 1.4; color: hsl(var(--foreground)); }
 .mark {
   width: 40px; height: 40px;
   border: 1px solid var(--rule);
@@ -449,10 +449,8 @@ html:not(.dark) .bloom { display: none; }
 .skill-group h3 { margin-bottom: 12px; }
 .skill-group ul { flex-wrap: wrap; gap: 13px 20px; font-size: 14px; }
 .skill-group svg { width: 17px; height: 17px; }
-.blog-row, .directory-link { gap: 16px; padding-block: 14px; }
-.blog-row img { width: 22%; border-radius: 6px; border: 1px solid var(--rule); }
-.blog-row p { font-size: 12px; margin-top: 5px; }
-.blog-row > svg, .directory-link > svg:last-child { color: hsl(var(--muted-foreground)); margin-left: auto; flex-shrink: 0; }
+.directory-link { gap: 16px; padding-block: 14px; }
+.directory-link > svg:last-child { color: hsl(var(--muted-foreground)); margin-left: auto; flex-shrink: 0; }
 .directory-link > svg:first-child { flex-shrink: 0; margin-left: 5px; }
 .directory-link strong { margin: 0 0 3px; }
 .contact-links { column-gap: 20px; margin-bottom: 25px; }
@@ -488,12 +486,9 @@ html:not(.dark) .bloom { display: none; }
   .calendar span { border-radius: 1px; }
   .chapter h2 { font-size: 24px; }
   .chapter-head a { font-size: 12px; }
-  .blog-row { gap: 12px; }
-  .blog-row img { width: 26%; }
-  .blog-row p { font-size: 11px; }
   .inner-nav { gap: 12px; font-size: 13px; }
 }
-@media (max-width: 519px) {
+@media (max-width: 579px) {
   .project-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 359px) {
@@ -557,7 +552,7 @@ html:not(.dark) .bloom { display: none; }
   :is(.profile-actions, .intro-actions, .connections, #contact) :is(a, button):active, .bloom:active {
     transform: scale(.96);
   }
-  .work-action svg, .chapter-head svg, .project h3 svg, .directory-link > svg, .blog-row > svg {
+  .work-action svg, .chapter-head svg, .project h3 svg, .directory-link > svg {
     transition: transform 200ms var(--ease-out);
   }
 }
@@ -565,12 +560,12 @@ html:not(.dark) .bloom { display: none; }
   .section-index :is(a,button):hover, .connections :is(a,button):hover, .chapter-head a:hover,
   .project-links a:hover, .inner-nav a:hover, .site-footer a:hover, .contact-links a:hover { color: hsl(var(--foreground)); }
   .profile-actions > :hover, .work-action:hover { background-color: hsl(var(--muted) / .55); color: hsl(var(--foreground)); }
-  .intro > p a:hover, .blog-row:hover h3, .directory-link:hover strong, .history summary:hover strong { color: var(--lake); }
+  .intro > p a:hover, .directory-link:hover strong, .history summary:hover strong { color: var(--lake); }
   .project:hover { border-color: hsl(var(--muted-foreground) / .45); }
   .calendar span:hover { outline: 1px solid hsl(var(--foreground)); }
   @media (prefers-reduced-motion: no-preference) {
 
-    .work-action:hover svg, .project a:hover h3 svg, .blog-row:hover > svg { transform: translate(2px, -2px); }
+    .work-action:hover svg, .project a:hover h3 svg { transform: translate(2px, -2px); }
     .directory-link:hover > svg:last-child, .chapter-head a:hover svg { transform: translateX(3px); }
     .connections nav a:hover { transform: translateY(-2px); }
   }
@@ -586,7 +581,6 @@ html:not(.dark) .bloom { display: none; }
   }
 }
 
-.journal { max-width: 36rem; }
 .journal > p, .privacy-copy p { color: var(--ink); line-height: 1.75; margin-bottom: 24px; }
 .journal > h2, .privacy-copy h2 {
   margin: 32px 0 15px;
@@ -632,8 +626,6 @@ html:not(.dark) .bloom { display: none; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .collection, .chapter[data-entered] { animation: rise 250ms var(--ease-out) backwards; }
-  .inner-nav .profile-actions :is(.lucide-moon,.lucide-sun),
-  .portfolio .profile-actions :is(.lucide-moon,.lucide-sun) { animation: turn 250ms var(--ease-out); }
   .archive button:active { transform: scale(.97); }
   .archive button { transition: transform 120ms var(--ease-out), color 150ms, background-color 150ms; }
 }

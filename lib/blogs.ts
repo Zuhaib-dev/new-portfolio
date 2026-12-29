@@ -17,7 +17,7 @@ export const blogs: Blog[] = [
     description: "Checkout failed. Did the order go through? Here’s how I’d debug it with Traceora, from a React click to a database call and a second opinion over MCP.",
     date: "December 29, 2026",
     tags: ["Traceora", "Debugging", "MCP", "React", "Node.js", "Playwright"],
-    coverImage: "/why-i-built-traceora.png",
+    coverImage: "/why-i-built-traceora.webp",
     inlineImages: ["/traceora-devtools.png"],
     readTime: "6 min read",
     content: `
@@ -129,7 +129,7 @@ test.afterEach(async ({ page }, testInfo) =&gt; {
     description: "As Artificial General Intelligence inches closer to reality, our focus shouldn't just be on what machines can do, but on preserving the beautifully flawed essence of human creativity and connection.",
     date: "September 7, 2026",
     tags: ["AGI", "Philosophy", "Technology", "Future"],
-    coverImage: "/human-element.png",
+    coverImage: "/human-element.webp",
     readTime: "8 min read",
     content: `
 <h2>The Race to Perfection</h2>
@@ -157,7 +157,7 @@ test.afterEach(async ({ page }, testInfo) =&gt; {
       "How web architecture evolved from sitemaps, meta tags, and Lighthouse 100/100 to llms.txt, agents.md, MCP, and AI Readiness audits on is-agentic and ora.ai.",
     date: "August 29, 2026",
     tags: ["AI Agents", "Web Development", "Architecture", "SEO", "Next.js"],
-    coverImage: "/agentic-scores.png",
+    coverImage: "/agentic-scores.webp",
     readTime: "12 min read",
     content: `
 <h2>The Silent Paradigm Shift: The Web Has a New User</h2>
@@ -378,7 +378,7 @@ export async function POST(req: Request) {
       "My journey from watching endless 10-hour bootcamp videos to actually shipping real production applications.",
     date: "May 11, 2026",
     tags: ["Career", "Web Development", "Learning"],
-    coverImage: "/tutorial-hell.png",
+    coverImage: "/tutorial-hell.webp",
     readTime: "7 min read",
     content: `
 <h2>The Endless Loop of Learning</h2>
@@ -417,7 +417,7 @@ export async function POST(req: Request) {
       "A deep dive into recent Next.js security issues like SSRF in Server Actions and RSC vulnerabilities, with practical steps to secure your app.",
     date: "April 23, 2026",
     tags: ["Next.js", "Security", "Web Development", "DevOps"],
-    coverImage: "/nextjs-security.png",
+    coverImage: "/nextjs-security.webp",
     readTime: "8 min read",
     content: `
 <h2>The Shift in Next.js Security</h2>
@@ -481,7 +481,7 @@ export async function deletePost(postId: string) {
       "Optimize your Next.js web app to make it lightning fast — from image optimization to code splitting and caching strategies.",
     date: "January 31, 2026",
     tags: ["Frontend", "Next.js", "JavaScript", "Performance"],
-    coverImage: "/nextjs-performance.png",
+    coverImage: "/nextjs-performance.webp",
     readTime: "6 min read",
     content: `
 <h2>Why Performance Matters</h2>
@@ -563,7 +563,7 @@ ANALYZE=true npm run build</code></pre>
       "Understanding what taste means in design and development, and practical ways to sharpen your aesthetic sense.",
     date: "December 7, 2025",
     tags: ["Frontend", "Design", "Career"],
-    coverImage: "/developing-taste.png",
+    coverImage: "/developing-taste.webp",
     readTime: "4 min read",
     content: `
 <h2>What is Taste?</h2>

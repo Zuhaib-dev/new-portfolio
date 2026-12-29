@@ -10,8 +10,9 @@ export const getNowPlaying = async () => {
 
   return fetch(LASTFM_ENDPOINT, {
     headers: {
-      'Content-Type': 'application/json',
+      "Content-Type": "application/json",
     },
-    cache: 'no-store', // Ensures we don't cache the live status
+    next: { revalidate: 30 },
+    signal: AbortSignal.timeout(5000),
   });
 };

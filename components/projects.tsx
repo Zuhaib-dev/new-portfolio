@@ -1,7 +1,8 @@
 import { ArrowRight, ArrowUpRight, Globe, Layers } from "lucide-react";
 import { FaGithub } from "react-icons/fa6";
 import Link from "next/link";
-import Image from "next/image";
+import ProjectPreview from "./project-preview";
+import PixelTrail from "./pixel-trail";
 import { projects, type Project } from "@/lib/projects-data";
 import {
   SiNextdotjs,
@@ -39,9 +40,9 @@ const techIconMap: Record<string, { icon: React.ElementType; color: string; labe
   "React.js": { icon: SiReact, color: "#61DAFB", label: "React" },
   React: { icon: SiReact, color: "#61DAFB", label: "React" },
   "React 19": { icon: SiReact, color: "#61DAFB", label: "React 19" },
-  "Next.js": { icon: SiNextdotjs, color: "#ffffff", label: "Next.js" },
-  Nextjs: { icon: SiNextdotjs, color: "#ffffff", label: "Next.js" },
-  "Next.js 15": { icon: SiNextdotjs, color: "#ffffff", label: "Next.js 15" },
+  "Next.js": { icon: SiNextdotjs, color: "currentColor", label: "Next.js" },
+  Nextjs: { icon: SiNextdotjs, color: "currentColor", label: "Next.js" },
+  "Next.js 15": { icon: SiNextdotjs, color: "currentColor", label: "Next.js 15" },
   "Tailwind CSS": { icon: SiTailwindcss, color: "#38BDF8", label: "Tailwind CSS" },
   Tailwind: { icon: SiTailwindcss, color: "#38BDF8", label: "Tailwind" },
   TypeScript: { icon: SiTypescript, color: "#3178C6", label: "TypeScript" },
@@ -63,7 +64,7 @@ const techIconMap: Record<string, { icon: React.ElementType; color: string; labe
   Claude: { icon: TbBrain, color: "#D97706", label: "Claude AI" },
   Gemini: { icon: TbBrain, color: "#4285F4", label: "Gemini AI" },
   Supabase: { icon: SiSupabase, color: "#3ECF8E", label: "Supabase" },
-  Resend: { icon: SiResend, color: "#000000", label: "Resend" },
+  Resend: { icon: SiResend, color: "currentColor", label: "Resend" },
   Axios: { icon: SiAxios, color: "#5A29E4", label: "Axios" },
   Lenis: { icon: SiFramer, color: "#9333EA", label: "Lenis" },
   "Auth.js": { icon: TbShieldLock, color: "#8B5CF6", label: "Auth.js" },
@@ -73,30 +74,37 @@ const techIconMap: Record<string, { icon: React.ElementType; color: string; labe
   Cloudinary: { icon: SiCloudinary, color: "#3448C5", label: "Cloudinary" },
   Zustand: { icon: TbDatabase, color: "#a8a29e", label: "Zustand" },
   "React Query": { icon: SiReactquery, color: "#FF4154", label: "React Query" },
-  "Express.js": { icon: SiExpress, color: "#ffffff", label: "Express.js" },
-  "Socket.io": { icon: SiSocketdotio, color: "#010101", label: "Socket.io" },
+  "Express.js": { icon: SiExpress, color: "currentColor", label: "Express.js" },
+  "Socket.io": { icon: SiSocketdotio, color: "currentColor", label: "Socket.io" },
   WebGL: { icon: TbBrain, color: "#8B5CF6", label: "WebGL" },
   "UI Components": { icon: Layers, color: "#A78BFA", label: "UI Components" },
   OpenTelemetry: { icon: TbChartBar, color: "#F59E0B", label: "OpenTelemetry" },
   Playwright: { icon: TbVideo, color: "#2EAD33", label: "Playwright" },
 };
 
-export function ProjectCard({ project }: { project: Project }) {
+export function ProjectCard({
+  project,
+  archive = false,
+  priority = false,
+}: {
+  project: Project;
+  archive?: boolean;
+  priority?: boolean;
+}) {
+  const Heading = archive ? "h2" : "h3";
   const links = [
     { label: "Live demo", href: project.demoUrl, Icon: Globe },
     { label: "GitHub", href: project.githubUrl, Icon: FaGithub },
     { label: "npm", href: project.npmUrl, Icon: SiNpm },
   ];
   return (
-    <article className="project">
+    <article className="project" data-project={project.slug}>
       <Link href={"/projects/" + project.slug}>
-        <div className="preview" data-project={project.slug}>
-          <Image src={project.image} alt="" fill sizes="(max-width: 520px) 115vw, 430px" />
-        </div>
-        <h3>
+        <ProjectPreview slug={project.slug} image={project.image} priority={priority} />
+        <Heading>
           {project.title}
           <ArrowUpRight size={16} />
-        </h3>
+        </Heading>
       </Link>
       <p>{project.description}</p>
       {(project.weeklyDownloads || project.label) && (
@@ -109,12 +117,10 @@ export function ProjectCard({ project }: { project: Project }) {
             <li key={tag} title={tech.label}>
               <tech.icon
                 style={{
-                  color: ["#ffffff", "#000000", "#010101"].includes(tech.color)
-                    ? "currentColor"
-                    : tech.color,
+                  color: tech.color,
                 }}
               />
-              <span className="sr-only">{tech.label}</span>
+              <span className={archive ? undefined : "sr-only"}>{tech.label}</span>
             </li>
           ) : (
             <li key={tag}>{tag}</li>
@@ -131,6 +137,7 @@ export function ProjectCard({ project }: { project: Project }) {
               </a>
             ),
         )}
+        <PixelTrail />
       </div>
     </article>
   );
@@ -139,17 +146,15 @@ export function ProjectCard({ project }: { project: Project }) {
 export default function Projects() {
   return (
     <section id="projects" className="chapter">
-      <div className="chapter-head">
-        <h2>Projects</h2>
-        <Link href="/projects">
-          All projects <ArrowRight size={14} />
-        </Link>
-      </div>
+      <h2>Projects</h2>
       <div className="project-grid">
-        {projects.slice(0, 4).map((project) => (
+        {projects.slice(0, 2).map((project) => (
           <ProjectCard key={project.slug} project={project} />
         ))}
       </div>
+      <Link className="view-all" href="/projects">
+        View all projects <ArrowRight size={15} />
+      </Link>
     </section>
   );
 }

@@ -1,9 +1,9 @@
-import { ChevronDown, GraduationCap, Braces, School } from "lucide-react";
-
-const marks = [GraduationCap, Braces, School];
+import { ChevronDown } from "lucide-react";
+import Image from "next/image";
 
 const education = [
   {
+    logo: "/education/university.webp",
     institution: "Cluster University of Srinagar",
     degree: "Bachelor of Computer Applications (BCA)",
     period: "2026 – Present",
@@ -16,6 +16,7 @@ const education = [
     ],
   },
   {
+    logo: "/education/sheryians.webp",
     institution: "Sheryians Coding School",
     degree: "Full Stack Web Development Bootcamp",
     period: "Mar 2025 – Sep 2025",
@@ -28,7 +29,8 @@ const education = [
     ],
   },
   {
-    institution: "Govt. Higher Secondary School Zoohama",
+    logo: "/education/jkbose.webp",
+    institution: "JKBOSE",
     degree: "Higher Secondary Certificate — Medical Stream",
     period: "Apr 2023 – Jun 2025",
     location: "Zoohama, J&K",
@@ -45,13 +47,12 @@ export default function Education() {
   return (
     <section id="education" className="chapter">
       <h2>Education</h2>
-      {education.map((item, i) => {
-        const Icon = marks[i];
+      {education.map((item) => {
         return (
           <details key={item.institution} className="history">
             <summary>
               <span className="mark">
-                <Icon size={20} strokeWidth={1.75} />
+                <Image src={item.logo} width={36} height={36} alt="" unoptimized />
               </span>
               <span>
                 <strong>{item.institution}</strong>

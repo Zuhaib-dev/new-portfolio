@@ -80,7 +80,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
     },
     {
-      url: `${baseUrl}/July_2026.pdf`,
+      url: `${baseUrl}/Zuhaib-Rashid-Resume.pdf`,
       lastModified: now,
       changeFrequency: "monthly",
       priority: 0.7,

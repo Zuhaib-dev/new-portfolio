@@ -1,11 +1,30 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { play, setEnabled, setVolume, unlock, stopAll } from "@anaarsonist/ruido";
+import { WebHaptics } from "web-haptics";
 import { Volume2, VolumeX } from "lucide-react";
 import { DropdownMenuItem } from "@/components/ui/dropdown-menu";
 
 const preference = "portfolio-feedback";
-const clickGain = 0.25 * 1.3;
+const gainLevel = 0.325 * 1.35;
+const cueEvent = "portfolio:cue";
+
+const effects = {
+  select: { sound: "select", pulse:"selection" },
+  section: { sound:"open", pulse:"selection", emphasis:"subtle" },
+  expand: { sound:"open", pulse:"light", emphasis:"subtle" },
+  collapse: { sound:"close", pulse:"soft", emphasis:"subtle" },
+  toggle: { sound:"toggle", pulse:"rigid" },
+  copied: { sound:"success", pulse:"success", emphasis:"subtle" },
+  success: { sound:"success", pulse:"success" },
+  error: { sound:"error", pulse:"error" }
+} as const;
+
+type Cue=keyof typeof effects;
+export function feedback(name: Cue) {
+  window.dispatchEvent(new CustomEvent(cueEvent, { detail: name }));
+}
 
 function readPreference() {
   try {
@@ -17,7 +36,12 @@ function readPreference() {
 
 export function useFeedback() {
   const [enabled, setEnabled] = useState(true);
-  useEffect(() => setEnabled(readPreference()), []);
+  useEffect(() => {
+    const sync = (event: Event) => setEnabled((event as CustomEvent<boolean>).detail);
+    setEnabled(readPreference());
+    window.addEventListener(preference, sync);
+    return () => window.removeEventListener(preference, sync);
+  }, []);
 
   function toggle() {
     try {
@@ -29,7 +53,7 @@ export function useFeedback() {
     window.dispatchEvent(new CustomEvent(preference, { detail: !enabled }));
   }
 
-  return {enabled, toggle};
+  return { enabled, toggle };
 }
 
 export function FeedbackToggle() {
@@ -45,74 +69,44 @@ export function FeedbackToggle() {
 
 export default function SoundProvider() {
   useEffect(() => {
-    let context: AudioContext | undefined;
-    let buffer: AudioBuffer | undefined;
     let enabled = readPreference();
+    const haptics = new WebHaptics();
+    setEnabled(enabled);
+    setVolume(gainLevel);
 
-    // One short, filtered noise burst. Change the pitch for disclosure and navigation.
-    function tap(frequency: number, duration: number) {
-      if (!enabled) return;
-      try {
-        navigator.vibrate?.(duration);
-      } catch {
-        // Vibration depends on device support and permission.
-      }
-      try {
-        const audio = (context ??= new AudioContext());
-        if (audio.state === "suspended") void audio.resume().catch(() => {});
-        if (!buffer) {
-          buffer = audio.createBuffer(1, Math.floor(0.006 * audio.sampleRate), audio.sampleRate);
-          const samples = buffer.getChannelData(0);
-          for (let i = 0; i < samples.length; i++) {
-            samples[i] = (2 * Math.random() - 1) * Math.exp(-i / 25);
-          }
-        }
-        const filter = audio.createBiquadFilter();
-        filter.type = "bandpass";
-        filter.frequency.value = frequency;
-        filter.Q.value = 8;
-        const gain = audio.createGain();
-        gain.gain.value = clickGain;
-        const source = audio.createBufferSource();
-        source.buffer = buffer;
-        source.connect(filter).connect(gain).connect(audio.destination);
-        source.onended = () => {
-          source.disconnect();
-          filter.disconnect();
-          gain.disconnect();
-        };
-        source.start();
-      } catch {
-        // Web Audio may be blocked. Controls still work.
-      }
+    function emit(name:Cue) {
+      const effect=effects[name];
+      if(!enabled || !effect) return;
+      play(effect.sound,{emphasis:"emphasis" in effect? effect.emphasis:"normal"});
+      void haptics.trigger(effect.pulse).catch(()=>{});
     }
 
-    function handleClick(event: MouseEvent) {
-      if (!event.isTrusted || !(event.target instanceof Element)) return;
-      const target = event.target.closest(
-        'button,a,summary,[role="button"],[role="menuitem"],[role="tab"],[cmdk-item]',
-      );
-      if (!target || target.matches('[disabled],[aria-disabled="true"],[data-feedback-toggle]'))
-        return;
-      if (target.matches("summary")) {
-        tap(target.parentElement?.hasAttribute("open") ? 2500 : 4900, 10);
-      } else if (target.matches("a")) {
-        tap(3400, 7);
-      } else {
-        tap(4000, 8);
-      }
+    function handleClick(event:MouseEvent) {
+      if(!event.isTrusted || !(event.target instanceof Element)) return;
+      const target = event.target.closest("summary,button,a");
+      if(!target || target.matches(":disabled")) return;
+      if(target.matches("summary")) emit(target.parentElement?.hasAttribute("open") ? "collapse" : "expand");
+      else if(target.matches(".section-index a,.article-outline a,.view-all,[aria-label='Scroll to top']")) emit("section");
+      else if(target.matches(".collection-filters button,.bloom")) emit("select");
+      else if(target.matches(".lake-pause")) emit("toggle");
     }
+    const cue = (event:Event)=>emit((event as CustomEvent<Cue>).detail);
     function change(event: Event) {
       enabled = (event as CustomEvent<boolean>).detail;
-      if (enabled) tap(4600, 10);
+      setEnabled(enabled);
+      if(enabled) void unlock().then(ok=>{ if(ok) emit("toggle") });
+      else { stopAll();haptics.cancel(); }
     }
-    window.addEventListener("click", handleClick, true);
-    window.addEventListener(preference, change);
-    return () => {
-      window.removeEventListener("click", handleClick, true);
-      window.removeEventListener(preference, change);
-      void context?.close();
+    window.addEventListener("click",handleClick,true);
+    window.addEventListener(preference,change);
+    window.addEventListener(cueEvent,cue);
+    return ()=>{
+      window.removeEventListener("click",handleClick,true);
+      window.removeEventListener(preference,change);
+      window.removeEventListener(cueEvent,cue);
+      stopAll();
+      haptics.destroy();
     };
-  }, []);
+  },[]);
   return null;
 }

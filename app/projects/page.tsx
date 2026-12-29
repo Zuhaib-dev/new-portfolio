@@ -1,3 +1,4 @@
+import ArchiveHeading from "@/components/archive-heading";
 import type { Metadata } from "next";
 import { projects } from "@/lib/projects-data";
 import { ProjectCard } from "@/components/projects";
@@ -12,10 +13,13 @@ export const metadata: Metadata = {
 export default function ProjectsPage() {
   return (
     <div className="archive">
-      <h1>Projects</h1>
-      <div className="project-grid">
-        {projects.map((project) => (
-          <ProjectCard key={project.slug} project={project} />
+      <ArchiveHeading title="Projects" count={projects.length}>
+        The apps, libraries and developer tools I’ve built. Open a project for the source, demo and
+        build notes.
+      </ArchiveHeading>
+      <div className="project-list">
+        {projects.map((project, i) => (
+          <ProjectCard archive priority={i === 0} key={project.slug} project={project} />
         ))}
       </div>
     </div>

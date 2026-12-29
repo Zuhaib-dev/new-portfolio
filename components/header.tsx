@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useTheme } from "next-themes";
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, FileText, List, Menu, Moon, Search, Sun } from "lucide-react";
-import { FeedbackToggle } from "@/components/sound-provider";
+import { FeedbackToggle, feedback } from "@/components/sound-provider";
 import { openSearch, SearchShortcut } from "@/components/command-menu";
 import {
   DropdownMenu,
@@ -26,7 +26,6 @@ const sections = [
   ["more", "Elsewhere"],
   ["contact", "Contact"],
 ];
-
 
 export function SectionIndex() {
   const [current, setCurrent] = useState(0);
@@ -134,25 +133,41 @@ export function SectionIndex() {
 
 export function ProfileActions() {
   const { resolvedTheme, setTheme } = useTheme();
+  const ownCue=useRef(false);
   return (
     <div className="profile-actions">
       <Link href="/resume" aria-label="Resume" title="Resume">
         <FileText />
       </Link>
       <button
-        onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+        onClick={() => {
+          const theme = resolvedTheme === "dark" ? "light" : "dark";
+          feedback("toggle");
+          setTheme(theme);
+        }}
         aria-label="Toggle theme"
         title="Toggle theme"
       >
         <Sun className="hidden dark:block" />
         <Moon className="dark:hidden" />
       </button>
-      <DropdownMenu modal={false}>
+      <DropdownMenu
+        modal={false}
+        onOpenChange={(open) => {
+          if(open || !ownCue.current) feedback(open ? "expand" : "collapse");
+          ownCue.current=false;
+        }}
+      >
         <DropdownMenuTrigger aria-label="Navigation" title="Navigation">
           <Menu />
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="end" className="site-menu w-56 p-1.5 max-h-[75dvh] overflow-y-auto" sideOffset={6}>
-          <DropdownMenuItem onSelect={() => requestAnimationFrame(openSearch)}>
+        <DropdownMenuContent
+          align="end"
+          onClickCapture={event=>{ownCue.current=event.target instanceof Element && !!event.target.closest("[data-feedback-toggle],[data-open-search]")}}
+          className="site-menu w-56 p-1.5 max-h-[75dvh] overflow-y-auto"
+          sideOffset={6}
+        >
+          <DropdownMenuItem data-open-search onSelect={() => requestAnimationFrame(openSearch)}>
             <Search size={14} className="mr-2" /> Search <SearchShortcut />
           </DropdownMenuItem>
           <FeedbackToggle />
@@ -181,12 +196,25 @@ export default function Header() {
   return (
     <header className="inner-nav">
       <nav aria-label="Main">
-        <Link href="/" aria-label="Home"><ArrowLeft size={15} /><span>Home</span></Link>
-        <Link href="/projects" aria-current={pathname.startsWith("/projects") ? "page" : undefined}>Projects</Link>
-        <Link href="/blogs" aria-current={pathname.startsWith("/blogs") ? "page" : undefined}>Blog</Link>
+        <Link href="/" aria-label="Home">
+          <ArrowLeft size={15} />
+          <span>Home</span>
+        </Link>
+        <Link href="/projects" aria-current={pathname.startsWith("/projects") ? "page" : undefined}>
+          Projects
+        </Link>
+        <Link href="/blogs" aria-current={pathname.startsWith("/blogs") ? "page" : undefined}>
+          Blog
+        </Link>
       </nav>
-      <button className="open-search" onClick={openSearch} aria-label="Search portfolio" aria-haspopup="dialog">
-        <Search size={16} /><SearchShortcut />
+      <button
+        className="open-search"
+        onClick={openSearch}
+        aria-label="Search portfolio"
+        aria-haspopup="dialog"
+      >
+        <Search size={16} />
+        <SearchShortcut />
       </button>
       <ProfileActions />
     </header>

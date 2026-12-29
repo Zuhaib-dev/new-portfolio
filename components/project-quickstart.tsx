@@ -1,20 +1,23 @@
 "use client";
+import { feedback } from "./sound-provider";
 
 import { useState } from "react";
 import { Check, Copy, Terminal } from "lucide-react";
 import type { Project } from "@/lib/projects-data";
 
-export function ProjectQuickstart({ project }: { project: Project }) {
+export function ProjectQuickstart({ slug, quickstart }: Pick<Project, "quickstart" | "slug">) {
   const [copiedStep, setCopiedStep] = useState<number | null>(null);
 
-  if (!project.quickstart) return null;
+  if (!quickstart) return null;
 
   const copyCode = async (code: string, index: number) => {
     try {
       await navigator.clipboard.writeText(code);
+      feedback("copied");
       setCopiedStep(index);
       window.setTimeout(() => setCopiedStep(null), 1800);
     } catch {
+      feedback("error");
       setCopiedStep(null);
     }
   };
@@ -22,13 +25,15 @@ export function ProjectQuickstart({ project }: { project: Project }) {
   return (
     <section className="chapter mb-10 border-y border-dashed !px-0">
       <div className="mb-4">
-        <h2 className="mb-3">Quickstart</h2>
+        <h2 id="quickstart" className="mb-3">
+          Quickstart
+        </h2>
         <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">
-          {project.quickstart.intro}
+          {quickstart.intro}
         </p>
         <div className="mt-5 flex flex-wrap items-center gap-2">
           <span className="mr-1 text-xs font-semibold text-muted-foreground">Dependencies</span>
-          {project.quickstart.dependencies.map((dependency) => (
+          {quickstart.dependencies.map((dependency) => (
             <span
               key={dependency}
               className="rounded-full border border-border/60 bg-background/70 px-2.5 py-1 font-mono text-[11px] text-foreground/80"
@@ -40,7 +45,7 @@ export function ProjectQuickstart({ project }: { project: Project }) {
       </div>
 
       <ol className="divide-y divide-border/40">
-        {project.quickstart.steps.map((step, index) => {
+        {quickstart.steps.map((step, index) => {
           const copied = copiedStep === index;
           return (
             <li key={step.title} className="grid grid-cols-1 gap-4 py-6">
@@ -82,7 +87,7 @@ export function ProjectQuickstart({ project }: { project: Project }) {
         })}
       </ol>
 
-      {project.slug === "flourish-ui" && (
+      {slug === "flourish-ui" && (
         <p className="border-t border-border/40 py-4 text-xs text-muted-foreground">
           Run{" "}
           <code className="rounded bg-muted px-1.5 py-0.5 font-mono">
@@ -92,7 +97,7 @@ export function ProjectQuickstart({ project }: { project: Project }) {
           and is yours to customize.
         </p>
       )}
-      {project.slug === "traceora" && (
+      {slug === "traceora" && (
         <p className="border-t border-border/40 py-4 text-xs text-muted-foreground">
           Development captures stay in a bounded local timeline. Request bodies and headers are not
           collected unless you explicitly enable them.

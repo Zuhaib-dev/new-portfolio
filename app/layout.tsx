@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next/types";
 import "@fontsource-variable/inter";
 import "@fontsource-variable/playfair-display/wght-italic.css";
 import "./globals.css";
+import "./portfolio.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import Header from "@/components/header";
 import { CommandMenu } from "@/components/command-menu";
