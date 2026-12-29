@@ -23,6 +23,23 @@ const Command = React.forwardRef<
 ));
 Command.displayName = CommandPrimitive.displayName;
 
+// Prefer a title over a tag. Require whole search terms to occur together
+// within a field so that unrelated technology names cannot form a match.
+function rankCommand(value: string, search: string, keywords: string[] = []) {
+  const query = search.trim().toLowerCase();
+  const title = value.toLowerCase();
+  if (!query || title === query) return 1;
+  if (title.startsWith(query)) return 0.95;
+  if (title.includes(query)) return 0.85;
+  const fields = keywords.map((term) => term.toLowerCase());
+  if (fields.includes(query)) return 0.8;
+  return query
+    .split(/\s+/)
+    .every((word) => [title, ...fields].some((field) => field.includes(word)))
+    ? 0.5
+    : 0;
+}
+
 const CommandDialog = ({ children, ...props }: DialogPrimitive.DialogProps) => (
   <Dialog {...props}>
     <DialogPrimitive.Portal>
@@ -32,7 +49,7 @@ const CommandDialog = ({ children, ...props }: DialogPrimitive.DialogProps) => (
         <DialogDescription className="sr-only">
           Find a page, project, article or action. Move with the arrow keys and select with Enter.
         </DialogDescription>
-        <Command loop label="Portfolio search">
+        <Command loop filter={rankCommand} label="Portfolio search">
           {children}
         </Command>
         <DialogPrimitive.Close className="palette-close" aria-label="Close search">
@@ -80,11 +97,7 @@ const CommandEmpty = React.forwardRef<
   React.ElementRef<typeof CommandPrimitive.Empty>,
   React.ComponentPropsWithoutRef<typeof CommandPrimitive.Empty>
 >((props, ref) => (
-  <CommandPrimitive.Empty
-    ref={ref}
-    className="py-6 text-center text-sm"
-    {...props}
-  />
+  <CommandPrimitive.Empty ref={ref} className="py-6 text-center text-sm" {...props} />
 ));
 
 CommandEmpty.displayName = CommandPrimitive.Empty.displayName;
@@ -133,16 +146,10 @@ const CommandItem = React.forwardRef<
 
 CommandItem.displayName = CommandPrimitive.Item.displayName;
 
-const CommandShortcut = ({
-  className,
-  ...props
-}: React.HTMLAttributes<HTMLSpanElement>) => {
+const CommandShortcut = ({ className, ...props }: React.HTMLAttributes<HTMLSpanElement>) => {
   return (
     <span
-      className={cn(
-        "ml-auto text-xs tracking-widest text-muted-foreground",
-        className,
-      )}
+      className={cn("ml-auto text-xs tracking-widest text-muted-foreground", className)}
       {...props}
     />
   );

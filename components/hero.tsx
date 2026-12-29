@@ -46,12 +46,7 @@ function CopyButton({ value, label }: { value: string; label: string }) {
   }
 
   return (
-    <button
-      onClick={copy}
-      aria-label={label}
-      title={label}
-      className="copy-action"
-    >
+    <button onClick={copy} aria-label={label} title={label} className="copy-action">
       {status === "Copied" ? <Check size={14} /> : <Copy size={14} />}
       <span role="status">{status}</span>
     </button>
@@ -96,31 +91,59 @@ function Listening() {
     };
   }, []);
   const playing = !!track?.isPlaying;
-  const spotifyUrl=track?.source==="spotify" ? track.songUrl :
-    track ? "https://open.spotify.com/search/" + encodeURIComponent(track.title+" "+track.artist) :
-    "https://open.spotify.com/";
+  const spotifyUrl =
+    track?.source === "spotify"
+      ? track.songUrl
+      : track
+        ? "https://open.spotify.com/search/" + encodeURIComponent(track.title + " " + track.artist)
+        : "https://open.spotify.com/";
   return (
     <div className="listening" data-playing={playing}>
       <span className="turntable" aria-hidden="true">
         <span className="vinyl" />
-        {track?.albumImageUrl ?
-          <Image unoptimized src={track.albumImageUrl} width={60} height={60} alt="" /> :
-          <span className="sleeve"/>}
+        {track?.albumImageUrl ? (
+          <Image unoptimized src={track.albumImageUrl} width={60} height={60} alt="" />
+        ) : (
+          <span className="sleeve" />
+        )}
       </span>
       <div className="min-w-0">
         <span className="player-status">
-          <FaSpotify size={15}/> Spotify
-          {playing && <span className="equalizer" aria-hidden="true">
-            {[8,13,6,10].map((height,i)=><i key={i} style={{height, animationDelay: -i*.16+"s"}}/>)}
-          </span>}
+          <FaSpotify size={15} /> Spotify
+          {playing && <span className="sr-only"> · Now playing</span>}
+          {playing && (
+            <span className="equalizer" aria-hidden="true">
+              {[8, 13, 6, 10].map((height, i) => (
+                <i key={i} style={{ height, animationDelay: -i * 0.16 + "s" }} />
+              ))}
+            </span>
+          )}
         </span>
-        <strong className="block truncate">{track?.title || "Player idle"}</strong>
-        {track ? <a className="block truncate text-xs" href={track.songUrl} target="_blank" rel="noreferrer">
-          {playing ? "" : "Last played · "}{track.artist}{track.album ? " · "+track.album : ""}
-        </a> : <span className="block text-xs">Nothing playing right now</span>}
+        <strong className="block truncate">{track?.title || "Nothing playing"}</strong>
+        {track ? (
+          <a
+            className="block truncate text-xs"
+            href={track.songUrl}
+            target="_blank"
+            rel="noreferrer"
+          >
+            {playing ? "" : "Last played · "}
+            {track.artist}
+            {track.album ? " · " + track.album : ""}
+          </a>
+        ) : (
+          <span className="block text-xs">Record player idle</span>
+        )}
       </div>
-      <a className="spotify-action" href={spotifyUrl} aria-label={track?"Find "+track.title+" on Spotify":"Open Spotify"} target="_blank" rel="noreferrer">
-        <span>{track?"Listen":"Open Spotify"}</span><ArrowUpRight size={16}/>
+      <a
+        className="spotify-action"
+        href={spotifyUrl}
+        aria-label={track ? "Find " + track.title + " on Spotify" : "Open Spotify"}
+        target="_blank"
+        rel="noreferrer"
+      >
+        <span>{track ? "Listen" : "Open Spotify"}</span>
+        <ArrowUpRight size={16} />
       </a>
     </div>
   );

@@ -56,7 +56,7 @@ export default async function BlogPostPage({ params }: Props) {
   const blog = getBlogBySlug(slug);
   if (!blog) notFound();
 
-  const nextPost=blogs[(blogs.indexOf(blog)+1)%blogs.length];
+  const nextPost = blogs[(blogs.indexOf(blog) + 1) % blogs.length];
   const { content, items } = articleSections(blog.content);
   const highlightedContent = await highlightBlogContent(content);
 
@@ -110,7 +110,7 @@ export default async function BlogPostPage({ params }: Props) {
           <Link href="/about">
             <Image src="/profilePic.webp" width={32} height={32} alt="" /> Zuhaib Rashid
           </Link>
-          <ReadingTools/>
+          <ReadingTools />
         </div>
         <Image
           className="article-cover"
@@ -200,8 +200,11 @@ export default async function BlogPostPage({ params }: Props) {
 
       <footer className="next-post">
         <p>{blog.tags.join(" · ")}</p>
-        <div><h2>Read next</h2><Link href="/blogs">All posts</Link></div>
-        <PostCard post={nextPost}/>
+        <div>
+          <h2>Read next</h2>
+          <Link href="/blogs">All posts</Link>
+        </div>
+        <PostCard post={nextPost} />
       </footer>
     </div>
   );

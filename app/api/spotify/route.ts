@@ -19,8 +19,8 @@ export async function GET(request: Request) {
     );
   }
   try {
-    const spotify=await getSpotifyTrack().catch(()=>null);
-    if(spotify) return NextResponse.json(spotify);
+    const spotify = await getSpotifyTrack().catch(() => null);
+    if (spotify) return NextResponse.json(spotify);
     const response = await getNowPlaying();
 
     if (!response || response.status === 204 || !response.ok) {

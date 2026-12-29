@@ -133,7 +133,7 @@ export function SectionIndex() {
 
 export function ProfileActions() {
   const { resolvedTheme, setTheme } = useTheme();
-  const ownCue=useRef(false);
+  const ownCue = useRef(false);
   return (
     <div className="profile-actions">
       <Link href="/resume" aria-label="Resume" title="Resume">
@@ -154,8 +154,8 @@ export function ProfileActions() {
       <DropdownMenu
         modal={false}
         onOpenChange={(open) => {
-          if(open || !ownCue.current) feedback(open ? "expand" : "collapse");
-          ownCue.current=false;
+          if (open || !ownCue.current) feedback(open ? "expand" : "collapse");
+          ownCue.current = false;
         }}
       >
         <DropdownMenuTrigger aria-label="Navigation" title="Navigation">
@@ -163,7 +163,11 @@ export function ProfileActions() {
         </DropdownMenuTrigger>
         <DropdownMenuContent
           align="end"
-          onClickCapture={event=>{ownCue.current=event.target instanceof Element && !!event.target.closest("[data-feedback-toggle],[data-open-search]")}}
+          onClickCapture={(event) => {
+            ownCue.current =
+              event.target instanceof Element &&
+              !!event.target.closest("[data-feedback-toggle],[data-open-search]");
+          }}
           className="site-menu w-56 p-1.5 max-h-[75dvh] overflow-y-auto"
           sideOffset={6}
         >

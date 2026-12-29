@@ -5,14 +5,16 @@ import BlogsClient from "./blogs-client";
 
 export const metadata: Metadata = {
   title: "Blogs — Zuhaib Rashid",
-  description: "Zuhaib Rashid’s notes on debugging, React, Next.js and the craft of building software.",
+  description:
+    "Zuhaib Rashid’s notes on debugging, React, Next.js and the craft of building software.",
   alternates: {
-    types: {"application/rss+xml":"/rss.xml"},
+    types: { "application/rss+xml": "/rss.xml" },
     canonical: "https://www.zuhaibrashid.com/blogs",
   },
   openGraph: {
     title: "Blogs — Zuhaib Rashid",
-    description: "Zuhaib Rashid’s notes on debugging, React, Next.js and the craft of building software.",
+    description:
+      "Zuhaib Rashid’s notes on debugging, React, Next.js and the craft of building software.",
     url: "https://www.zuhaibrashid.com/blogs",
     type: "website",
   },

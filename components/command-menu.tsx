@@ -148,6 +148,7 @@ function PaletteResults({ projects, articles, close }: SearchIndex & { close: ()
         ))}
         <CommandGroup heading="Preferences">
           <CommandItem
+            value={dark ? "Switch to light mode" : "Switch to dark mode"}
             keywords={["toggle theme", "appearance"]}
             onSelect={() => {
               feedback("toggle");
@@ -162,7 +163,15 @@ function PaletteResults({ projects, articles, close }: SearchIndex & { close: ()
           <CommandItem
             value="Sound and haptics"
             data-feedback-toggle
-            keywords={["mute", "unmute", "volume", "feedback", "audio", "turn on sound", "turn off sound"]}
+            keywords={[
+              "mute",
+              "unmute",
+              "volume",
+              "feedback",
+              "audio",
+              "turn on sound",
+              "turn off sound",
+            ]}
             onSelect={() => {
               toggle();
               close();
@@ -255,10 +264,14 @@ export function CommandMenu(index: SearchIndex) {
           ))
       )
         return;
-      if(key==="/") {event.preventDefault(); changeOpen(true);return;}
+      if (key === "/") {
+        event.preventDefault();
+        changeOpen(true);
+        return;
+      }
       const page = navigation.find((item) => item.key === key);
       if (page) {
-        if(page.href.includes("#"))feedback("section");
+        if (page.href.includes("#")) feedback("section");
         router.push(page.href);
       }
       if (key === "t") {

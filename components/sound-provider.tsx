@@ -11,17 +11,17 @@ const gainLevel = 0.325 * 1.35;
 const cueEvent = "portfolio:cue";
 
 const effects = {
-  select: { sound: "select", pulse:"selection" },
-  section: { sound:"open", pulse:"selection", emphasis:"subtle" },
-  expand: { sound:"open", pulse:"light", emphasis:"subtle" },
-  collapse: { sound:"close", pulse:"soft", emphasis:"subtle" },
-  toggle: { sound:"toggle", pulse:"rigid" },
-  copied: { sound:"success", pulse:"success", emphasis:"subtle" },
-  success: { sound:"success", pulse:"success" },
-  error: { sound:"error", pulse:"error" }
+  select: { sound: "select", pulse: "selection" },
+  section: { sound: "open", pulse: "selection", emphasis: "subtle" },
+  expand: { sound: "open", pulse: "light", emphasis: "subtle" },
+  collapse: { sound: "close", pulse: "soft", emphasis: "subtle" },
+  toggle: { sound: "toggle", pulse: "rigid" },
+  copied: { sound: "success", pulse: "success", emphasis: "subtle" },
+  success: { sound: "success", pulse: "success" },
+  error: { sound: "error", pulse: "error" },
 } as const;
 
-type Cue=keyof typeof effects;
+type Cue = keyof typeof effects;
 export function feedback(name: Cue) {
   window.dispatchEvent(new CustomEvent(cueEvent, { detail: name }));
 }
@@ -35,10 +35,10 @@ function readPreference() {
 }
 
 export function useFeedback() {
-  const [enabled, setEnabled] = useState(true);
+  const [enabled, updateEnabled] = useState(true);
   useEffect(() => {
-    const sync = (event: Event) => setEnabled((event as CustomEvent<boolean>).detail);
-    setEnabled(readPreference());
+    const sync = (event: Event) => updateEnabled((event as CustomEvent<boolean>).detail);
+    updateEnabled(readPreference());
     window.addEventListener(preference, sync);
     return () => window.removeEventListener(preference, sync);
   }, []);
@@ -49,7 +49,7 @@ export function useFeedback() {
     } catch {
       // Keep the choice for this session when storage is unavailable.
     }
-    setEnabled(!enabled);
+    updateEnabled(!enabled);
     window.dispatchEvent(new CustomEvent(preference, { detail: !enabled }));
   }
 
@@ -74,39 +74,49 @@ export default function SoundProvider() {
     setEnabled(enabled);
     setVolume(gainLevel);
 
-    function emit(name:Cue) {
-      const effect=effects[name];
-      if(!enabled || !effect) return;
-      play(effect.sound,{emphasis:"emphasis" in effect? effect.emphasis:"normal"});
-      void haptics.trigger(effect.pulse).catch(()=>{});
+    function emit(name: Cue) {
+      const effect = effects[name];
+      if (!enabled || !effect) return;
+      play(effect.sound, { emphasis: "emphasis" in effect ? effect.emphasis : "normal" });
+      void haptics.trigger(effect.pulse).catch(() => {});
     }
 
-    function handleClick(event:MouseEvent) {
-      if(!event.isTrusted || !(event.target instanceof Element)) return;
+    function handleClick(event: MouseEvent) {
+      if (!event.isTrusted || !(event.target instanceof Element)) return;
       const target = event.target.closest("summary,button,a");
-      if(!target || target.matches(":disabled")) return;
-      if(target.matches("summary")) emit(target.parentElement?.hasAttribute("open") ? "collapse" : "expand");
-      else if(target.matches(".section-index a,.article-outline a,.view-all,[aria-label='Scroll to top']")) emit("section");
-      else if(target.matches(".collection-filters button,.bloom")) emit("select");
-      else if(target.matches(".lake-pause")) emit("toggle");
+      if (!target || target.matches(":disabled")) return;
+      if (target.matches("summary"))
+        emit(target.parentElement?.hasAttribute("open") ? "collapse" : "expand");
+      else if (
+        target.matches(".section-index a,.article-outline a,.view-all,[aria-label='Scroll to top']")
+      )
+        emit("section");
+      else if (target.matches(".collection-filters button,.bloom")) emit("select");
+      else if (target.matches(".lake-pause")) emit("toggle");
     }
-    const cue = (event:Event)=>emit((event as CustomEvent<Cue>).detail);
+    const cue = (event: Event) => emit((event as CustomEvent<Cue>).detail);
     function change(event: Event) {
       enabled = (event as CustomEvent<boolean>).detail;
       setEnabled(enabled);
-      if(enabled) void unlock().then(ok=>{ if(ok) emit("toggle") });
-      else { stopAll();haptics.cancel(); }
+      if (enabled)
+        void unlock().then((ok) => {
+          if (ok) emit("toggle");
+        });
+      else {
+        stopAll();
+        haptics.cancel();
+      }
     }
-    window.addEventListener("click",handleClick,true);
-    window.addEventListener(preference,change);
-    window.addEventListener(cueEvent,cue);
-    return ()=>{
-      window.removeEventListener("click",handleClick,true);
-      window.removeEventListener(preference,change);
-      window.removeEventListener(cueEvent,cue);
+    window.addEventListener("click", handleClick, true);
+    window.addEventListener(preference, change);
+    window.addEventListener(cueEvent, cue);
+    return () => {
+      window.removeEventListener("click", handleClick, true);
+      window.removeEventListener(preference, change);
+      window.removeEventListener(cueEvent, cue);
       stopAll();
       haptics.destroy();
     };
-  },[]);
+  }, []);
   return null;
 }
