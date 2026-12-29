@@ -1,24 +1,29 @@
-'use client'
+"use client";
 
-import { useEffect } from 'react'
-import { Button } from "@/components/ui/button"
+import { useEffect } from "react";
+import { Button } from "@/components/ui/button";
 
 export default function Error({
-    error,
-    reset,
+  error,
+  reset,
 }: {
-    error: Error & { digest?: string }
-    reset: () => void
+  error: Error & { digest?: string };
+  reset: () => void;
 }) {
-    useEffect(() => {
-        console.error(error)
-    }, [error])
+  useEffect(() => {
+    console.error(error);
+  }, [error]);
 
-    return (
-        <div className="flex flex-col items-center justify-center min-h-[50vh] space-y-4 px-4 text-center">
-            <h2 className="text-2xl font-bold">Something went wrong!</h2>
-            <p className="text-muted-foreground">We apologize for the inconvenience.</p>
-            <Button onClick={() => reset()}>Try again</Button>
-        </div>
-    )
+  return (
+    <div className="archive journal">
+      <h1>This page couldn’t load.</h1>
+      <p>Please try again or return to the homepage.</p>
+      <Button className="rounded-full" onClick={reset}>
+        Try again
+      </Button>
+      <a className="ml-5 text-sm underline" href="/">
+        Home
+      </a>
+    </div>
+  );
 }

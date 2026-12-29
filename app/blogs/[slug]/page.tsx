@@ -3,7 +3,7 @@ import { highlightBlogContent } from "@/lib/highlight";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowLeft, Calendar, Clock } from "lucide-react";
+import { Calendar, Clock } from "lucide-react";
 import type { Metadata } from "next";
 import sanitizeHtml from "sanitize-html";
 
@@ -83,21 +83,12 @@ export default async function BlogPostPage({ params }: Props) {
   };
 
   return (
-    <main className="mx-auto max-w-3xl px-4 py-12">
+    <div className="archive">
       {/* Article JSON-LD */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
       />
-      {/* Back */}
-      <Link
-        href="/blogs"
-        className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors mb-10"
-      >
-        <ArrowLeft className="h-4 w-4" />
-        All blogs
-      </Link>
-
       {/* Cover image */}
       <div className="relative w-full aspect-[1200/630] rounded-2xl overflow-hidden mb-8">
         <Image
@@ -123,11 +114,11 @@ export default async function BlogPostPage({ params }: Props) {
       </div>
 
       {/* Title + description */}
-      <h1 className="text-3xl font-bold leading-tight mb-3">{blog.title}</h1>
+      <h1 className="text-3xl leading-tight mb-3">{blog.title}</h1>
       <p className="text-muted-foreground mb-4">{blog.description}</p>
 
       {/* Meta row */}
-      <div className="flex items-center gap-4 text-xs text-muted-foreground mb-10 pb-6 border-b border-border/40">
+      <div className="flex flex-wrap items-center gap-4 text-xs text-muted-foreground mb-10 pb-6 border-b border-border/40">
         <span className="flex items-center gap-1.5">
           <Calendar className="h-3.5 w-3.5" />
           {blog.date}
@@ -152,7 +143,7 @@ export default async function BlogPostPage({ params }: Props) {
           prose-code:rounded prose-code:text-sm prose-code:font-mono
           prose-code:before:content-none prose-code:after:content-none
           prose-pre:p-0 prose-pre:bg-transparent prose-pre:rounded-none
-          prose-a:text-violet-400 prose-a:no-underline hover:prose-a:underline
+          prose-a:text-[var(--lake)] prose-a:no-underline hover:prose-a:underline
         "
         dangerouslySetInnerHTML={{ __html: sanitizeHtml(highlightedContent, {
           allowedTags: [
@@ -198,10 +189,10 @@ export default async function BlogPostPage({ params }: Props) {
           <p className="text-sm font-semibold">Zuhaib Rashid</p>
           <p className="text-xs text-muted-foreground">Full Stack Developer</p>
         </div>
-        <Link href="/blogs" className="text-sm text-violet-400 hover:underline">
+        <Link href="/blogs" className="text-sm text-[var(--lake)] hover:underline">
           ← More articles
         </Link>
       </div>
-    </main>
+    </div>
   );
 }

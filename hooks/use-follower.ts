@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 export type FollowerType = "oneko" | "oneko-white" | "oneko-multiple" | "custom" | "off";
 
 export function useFollower() {
-  const [followerType, setFollowerType] = useState<FollowerType>("oneko");
+  const [followerType, setFollowerType] = useState<FollowerType>("off");
 
   useEffect(() => {
     // Read initial state from localStorage

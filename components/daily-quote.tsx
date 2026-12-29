@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 
 const quotes = [
   { text: "First, solve the problem. Then, write the code.", author: "John Johnson" },
@@ -84,45 +83,9 @@ export default function DailyQuote() {
   const quote = getDailyQuote();
 
   return (
-    <section className="py-10">
-      <motion.div
-        initial={{ opacity: 0, y: 24 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6, ease: "easeOut" }}
-      >
-        {/* Section label */}
-        <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground mb-4">
-          Quote of the Day
-        </p>
-
-        {/* Card */}
-        <div className="relative overflow-hidden rounded-2xl border border-border/50 bg-muted/30 px-8 py-10 md:px-14 md:py-12">
-          {/* Big background quotation mark */}
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute -top-4 -left-2 select-none text-[10rem] md:text-[14rem] font-serif leading-none text-foreground/5"
-          >
-            &ldquo;
-          </span>
-
-          {/* Quote text */}
-          <motion.blockquote
-            key={quote.text}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.5 }}
-            className="relative z-10"
-          >
-            <p className="text-lg md:text-2xl font-medium italic leading-relaxed text-foreground/80 max-w-3xl">
-              &ldquo;{quote.text}&rdquo;
-            </p>
-            <footer className="mt-6 text-sm font-semibold tracking-wide text-muted-foreground">
-              — {quote.author}
-            </footer>
-          </motion.blockquote>
-        </div>
-      </motion.div>
-    </section>
+    <figure className="quote">
+      <blockquote>“{quote.text}”</blockquote>
+      <figcaption>— {quote.author}</figcaption>
+    </figure>
   );
 }

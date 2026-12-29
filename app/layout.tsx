@@ -1,12 +1,11 @@
 import type { Metadata, Viewport } from "next/types";
-import { Inter } from "next/font/google";
+import "@fontsource-variable/inter";
+import "@fontsource-variable/playfair-display/wght-italic.css";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import Header from "@/components/header";
-import AdHeader from "@/components/ad-header";
 import { Analytics } from "@vercel/analytics/next";
 import Script from "next/script";
-import SmoothScroll from "@/components/smooth-scroll";
 import DeferredUI from "@/components/deferred-ui";
 import SoundProvider from "@/components/sound-provider";
 import Link from "next/link";
@@ -15,8 +14,6 @@ import { Toaster } from "@/components/ui/toaster";
 
 import { WebMCPForm } from "@/components/webmcp-form";
 
-// display:swap ensures text is always visible while the font loads (eliminates FOIT)
-const inter = Inter({ subsets: ["latin"], display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.zuhaibrashid.com"),
@@ -295,77 +292,43 @@ export default function RootLayout({
         <script src="/mcp-context.js"></script>
       </head>
 
-      <body className={`${inter.className} min-h-screen relative overflow-x-hidden`}>
-        {/* Global Background Effects */}
-        <div className="fixed inset-0 bg-noise z-[-1]" />
-        <div className="fixed inset-0 bg-glow z-[-1]" />
-
+      <body className="min-h-screen">
         {/* WebMCP Static Scanner Target */}
         <WebMCPForm />
 
         <ThemeProvider
           attribute="class"
-          defaultTheme="light"
+          defaultTheme="dark"
           enableSystem
           disableTransitionOnChange
         >
           <SoundProvider />
-          <AdHeader
-            announcementId="rydexx-v1"
-            title="🚗 Rydexx"
-            description="Book bikes, cars & trucks instantly — fast, affordable, reliable."
-            buttonText="Check it out"
-            href="https://rydexx.netlify.app/"
-            isExternal={true}
-            dismissible={true}
-          />
-          <SmoothScroll>
-            <a
-              href="#main-content"
-              className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-primary focus:text-primary-foreground focus:rounded-md"
-            >
-              Skip to main content
-            </a>
-            <Analytics />
-            <Header />
-            <main
-              id="main-content"
-              className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8"
-            >
-              {children}
-            </main>
-            <footer className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 border-t border-border/40 mt-16 text-center text-sm text-muted-foreground space-y-4">
-              <div className="flex flex-wrap justify-center items-center gap-4 sm:gap-6 text-xs">
-                <Link href="/developers" className="hover:text-foreground transition-colors font-medium">
-                  Developer Portal
-                </Link>
-                <span className="text-border">•</span>
-                <a href="/openapi.json" target="_blank" className="hover:text-foreground transition-colors">
-                  OpenAPI Spec
-                </a>
-                <span className="text-border">•</span>
-                <a href="/llms.txt" target="_blank" className="hover:text-foreground transition-colors">
-                  llms.txt
-                </a>
-                <span className="text-border">•</span>
-                <a href="/agents.md" target="_blank" className="hover:text-foreground transition-colors">
-                  Agent Guide
-                </a>
-                <span className="text-border">•</span>
-                <a href="/.well-known/ard.json" target="_blank" className="hover:text-foreground transition-colors">
-                  ARD Manifest
-                </a>
-                <span className="text-border">•</span>
-                <a href="/privacy" className="hover:text-foreground transition-colors">
-                  Privacy Policy
-                </a>
-              </div>
-              <p className="text-xs">
-                © {new Date().getFullYear()} Zuhaib Rashid. Crafted with precision for humans & AI agents.
-              </p>
-            </footer>
-            <DeferredUI />
-          </SmoothScroll>
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-primary focus:text-primary-foreground focus:rounded-md"
+          >
+            Skip to main content
+          </a>
+          <Analytics />
+          <Header />
+          <main id="main-content">
+            {children}
+          </main>
+          <footer className="site-footer">
+            <span>© {new Date().getFullYear()} Zuhaib Rashid</span>
+            <Link href="/privacy">Privacy</Link>
+            <details>
+              <summary>Developers</summary>
+              <nav aria-label="Developer resources">
+                <Link href="/developers">Developer portal</Link>
+                <a href="/openapi.json">OpenAPI</a>
+                <a href="/llms.txt">llms.txt</a>
+                <a href="/agents.md">Agent guide</a>
+                <a href="/.well-known/ard.json">ARD manifest</a>
+              </nav>
+            </details>
+          </footer>
+          <DeferredUI />
           <Toaster />
         </ThemeProvider>
 

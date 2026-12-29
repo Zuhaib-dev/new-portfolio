@@ -23,7 +23,7 @@ export const projects: Project[] = [
     slug: "flourish-ui",
     title: "Flourish UI",
     description:
-      "A premium, highly interactive UI component library for modern web apps, with 54+ crafted components and design experiments built with React, Next.js, WebGL, Framer Motion, and Tailwind CSS.",
+      "54+ editable React components, from animated text to interactive WebGL experiments.",
     image: "/Flourish-UI.webp",
     tags: ["React", "Next.js", "Tailwind CSS", "Framer Motion", "WebGL", "UI Components"],
     demoUrl: "https://flourish-ui.vercel.app",
@@ -71,7 +71,7 @@ export const projects: Project[] = [
     slug: "traceora",
     title: "Traceora",
     description:
-      "Next-generation runtime intelligence and telemetry for modern applications. Traceora connects browser and backend events in a bounded local timeline, with optional trace ID propagation through trace.fetch(). Used by 4K+ developers per week.",
+      "Follow a browser interaction through an API request and database query in one local timeline.",
     image: "/Traceora.webp",
     tags: ["TypeScript", "React", "Next.js", "Vite", "OpenTelemetry", "Playwright", "Express.js"],
     demoUrl: "https://traceora-web.vercel.app/",
@@ -125,12 +125,12 @@ export const projects: Project[] = [
     slug: "healos",
     title: "HealOS",
     description:
-      "A comprehensive, centralized platform designed to streamline healthcare operations with a sleek, intuitive, and highly responsive interface.",
+      "A hospital dashboard for appointments, patient records, staff schedules and billing.",
     image: "/HealOs.webp",
     tags: ["Next.js 15", "React 19", "Tailwind", "Framer Motion", "Zustand", "React Query", "Node.js", "Express.js", "MongoDB", "Socket.io"],
     demoUrl: "https://healos-theta.vercel.app/",
     githubUrl: "https://github.com/zuhaib-dev/HealOS",
-    label: "Building 🚀",
+    label: "In development",
     content: `
 <h2>Streamlining Healthcare Operations</h2>
 <p>HealOS is a comprehensive, centralized platform designed to streamline healthcare operations. Whether it's managing patient records, scheduling appointments, or handling staff rosters and billing, HealOS provides a sleek, intuitive, and highly responsive interface to make hospital administration effortless.</p>
@@ -155,7 +155,7 @@ export const projects: Project[] = [
     slug: "rydexx",
     title: "Rydexx",
     description:
-      "Rydex lets you book bikes, cars, and trucks instantly. Fast, affordable, and reliable vehicle booking at your fingertips.",
+      "A rental marketplace for bikes, cars and trucks with date checks to prevent double bookings.",
     image: "/rydexx.webp",
     tags: ["Next.js", "TypeScript", "Tailwind CSS", "Auth.js", "NextAuth", "Framer Motion", "Axios", "ZegoCloud", "MongoDB", "Cloudinary"],
     demoUrl: "https://rydexx.netlify.app/",

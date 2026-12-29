@@ -21,8 +21,8 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <div className="py-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-      <ContactComponent />
+    <div className="archive">
+      <ContactComponent standalone />
     </div>
   );
 }
