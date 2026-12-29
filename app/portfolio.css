@@ -11,6 +11,8 @@
   --vinyl-ridge: #151519;
   --vinyl-glow: #494956;
   --spotify-green: #1ed760;
+  --youtube-red: #ff445d;
+  --youtube-tint: rgb(255 68 93 / 8%);
   --player-tint: rgb(30 215 96 / 7%);
   --flourish-accent: #51bc96;
   --trace-accent: #a08aff;
@@ -1292,4 +1294,16 @@ body:has(.resume-sheet) .site-footer {
     break-inside: avoid;
     padding: 12px 0;
   }
+}
+
+.listening[data-service="youtube"] {
+  --spotify-green: var(--youtube-red);
+  --player-tint: var(--youtube-tint);
+}
+:root:not(.dark) [data-service="youtube"] .player-status svg {
+  color: var(--youtube-red);
+}
+@media (display-mode: standalone) {
+  .site-footer {padding-bottom: max(22px, env(safe-area-inset-bottom))}
+  .inner-nav {padding-top: max(12px, env(safe-area-inset-top))}
 }

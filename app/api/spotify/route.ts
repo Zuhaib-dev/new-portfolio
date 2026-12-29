@@ -1,3 +1,4 @@
+import { getListenBrainzTrack } from "@/lib/listenbrainz";
 import { getSpotifyTrack } from "@/lib/spotify";
 import { getNowPlaying } from "@/lib/lastfm";
 import { NextResponse } from "next/server";
@@ -19,6 +20,11 @@ export async function GET(request: Request) {
     );
   }
   try {
+    const username = process.env.LISTENBRAINZ_USERNAME?.trim();
+    if (username) {
+      const track = await getListenBrainzTrack(username);
+      return NextResponse.json(track ?? { hasTrack: false });
+    }
     const spotify = await getSpotifyTrack().catch(() => null);
     if (spotify) return NextResponse.json(spotify);
     const response = await getNowPlaying();

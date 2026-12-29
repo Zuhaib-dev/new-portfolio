@@ -4,6 +4,7 @@ import "@fontsource-variable/playfair-display/wght-italic.css";
 import "./globals.css";
 import "./portfolio.css";
 import { ThemeProvider } from "@/components/theme-provider";
+import PortfolioApp from "@/components/portfolio-app";
 import Header from "@/components/header";
 import { CommandMenu } from "@/components/command-menu";
 import { projects } from "@/lib/projects-data";
@@ -52,23 +53,26 @@ export const metadata: Metadata = {
   creator: "Zuhaib Rashid",
   publisher: "Zuhaib Rashid",
   category: "Technology",
+  applicationName: "Zuhaib Rashid",
+  manifest: "/site.webmanifest",
+  appleWebApp: { capable: true, title: "Zuhaib Rashid", statusBarStyle: "default" },
   icons: {
     icon: [
       { url: "/favicon.ico", type: "image/x-icon" },
       { url: "/favicon.svg", type: "image/svg+xml" },
       {
-        url: "/android-chrome-192x192.png",
+        url: "/icons/app-192.png",
         sizes: "192x192",
         type: "image/png",
       },
       {
-        url: "/android-chrome-512x512.png",
+        url: "/icons/app-512.png",
         sizes: "512x512",
         type: "image/png",
       },
       { url: "/favicon-96x96.png", sizes: "96x96", type: "image/png" },
     ],
-    apple: "/apple-touch-icon.png?v=2",
+    apple: [{ url: "/icons/apple-180.png", sizes: "180x180", type: "image/png" }],
   },
   openGraph: {
     title: "Zuhaib Rashid — Full Stack Developer & Next.js Engineer",
@@ -124,10 +128,8 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <link rel="manifest" href="/site.webmanifest" />
         <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-friendly content" />
         <link rel="alternate" type="text/markdown" href="/index.md" title="Markdown representation" />
-        <meta name="apple-mobile-web-app-title" content="Zuhaib Rashid" />
 
         {/* Person schema */}
         <script
@@ -307,12 +309,7 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <SoundProvider />
-          <a
-            href="#main-content"
-            className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-primary focus:text-primary-foreground focus:rounded-md"
-          >
-            Skip to main content
-          </a>
+          <PortfolioApp />
           <Analytics />
           <CommandMenu
             projects={projects.map(({slug, title, image, tags}) => ({slug, title, image, tags}))}

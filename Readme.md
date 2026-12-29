@@ -152,10 +152,10 @@ I'm currently open to **freelance projects** and **full-time opportunities** —
 |---|---|
 | **🤖 Agentic AI Platform** | Full MCP server, OpenAPI 3.1, `llms.txt`, ARD catalog, ranked **#97 worldwide on Ora.ai** |
 | **⌘K Command Palette** | Navigate anywhere, switch themes, toggle cursor followers — all from the keyboard |
-| **🎵 Spotify Now Playing** | Real-time "Now Playing" widget via Spotify API, polled every 10 seconds |
+| **🎵 Spotify Now Playing** | Public ListenBrainz metadata or direct Spotify integration, refreshed every 30 seconds while visible |
 | **🐱 Oneko Cat Follower** | An adorable pixel cat that chases your cursor around the page |
 | **📊 Live GitHub Stats** | Stars, forks, streak & contribution graph fetched via server-side API route |
-| **📱 PWA Support** | Installable on mobile & desktop with offline caching via `next-pwa` |
+| **📱 PWA Support** | Native browser installation, offline pages and home screen shortcuts |
 | **🔊 Sound Effects** | Ambient UI sounds for interactions (toggleable) |
 | **🖥️ Terminal Page** | Showcases real terminal setup — Ghostty, Zsh, Starship, tmux & CLI tools |
 | **✍️ Blog System** | Dynamic blog pages with syntax highlighting via Shiki |
@@ -184,7 +184,7 @@ I'm currently open to **freelance projects** and **full-time opportunities** —
 | **Email** | Nodemailer (API route) |
 | **Integrations** | Spotify API, GitHub API, WebMCP |
 | **Analytics** | Vercel Analytics, Microsoft Clarity |
-| **PWA** | `@ducanh2912/next-pwa` |
+| **PWA** | Web App Manifest and a native service worker |
 | **Code Highlighting** | Shiki |
 | **Deployment** | Vercel |
 
@@ -311,3 +311,14 @@ This project is licensed under the **MIT License** — see the [LICENSE](LICENSE
   <br />
   © 2026 All rights reserved.
 </p>
+
+## Listening widget
+
+1. Sign in to [ListenBrainz](https://listenbrainz.org/) with a MusicBrainz account. Listens are public. Use an account whose history you want to share.
+2. For browser playback, install [Web Scrobbler](https://webscrobbler.com/) and connect ListenBrainz under **Options → Accounts**. Play a track in Spotify Web Player or YouTube Music. Check that it appears on your ListenBrainz profile before testing the portfolio. For other players, see [supported integrations](https://listenbrainz.org/add-data/).
+3. Set `LISTENBRAINZ_USERNAME=your_musicbrainz_username` in `.env.local` and the hosting provider’s environment variables. Restart locally or redeploy. The portfolio needs only the public username. Keep the submission token in the scrobbler.
+4. Open `/api/spotify` to verify that the widget receives metadata. The existing URL stays compatible with older clients. With a ListenBrainz username configured, the route checks playing-now first and falls back to the latest listen. Without one it retains the direct Spotify and Last.fm integrations.
+
+## Installed app
+
+The browser handles installation on HTTPS or localhost. Test with `npm run build -- --webpack` and `npm run start`. The production worker stores the home page, project and blog lists, résumé, and visited portfolio pages. Live API calls, form submissions and external requests stay outside the cache. Bump the version in `public/portfolio-sw.js` when changing the offline shell or replacing unversioned files. Use new filenames when updating immutable images or PDFs.

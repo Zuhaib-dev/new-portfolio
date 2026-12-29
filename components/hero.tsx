@@ -5,7 +5,7 @@ import Link from "next/link";
 import LakeCover from "./lake-cover";
 import { ProfileActions } from "./header";
 import { Copy, Mail, Terminal, Check, ArrowUpRight, MapPin } from "lucide-react";
-import { FaSpotify } from "react-icons/fa6";
+import { FaSpotify, FaYoutube } from "react-icons/fa6";
 import { socialLinks, email } from "@/lib/social-links";
 import Image from "next/image";
 import { useState, useEffect, useRef } from "react";
@@ -55,7 +55,8 @@ function CopyButton({ value, label }: { value: string; label: string }) {
 
 type Track = {
   isPlaying: boolean;
-  source: "spotify" | "lastfm";
+  source: "spotify" | "lastfm" | "listenbrainz";
+  service?: "youtube" | "spotify";
   songUrl: string;
   title: string;
   artist: string;
@@ -69,6 +70,10 @@ function Listening() {
     const controller = new AbortController();
     async function refresh() {
       if (document.hidden) return;
+      if (!navigator.onLine) {
+        setTrack(null);
+        return;
+      }
       try {
         const res = await fetch("/api/spotify", { signal: controller.signal });
         if (!res.ok) {
@@ -82,23 +87,29 @@ function Listening() {
       }
     }
     refresh();
+    window.addEventListener("online", refresh);
+    window.addEventListener("offline", refresh);
     document.addEventListener("visibilitychange", refresh);
-    const timer = setInterval(refresh, 60000);
+    const timer = setInterval(refresh, 30000);
     return () => {
+      window.removeEventListener("online", refresh);
+      window.removeEventListener("offline", refresh);
       document.removeEventListener("visibilitychange", refresh);
       controller.abort();
       clearInterval(timer);
     };
   }, []);
   const playing = !!track?.isPlaying;
-  const spotifyUrl =
-    track?.source === "spotify"
+  const youtube = track?.service === "youtube";
+  const service = youtube ? "YouTube Music" : "Spotify";
+  const listenUrl =
+    track && track.source !== "lastfm"
       ? track.songUrl
       : track
         ? "https://open.spotify.com/search/" + encodeURIComponent(track.title + " " + track.artist)
         : "https://open.spotify.com/";
   return (
-    <div className="listening" data-playing={playing}>
+    <div className="listening" data-playing={playing} data-service={track?.service}>
       <span className="turntable" aria-hidden="true">
         <span className="vinyl" />
         {track?.albumImageUrl ? (
@@ -109,7 +120,7 @@ function Listening() {
       </span>
       <div className="min-w-0">
         <span className="player-status">
-          <FaSpotify size={15} /> Spotify
+          {youtube ? <FaYoutube size={16} /> : <FaSpotify size={15} />} {service}
           {playing && <span className="sr-only"> · Now playing</span>}
           {playing && (
             <span className="equalizer" aria-hidden="true">
@@ -137,8 +148,8 @@ function Listening() {
       </div>
       <a
         className="spotify-action"
-        href={spotifyUrl}
-        aria-label={track ? "Find " + track.title + " on Spotify" : "Open Spotify"}
+        href={listenUrl}
+        aria-label={track ? "Find " + track.title + " on " + service : "Open Spotify"}
         target="_blank"
         rel="noreferrer"
       >

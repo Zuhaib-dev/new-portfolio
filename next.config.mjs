@@ -26,6 +26,17 @@ const nextConfig = {
   async headers() {
     return [
       {
+        source: "/portfolio-sw.js",
+        headers: [{ key: "Cache-Control", value: "no-cache, no-store, must-revalidate" }],
+      },
+      {
+        source: "/site.webmanifest",
+        headers: [
+          { key: "Content-Type", value: "application/manifest+json" },
+          { key: "Cache-Control", value: "no-cache" },
+        ],
+      },
+      {
         // Long-lived cache for all static public assets (images, fonts, pdf, icons)
         source: "/:file+.:ext(png|jpg|jpeg|gif|webp|avif|svg|ico|pdf|woff2|woff|ttf)",
         headers: [
