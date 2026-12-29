@@ -1,392 +1,164 @@
 "use client";
 
-import * as React from "react";
+import { useEffect, useState } from "react";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
 import {
-  Home,
-  Briefcase,
-  FileText,
-  File,
-  Settings,
-  Book,
-  Film,
-  Mail,
-  Moon,
-  Sun,
-  Github,
-  Twitter,
-  Laptop,
-  Code,
-  Monitor,
-  Terminal,
+  ArrowDown, ArrowUp, ArrowUpRight, BookOpen, BriefcaseBusiness, Cat,
+  Check, CodeXml, CornerDownLeft, FileText, Film, FolderOpen, GraduationCap,
+  House, Laptop, Mail, Monitor, Moon, MousePointer2, Newspaper, SearchX,
+  Shield, Sun, Terminal, UserRound, Volume2, VolumeX,
 } from "lucide-react";
-import { blogs } from "@/lib/blogs";
-import { projects } from "@/lib/projects-data";
-import { useFollower } from "@/hooks/use-follower";
-import { Cat, MousePointer2, MousePointerClick, Users } from "lucide-react";
-import { SiLeetcode } from "react-icons/si";
-
-
+import { socialLinks } from "@/lib/social-links";
+import { useFollower, type FollowerType } from "@/hooks/use-follower";
+import { useFeedback } from "./sound-provider";
 import {
-  CommandDialog,
-  CommandEmpty,
-  CommandGroup,
-  CommandInput,
-  CommandItem,
-  CommandList,
-  CommandSeparator,
+  CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList,
 } from "@/components/ui/command";
 
-export function CommandMenu() {
-  const [open, setOpen] = React.useState(false);
+const navigation = [
+  { title: "Home", href: "/", Icon: House, key: "h" },
+  { title: "Projects", href: "/projects", Icon: FolderOpen, key: "p" },
+  { title: "Blog", href: "/blogs", Icon: Newspaper, key: "b" },
+  { title: "Experience", href: "/#experience", Icon: BriefcaseBusiness, key: "w" },
+  { title: "Résumé", href: "/resume", Icon: FileText, key: "r" },
+  { title: "Contact", href: "/#contact", Icon: Mail, key: "c" },
+  { title: "About me", href: "/about", Icon: UserRound },
+  { title: "Skills", href: "/#skills", Icon: CodeXml },
+  { title: "Education", href: "/#education", Icon: GraduationCap },
+  { title: "Gear", href: "/gears", Icon: Laptop, key: "g" },
+  { title: "Editor setup", href: "/setup", Icon: Monitor },
+  { title: "Terminal", href: "/terminal", Icon: Terminal },
+  { title: "Books", href: "/books", Icon: BookOpen, key: "k" },
+  { title: "Movies", href: "/movies", Icon: Film, key: "m" },
+  { title: "Developer portal", href: "/developers", Icon: CodeXml },
+  { title: "Privacy policy", href: "/privacy", Icon: Shield },
+];
+
+const followers: [FollowerType, string][] = [
+  ["oneko", "Pixel cat"], ["oneko-white", "White pixel cat"],
+  ["oneko-multiple", "Pack of cats"], ["custom", "Modern cat"], ["off", "Disable cursor follower"],
+];
+
+type SearchEntry = { slug: string; title: string; image: string; tags: string[] };
+type SearchIndex = { projects: SearchEntry[]; articles: SearchEntry[] };
+
+const searchEvent = "portfolio:search";
+
+export function openSearch() {
+  window.dispatchEvent(new Event(searchEvent));
+}
+
+export function SearchShortcut() {
+  const [apple, setApple] = useState(true);
+  useEffect(() => setApple(/Mac|iPad|iPhone/.test(navigator.platform)), []);
+  return <kbd aria-hidden>{apple ? "⌘" : "Ctrl"} K</kbd>;
+}
+
+function PaletteResults({ projects, articles, close }: SearchIndex & { close: () => void }) {
   const router = useRouter();
-  const { setTheme, resolvedTheme } = useTheme();
+  const [query, setQuery] = useState("");
   const { followerType, setFollowerType } = useFollower();
-
-  React.useEffect(() => {
-    const down = (e: KeyboardEvent) => {
-      // Toggle Command Palette on CMD+K (Mac) or Win+K / CTRL+K (Windows)
-      // Note: e.metaKey captures both CMD on Mac and the Windows Key on Windows.
-      if (e.key === "k" && (e.metaKey || e.ctrlKey)) {
-        e.preventDefault();
-        setOpen((open) => !open);
-        return;
-      }
-
-      // Handle custom single-key navigation when the command menu is CLOSED
-      if (
-        !open &&
-        !e.metaKey &&
-        !e.ctrlKey &&
-        !e.altKey &&
-        e.target instanceof HTMLElement &&
-        e.target.tagName !== "INPUT" &&
-        e.target.tagName !== "TEXTAREA"
-      ) {
-        const key = e.key.toLowerCase();
-
-        switch (key) {
-          case "h":
-            router.push("/");
-            break;
-          case "w":
-            router.push("/#experience");
-            break;
-          case "b":
-            router.push("/blogs");
-            break;
-          case "r":
-            router.push("/resume");
-            break;
-          case "g":
-            router.push("/gears");
-            break;
-          case "k":
-            router.push("/books");
-            break;
-          case "m":
-            router.push("/movies");
-            break;
-          case "p":
-            router.push("/projects");
-            break;
-          case "c":
-
-            router.push("/#contact");
-            break;
-          case "t":
-            setTheme(resolvedTheme === "dark" ? "light" : "dark");
-            break;
-        }
-      }
-    };
-
-    document.addEventListener("keydown", down);
-    return () => document.removeEventListener("keydown", down);
-  }, [open, router, resolvedTheme, setTheme]);
-
-  const runCommand = React.useCallback((command: () => unknown) => {
-    setOpen(false);
-    command();
-  }, []);
+  const { resolvedTheme, setTheme } = useTheme();
+  const { enabled, toggle } = useFeedback();
+  const dark = resolvedTheme === "dark";
+  const go = (href: string) => {
+    close();
+    router.push(href);
+  };
 
   return (
     <>
-      {/* 
-        This is a hidden toggle button that we can click programmatically 
-        from the Header component.
-      */}
-      <button
-        id="command-menu-trigger"
-        onClick={() => setOpen(true)}
-        className="hidden"
-        aria-hidden="true"
-      />
-      <CommandDialog open={open} onOpenChange={setOpen}>
-        <CommandInput placeholder="Type a command or search... (CMD+K / Win+K)" />
-        <CommandList>
-          <CommandEmpty>No results found.</CommandEmpty>
-          <CommandGroup heading="Navigation">
-            <CommandItem
-              onSelect={() => {
-                runCommand(() => router.push("/"));
-              }}
-            >
-              <Home className="mr-2 h-4 w-4" />
-              <span>Go to Home</span>
-              <kbd className="ml-auto pointer-events-none inline-flex h-5 select-none items-center gap-1 rounded border bg-muted px-1.5 font-mono text-[10px] font-medium text-muted-foreground opacity-100">
-                <span className="text-xs">H</span>
-              </kbd>
+      <CommandInput placeholder="Search pages, projects, posts…" value={query} onValueChange={setQuery} />
+      <CommandList>
+        <CommandEmpty>
+          <SearchX size={22} />
+          <strong>No matches for “{query}”</strong>
+          <span>Try a project name, a technology or a page.</span>
+          <button onClick={() => setQuery("")}>Clear search</button>
+        </CommandEmpty>
+        <CommandGroup heading="Navigate">
+          {navigation.map(({ title, href, Icon, key }) => (
+            <CommandItem key={href} value={title} keywords={[href, ...(key === "w" ? ["work"] : [])]} onSelect={() => go(href)}>
+              <Icon /><span>{title}</span>{key && <kbd>{key.toUpperCase()}</kbd>}
             </CommandItem>
-            <CommandItem
-              onSelect={() => {
-                runCommand(() => router.push("/#experience"));
-              }}
-            >
-              <Briefcase className="mr-2 h-4 w-4" />
-              <span>Go to Work</span>
-              <kbd className="ml-auto pointer-events-none inline-flex h-5 select-none items-center gap-1 rounded border bg-muted px-1.5 font-mono text-[10px] font-medium text-muted-foreground opacity-100">
-                <span className="text-xs">W</span>
-              </kbd>
-            </CommandItem>
-            <CommandItem
-              onSelect={() => {
-                runCommand(() => router.push("/blogs"));
-              }}
-            >
-              <FileText className="mr-2 h-4 w-4" />
-              <span>Go to Blog</span>
-              <kbd className="ml-auto pointer-events-none inline-flex h-5 select-none items-center gap-1 rounded border bg-muted px-1.5 font-mono text-[10px] font-medium text-muted-foreground opacity-100">
-                <span className="text-xs">B</span>
-              </kbd>
-            </CommandItem>
-            <CommandItem
-              onSelect={() => {
-                runCommand(() => router.push("/projects"));
-              }}
-            >
-              <Code className="mr-2 h-4 w-4" />
-              <span>Go to Projects</span>
-              <kbd className="ml-auto pointer-events-none inline-flex h-5 select-none items-center gap-1 rounded border bg-muted px-1.5 font-mono text-[10px] font-medium text-muted-foreground opacity-100">
-                <span className="text-xs">P</span>
-              </kbd>
-            </CommandItem>
-            <CommandItem
-              onSelect={() => {
-                runCommand(() => router.push("/resume"));
-              }}
-            >
-              <File className="mr-2 h-4 w-4" />
-              <span>Check Resume</span>
-              <kbd className="ml-auto pointer-events-none inline-flex h-5 select-none items-center gap-1 rounded border bg-muted px-1.5 font-mono text-[10px] font-medium text-muted-foreground opacity-100">
-                <span className="text-xs">R</span>
-              </kbd>
-            </CommandItem>
-            <CommandItem
-              onSelect={() => {
-                runCommand(() => router.push("/gears"));
-              }}
-            >
-              <Settings className="mr-2 h-4 w-4" />
-              <span>Go to Gears</span>
-              <kbd className="ml-auto pointer-events-none inline-flex h-5 select-none items-center gap-1 rounded border bg-muted px-1.5 font-mono text-[10px] font-medium text-muted-foreground opacity-100">
-                <span className="text-xs">G</span>
-              </kbd>
-            </CommandItem>
-            <CommandItem
-              onSelect={() => {
-                runCommand(() => router.push("/setup"));
-              }}
-            >
-              <Monitor className="mr-2 h-4 w-4" />
-              <span>Go to Setup</span>
-            </CommandItem>
-            <CommandItem
-              onSelect={() => {
-                runCommand(() => router.push("/terminal"));
-              }}
-            >
-              <Terminal className="mr-2 h-4 w-4" />
-              <span>Go to Terminal</span>
-            </CommandItem>
-            <CommandItem
-              onSelect={() => {
-                runCommand(() => router.push("/books"));
-              }}
-            >
-              <Book className="mr-2 h-4 w-4" />
-              <span>Go to Books</span>
-              <kbd className="ml-auto pointer-events-none inline-flex h-5 select-none items-center gap-1 rounded border bg-muted px-1.5 font-mono text-[10px] font-medium text-muted-foreground opacity-100">
-                <span className="text-xs">K</span>
-              </kbd>
-            </CommandItem>
-            <CommandItem
-              onSelect={() => {
-                runCommand(() => router.push("/movies"));
-              }}
-            >
-              <Film className="mr-2 h-4 w-4" />
-              <span>Go to Movies</span>
-              <kbd className="ml-auto pointer-events-none inline-flex h-5 select-none items-center gap-1 rounded border bg-muted px-1.5 font-mono text-[10px] font-medium text-muted-foreground opacity-100">
-                <span className="text-xs">M</span>
-              </kbd>
-            </CommandItem>
-            <CommandItem
-              onSelect={() => {
-                runCommand(() => router.push("/#contact"));
-              }}
-            >
-              <Mail className="mr-2 h-4 w-4" />
-              <span>Go to Contact</span>
-              <kbd className="ml-auto pointer-events-none inline-flex h-5 select-none items-center gap-1 rounded border bg-muted px-1.5 font-mono text-[10px] font-medium text-muted-foreground opacity-100">
-                <span className="text-xs">C</span>
-              </kbd>
-            </CommandItem>
-          </CommandGroup>
-
-          <CommandSeparator />
-          <CommandGroup heading="Actions">
-            <CommandItem
-              onSelect={() => {
-                runCommand(() =>
-                  setTheme(resolvedTheme === "dark" ? "light" : "dark"),
-                );
-              }}
-            >
-              {resolvedTheme === "dark" ? (
-                <Sun className="mr-2 h-4 w-4" />
-              ) : (
-                <Moon className="mr-2 h-4 w-4" />
-              )}
-              <span>Toggle Theme</span>
-              <kbd className="ml-auto pointer-events-none inline-flex h-5 select-none items-center gap-1 rounded border bg-muted px-1.5 font-mono text-[10px] font-medium text-muted-foreground opacity-100">
-                <span className="text-xs">T</span>
-              </kbd>
-            </CommandItem>
-            <CommandItem
-              onSelect={() => {
-                runCommand(() => setFollowerType("oneko"));
-              }}
-            >
-              <Cat className="mr-2 h-4 w-4" />
-              <span>Use Pixel Cat (Original)</span>
-              {followerType === "oneko" && (
-                <span className="ml-auto text-xs text-green-500">Active</span>
-              )}
-            </CommandItem>
-            <CommandItem
-              onSelect={() => {
-                runCommand(() => setFollowerType("oneko-white"));
-              }}
-            >
-              <Cat className="mr-2 h-4 w-4" />
-              <span>Use Pixel Cat (White)</span>
-              {followerType === "oneko-white" && (
-                <span className="ml-auto text-xs text-green-500">Active</span>
-              )}
-            </CommandItem>
-            <CommandItem
-              onSelect={() => {
-                runCommand(() => setFollowerType("oneko-multiple"));
-              }}
-            >
-              <Users className="mr-2 h-4 w-4" />
-              <span>Use a Pack of Cats (Multiple)</span>
-              {followerType === "oneko-multiple" && (
-                <span className="ml-auto text-xs text-green-500">Active</span>
-              )}
-            </CommandItem>
-            <CommandItem
-              onSelect={() => {
-                runCommand(() => setFollowerType("custom"));
-              }}
-            >
-              <MousePointer2 className="mr-2 h-4 w-4" />
-              <span>Use Modern Cat Follower</span>
-              {followerType === "custom" && (
-                <span className="ml-auto text-xs text-green-500">Active</span>
-              )}
-            </CommandItem>
-            <CommandItem
-              onSelect={() => {
-                runCommand(() => setFollowerType("off"));
-              }}
-            >
-              <MousePointerClick className="mr-2 h-4 w-4" />
-              <span>Disable Cursor Follower</span>
-              {followerType === "off" && (
-                <span className="ml-auto text-xs text-green-500">Active</span>
-              )}
-            </CommandItem>
-          </CommandGroup>
-
-          <CommandSeparator />
-          <CommandGroup heading="Projects">
-            {projects.map((project) => (
-              <CommandItem
-                key={project.slug}
-                onSelect={() => {
-                  runCommand(() => router.push(`/projects/${project.slug}`));
-                }}
-              >
-                <Laptop className="mr-2 h-4 w-4" />
-                <span>{project.title} Case Study</span>
+          ))}
+        </CommandGroup>
+        {[{ heading: "Projects", base: "/projects/", entries: projects }, {heading: "Blog posts", base: "/blogs/", entries: articles}].map(({heading,base,entries}) => (
+          <CommandGroup key={heading} heading={heading}>
+            {entries.map(({slug, title, image, tags}) => (
+              <CommandItem key={slug} value={title} keywords={[heading, ...tags]} onSelect={() => go(base + slug)}>
+                <Image width={44} height={26} src={image} alt="" />
+                <span>{title}</span>
               </CommandItem>
             ))}
           </CommandGroup>
-
-          <CommandSeparator />
-          <CommandGroup heading="Blogs">
-            {blogs.map((blog) => (
-              <CommandItem
-                key={blog.slug}
-                onSelect={() => {
-                  runCommand(() => router.push(`/blogs/${blog.slug}`));
-                }}
-              >
-                <FileText className="mr-2 h-4 w-4" />
-                <span>{blog.title}</span>
-              </CommandItem>
-            ))}
-          </CommandGroup>
-
-          <CommandSeparator />
-          <CommandGroup heading="Socials">
-
-            <CommandItem
-              onSelect={() => {
-                runCommand(() =>
-                  window.open("https://github.com/zuhaib-dev", "_blank"),
-                );
-              }}
-            >
-              <Github className="mr-2 h-4 w-4" />
-              <span>Go to GitHub</span>
+        ))}
+        <CommandGroup heading="Preferences">
+          <CommandItem keywords={["toggle theme", "appearance"]} onSelect={() => { setTheme(dark ? "light" : "dark"); close(); }}>
+            {dark ? <Sun /> : <Moon />}<span>Switch to {dark ? "light" : "dark"} mode</span><kbd>T</kbd>
+          </CommandItem>
+          <CommandItem data-feedback-toggle keywords={["mute","volume","feedback"]} onSelect={() => { toggle(); close(); }}>
+            {enabled ? <VolumeX /> : <Volume2 />}<span>Turn {enabled ? "off" : "on"} sound and haptics</span>
+          </CommandItem>
+          {followers.map(([value,title]) => (
+            <CommandItem key={value} keywords={["cursor follower"]} onSelect={() => { setFollowerType(value); close(); }}>
+              {value === "off" ? <MousePointer2 /> : <Cat />}<span>{title}</span>
+              {value === followerType && <Check className="ml-auto" aria-label="Active" />}
             </CommandItem>
-            <CommandItem
-              onSelect={() => {
-                runCommand(() =>
-                  window.open("https://x.com/xuhaib_x9", "_blank"),
-                );
-              }}
-            >
-              <Twitter className="mr-2 h-4 w-4" />
-              <span>Go to Twitter</span>
+          ))}
+        </CommandGroup>
+        <CommandGroup heading="Elsewhere">
+          {socialLinks.map(({icon: Icon, href, label}) => (
+            <CommandItem key={href} value={label} onSelect={() => { window.open(href,"_blank","noopener,noreferrer"); close(); }}>
+              <Icon /><span>{label}</span><ArrowUpRight className="ml-auto" />
             </CommandItem>
-            <CommandItem
-              onSelect={() => {
-                runCommand(() =>
-                  window.open("https://leetcode.com/u/yN1fTR7Ffv/", "_blank"),
-                );
-              }}
-            >
-              <SiLeetcode className="mr-2 h-4 w-4" />
-              <span>Go to LeetCode</span>
-            </CommandItem>
-          </CommandGroup>
-        </CommandList>
-      </CommandDialog>
+          ))}
+        </CommandGroup>
+      </CommandList>
+      <div className="palette-footer" aria-hidden>
+        <span><kbd><ArrowUp /></kbd><kbd><ArrowDown /></kbd> Navigate</span>
+        <span><kbd><CornerDownLeft /></kbd> Select</span>
+        <span>Zuhaib Rashid</span>
+      </div>
     </>
+  );
+}
+
+export function CommandMenu(index: SearchIndex) {
+  const [open, setOpen] = useState(false);
+  const router = useRouter();
+  const { resolvedTheme, setTheme } = useTheme();
+
+  useEffect(() => {
+    const show = () => setOpen(true);
+    function handleKey(event: KeyboardEvent) {
+      if (event.isComposing || event.defaultPrevented || event.altKey) return;
+      const key = event.key.toLowerCase();
+      if (key === "k" && (event.metaKey || event.ctrlKey)) {
+        event.preventDefault();
+        if (!event.repeat) setOpen(value => !value);
+        return;
+      }
+      if (open || event.metaKey || event.ctrlKey || event.repeat || event.shiftKey) return;
+      if (event.target instanceof HTMLElement &&
+        (event.target.isContentEditable || event.target.closest('input, textarea, select, [role="menu"], [role="dialog"], [role="textbox"]'))) return;
+      const page = navigation.find(item => item.key === key);
+      if (page) router.push(page.href);
+      if (key === "t") setTheme(resolvedTheme === "dark" ? "light" : "dark");
+    }
+    window.addEventListener(searchEvent, show);
+    document.addEventListener("keydown", handleKey);
+    return () => {
+      window.removeEventListener(searchEvent, show);
+      document.removeEventListener("keydown", handleKey);
+    };
+  }, [open, router, resolvedTheme, setTheme]);
+
+  return (
+    <CommandDialog open={open} onOpenChange={setOpen}>
+      <PaletteResults {...index} close={() => setOpen(false)} />
+    </CommandDialog>
   );
 }

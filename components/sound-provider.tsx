@@ -15,7 +15,7 @@ function readPreference() {
   }
 }
 
-export function FeedbackToggle() {
+export function useFeedback() {
   const [enabled, setEnabled] = useState(true);
   useEffect(() => setEnabled(readPreference()), []);
 
@@ -29,6 +29,11 @@ export function FeedbackToggle() {
     window.dispatchEvent(new CustomEvent(preference, { detail: !enabled }));
   }
 
+  return {enabled, toggle};
+}
+
+export function FeedbackToggle() {
+  const { enabled, toggle } = useFeedback();
   const Icon = enabled ? Volume2 : VolumeX;
   return (
     <DropdownMenuItem data-feedback-toggle onSelect={toggle}>

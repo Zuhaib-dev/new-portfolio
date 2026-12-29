@@ -6,7 +6,7 @@ import { useTheme } from "next-themes";
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, FileText, List, Menu, Moon, Search, Sun } from "lucide-react";
 import { FeedbackToggle } from "@/components/sound-provider";
-import { CommandMenu } from "@/components/command-menu";
+import { openSearch, SearchShortcut } from "@/components/command-menu";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -27,9 +27,6 @@ const sections = [
   ["contact", "Contact"],
 ];
 
-function search() {
-  document.getElementById("command-menu-trigger")?.click();
-}
 
 export function SectionIndex() {
   const [current, setCurrent] = useState(0);
@@ -128,8 +125,8 @@ export function SectionIndex() {
           <path d="M1.4 1.2 8 4.2l6.6-3L8 15.5z" />
         </svg>
       </span>
-      <button onClick={search}>
-        <Search size={13} /> Search <kbd>⌘ K</kbd>
+      <button onClick={openSearch} aria-haspopup="dialog">
+        <Search size={13} /> Search <SearchShortcut />
       </button>
     </nav>
   );
@@ -154,9 +151,9 @@ export function ProfileActions() {
         <DropdownMenuTrigger aria-label="Navigation" title="Navigation">
           <Menu />
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="end" className="w-52 p-1.5 max-h-[75dvh] overflow-y-auto">
-          <DropdownMenuItem onSelect={search}>
-            <Search size={14} className="mr-2" /> Search <kbd className="ml-auto text-xs">⌘ K</kbd>
+        <DropdownMenuContent align="end" className="site-menu w-56 p-1.5 max-h-[75dvh] overflow-y-auto" sideOffset={6}>
+          <DropdownMenuItem onSelect={() => requestAnimationFrame(openSearch)}>
+            <Search size={14} className="mr-2" /> Search <SearchShortcut />
           </DropdownMenuItem>
           <FeedbackToggle />
           <DropdownMenuSeparator />
@@ -180,19 +177,18 @@ export function ProfileActions() {
 
 export default function Header() {
   const pathname = usePathname();
+  if (pathname === "/") return null;
   return (
-    <>
-      <CommandMenu />
-      {pathname !== "/" && (
-        <header className="inner-nav">
-          <Link href="/">
-            <ArrowLeft size={15} /> Home
-          </Link>
-          <Link href="/projects">Projects</Link>
-          <Link href="/blogs">Blog</Link>
-          <ProfileActions />
-        </header>
-      )}
-    </>
+    <header className="inner-nav">
+      <nav aria-label="Main">
+        <Link href="/" aria-label="Home"><ArrowLeft size={15} /><span>Home</span></Link>
+        <Link href="/projects" aria-current={pathname.startsWith("/projects") ? "page" : undefined}>Projects</Link>
+        <Link href="/blogs" aria-current={pathname.startsWith("/blogs") ? "page" : undefined}>Blog</Link>
+      </nav>
+      <button className="open-search" onClick={openSearch} aria-label="Search portfolio" aria-haspopup="dialog">
+        <Search size={16} /><SearchShortcut />
+      </button>
+      <ProfileActions />
+    </header>
   );
 }

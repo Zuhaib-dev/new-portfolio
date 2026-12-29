@@ -4,6 +4,9 @@ import "@fontsource-variable/playfair-display/wght-italic.css";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import Header from "@/components/header";
+import { CommandMenu } from "@/components/command-menu";
+import { projects } from "@/lib/projects-data";
+import { blogs } from "@/lib/blogs";
 import { Analytics } from "@vercel/analytics/next";
 import Script from "next/script";
 import DeferredUI from "@/components/deferred-ui";
@@ -310,6 +313,10 @@ export default function RootLayout({
             Skip to main content
           </a>
           <Analytics />
+          <CommandMenu
+            projects={projects.map(({slug, title, image, tags}) => ({slug, title, image, tags}))}
+            articles={blogs.map(({slug, title, coverImage, tags}) => ({slug, title, image: coverImage, tags}))}
+          />
           <Header />
           <main id="main-content">
             {children}
