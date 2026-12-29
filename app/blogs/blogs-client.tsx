@@ -126,13 +126,13 @@ export default function BlogsClient() {
           >
             <div className="rounded-2xl border border-border/50 bg-muted/20 overflow-hidden hover:bg-muted/30 transition-colors h-full flex flex-col">
               {/* Cover */}
-              <div className="relative h-44 w-full overflow-hidden">
+              <div className="relative aspect-[1200/630] w-full overflow-hidden">
                 <Image
                   src={blog.coverImage}
                   alt={blog.title}
                   fill
-                  className={blog.showFullCover ? "object-contain bg-white" : "object-cover group-hover:scale-105 transition-transform duration-500"}
-                  unoptimized={blog.coverImage.endsWith(".gif")}
+                  className="object-contain"
+                  sizes="(max-width: 640px) 100vw, 360px"
                 />
               </div>
 

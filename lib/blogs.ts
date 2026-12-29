@@ -5,7 +5,6 @@ export interface Blog {
   date: string;
   tags: string[];
   coverImage: string;   // path in /public
-  showFullCover?: boolean;
   inlineImages?: string[];
   readTime: string;
   content: string;      // HTML string (code blocks use <pre><code class="language-*">)
@@ -19,7 +18,6 @@ export const blogs: Blog[] = [
     date: "December 29, 2026",
     tags: ["Traceora", "Debugging", "MCP", "React", "Node.js", "Playwright"],
     coverImage: "/why-i-built-traceora.png",
-    showFullCover: true,
     inlineImages: ["/traceora-devtools.png"],
     readTime: "6 min read",
     content: `
@@ -131,16 +129,12 @@ test.afterEach(async ({ page }, testInfo) =&gt; {
     description: "As Artificial General Intelligence inches closer to reality, our focus shouldn't just be on what machines can do, but on preserving the beautifully flawed essence of human creativity and connection.",
     date: "September 7, 2026",
     tags: ["AGI", "Philosophy", "Technology", "Future"],
-    coverImage: "/agi-human-workspace.jpg",
+    coverImage: "/human-element.png",
     readTime: "8 min read",
     content: `
 <h2>The Race to Perfection</h2>
 <p>Lately, it seems every technical conference, late-night coding session, and developer forum is buzzing with three letters: <strong>AGI</strong>. Artificial General Intelligence. We are collectively building towards a horizon where machines won't just parse our code or summarize our documents, but will reason, adapt, and perhaps even understand the world in ways that mirror our own cognitive depth.</p>
 <p>As engineers, we are inherently drawn to optimization. We refactor out inefficiencies, we cache redundant requests, and we strive for the ultimate zero-latency loop. Naturally, when we look at AGI, we view it through the lens of perfection. We want an intelligence that doesn't forget, doesn't get tired, and never makes a simple syntax error.</p>
-
-<div class="my-8 rounded-2xl overflow-hidden border border-white/10 shadow-2xl">
-  <img src="/agi-human-workspace.jpg" alt="A warm, human workspace with a wooden desk and coffee mug" class="w-full h-auto" />
-</div>
 
 <h2>The Value of the Suboptimal</h2>
 <p>But here is a thought that often gets lost in the noise of benchmarks and parameter counts: <strong>Our humanity is fundamentally rooted in our imperfections.</strong></p>
@@ -163,7 +157,7 @@ test.afterEach(async ({ page }, testInfo) =&gt; {
       "How web architecture evolved from sitemaps, meta tags, and Lighthouse 100/100 to llms.txt, agents.md, MCP, and AI Readiness audits on is-agentic and ora.ai.",
     date: "August 29, 2026",
     tags: ["AI Agents", "Web Development", "Architecture", "SEO", "Next.js"],
-    coverImage: "/agentic-web-dev.jpg",
+    coverImage: "/agentic-scores.png",
     readTime: "12 min read",
     content: `
 <h2>The Silent Paradigm Shift: The Web Has a New User</h2>
@@ -171,10 +165,6 @@ test.afterEach(async ({ page }, testInfo) =&gt; {
 <p>Search engines crawled our sites with dumb spiders that indexed keywords. We handed them a <code>robots.txt</code> to set boundaries and a <code>sitemap.xml</code> to guide their path. That was the contract.</p>
 <p>In 2026, that contract has fundamentally broken.</p>
 <p>Today, your website is frequently visited, parsed, and acted upon by <strong>autonomous AI agents</strong> — LLM web searchers (Perplexity, ChatGPT Search, Gemini), AI browser agents (Claude Computer Use, Operator), coding assistants (Antigravity, Cursor, Devin), and automated task executors. These agents don't gaze at CSS gradients or admire micro-interactions; they execute goal-directed loops, extract structured knowledge, and invoke API actions on behalf of humans.</p>
-
-<div class="my-8 rounded-2xl overflow-hidden border border-white/10 shadow-2xl">
-  <img src="/agentic-web-dev.jpg" alt="From Google Lighthouse to AI Autonomous Agent Readiness" class="w-full h-auto" />
-</div>
 
 <p>This reality has triggered the biggest architectural shift in frontend engineering since responsive web design: <strong>The transition from SEO to Agentic AI Readiness</strong>.</p>
 
@@ -388,17 +378,13 @@ export async function POST(req: Request) {
       "My journey from watching endless 10-hour bootcamp videos to actually shipping real production applications.",
     date: "May 11, 2026",
     tags: ["Career", "Web Development", "Learning"],
-    coverImage: "/tutorial-hell-v2.webp",
+    coverImage: "/tutorial-hell.png",
     readTime: "7 min read",
     content: `
 <h2>The Endless Loop of Learning</h2>
 <p>We've all been there. You find a shiny new 10-hour "Complete Web Dev Bootcamp" on YouTube. You follow along, type out exactly what the instructor types, and by the end, you have a working Twitter clone. You feel invincible. You're a developer now.</p>
 <p>But then, you open a blank VS Code window to build your own idea. And suddenly... nothing. Your mind goes blank. You don't know where to start. So what do you do? You look for another tutorial.</p>
 <p>Welcome to <strong>Tutorial Hell</strong>.</p>
-
-<div class="my-8 rounded-xl overflow-hidden border border-white/10">
-  <img src="/tutorial-hell-v2.webp" alt="Escaping Tutorial Hell" class="w-full h-auto" />
-</div>
 
 <h2>Why Tutorials Fail Us</h2>
 <p>Tutorials are optimized for completion, not comprehension. Instructors edit out the 4 hours they spent debugging a CORS issue. They skip the part where they couldn't figure out why their flexbox layout was breaking. They give you the happy path.</p>
@@ -431,15 +417,11 @@ export async function POST(req: Request) {
       "A deep dive into recent Next.js security issues like SSRF in Server Actions and RSC vulnerabilities, with practical steps to secure your app.",
     date: "April 23, 2026",
     tags: ["Next.js", "Security", "Web Development", "DevOps"],
-    coverImage: "/nextjs-security-issues.webp",
+    coverImage: "/nextjs-security.png",
     readTime: "8 min read",
     content: `
 <h2>The Shift in Next.js Security</h2>
 <p>As Next.js evolves from a simple SSR framework to a full-stack powerhouse with Server Components and Server Actions, the attack surface has shifted. Recent vulnerabilities have highlighted that with great power comes great responsibility — especially when it comes to how we handle server-side logic and data flow.</p>
-
-<div class="my-8 rounded-xl overflow-hidden border border-white/10">
-  <img src="/nextjs-security-issues.webp" alt="Next.js Security" class="w-full h-auto" />
-</div>
 
 <h2>1. CVE-2024-34351: SSRF in Server Actions</h2>
 <p>One of the most talked-about vulnerabilities recently was a Server-Side Request Forgery (SSRF) flaw in Next.js Server Actions. If you were using a version earlier than 14.1.1 and self-hosting your app, an attacker could potentially make unauthorized requests from your server.</p>
@@ -499,7 +481,7 @@ export async function deletePost(postId: string) {
       "Optimize your Next.js web app to make it lightning fast — from image optimization to code splitting and caching strategies.",
     date: "January 31, 2026",
     tags: ["Frontend", "Next.js", "JavaScript", "Performance"],
-    coverImage: "/how_to_optimize_nextjs_app.webp",
+    coverImage: "/nextjs-performance.png",
     readTime: "6 min read",
     content: `
 <h2>Why Performance Matters</h2>
@@ -581,7 +563,7 @@ ANALYZE=true npm run build</code></pre>
       "Understanding what taste means in design and development, and practical ways to sharpen your aesthetic sense.",
     date: "December 7, 2025",
     tags: ["Frontend", "Design", "Career"],
-    coverImage: "/how_to_taste.gif",
+    coverImage: "/developing-taste.png",
     readTime: "4 min read",
     content: `
 <h2>What is Taste?</h2>

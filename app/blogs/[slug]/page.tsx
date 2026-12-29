@@ -99,14 +99,14 @@ export default async function BlogPostPage({ params }: Props) {
       </Link>
 
       {/* Cover image */}
-      <div className={`relative w-full rounded-2xl overflow-hidden mb-8 ${blog.showFullCover ? "aspect-[1200/630]" : "h-56"}`}>
+      <div className="relative w-full aspect-[1200/630] rounded-2xl overflow-hidden mb-8">
         <Image
           src={blog.coverImage}
           alt={blog.title}
           fill
-          className={blog.showFullCover ? "object-contain" : "object-cover"}
+          className="object-contain"
+          sizes="(max-width: 768px) 100vw, 736px"
           priority
-          unoptimized={blog.coverImage.endsWith(".gif")}
         />
       </div>
 
