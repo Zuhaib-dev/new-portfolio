@@ -5,8 +5,9 @@ import { ArrowUpRight, History } from "lucide-react";
 import { FaSpotify } from "react-icons/fa6";
 import { useEffect, useState } from "react";
 import type { getListenBrainzTrack } from "@/lib/listenbrainz";
+import type { SpotifyActivity } from "@/lib/spotify";
 
-type Track = Awaited<ReturnType<typeof getListenBrainzTrack>>;
+type Track = Awaited<ReturnType<typeof getListenBrainzTrack>> | SpotifyActivity;
 
 function since(timestamp: number) {
   const mins = Math.floor((Date.now() / 1000 - timestamp) / 60);
@@ -33,16 +34,20 @@ export default function Listening() {
         setLoaded(true);
         return;
       }
+      let interval = 15000;
       const controller = new AbortController();
       active = controller;
       const started = Date.now();
-      const timeout = setTimeout(() => controller.abort(), 10500);
+      const timeout = setTimeout(() => controller.abort(), 16500);
       try {
         const response = await fetch("/api/spotify", {
           cache: "no-store",
           signal: controller.signal,
         });
         const data = response.ok ? await response.json() : null;
+        if (data?.source === "spotify") interval = 5000;
+        if (response.status === 429)
+          interval = Math.max(interval, Number(response.headers.get("Retry-After") || 30) * 1000);
         if (active === controller) setTrack(data?.hasTrack ? data : null);
       } catch {
         if (active === controller) setTrack(null);
@@ -50,7 +55,7 @@ export default function Listening() {
         clearTimeout(timeout);
         if (active === controller) {
           setLoaded(true);
-          timer = setTimeout(refresh, Math.max(1000, 15000 - (Date.now() - started)));
+          timer = setTimeout(refresh, Math.max(1000, interval - (Date.now() - started)));
         }
       }
     }

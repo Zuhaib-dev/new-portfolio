@@ -47,7 +47,7 @@ export async function GET() {
         spotify: {
           path: "/api/spotify",
           method: "GET",
-          description: "Current and recent Spotify listens from the public ListenBrainz profile.",
+          description: "Current and recent tracks from Spotify, with ListenBrainz as a fallback.",
         },
       },
       manifests: {

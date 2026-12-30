@@ -1,3 +1,4 @@
+import { getSpotifyTrack } from "@/lib/spotify";
 import { getListenBrainzTrack } from "@/lib/listenbrainz";
 import { NextResponse } from "next/server";
 import { rateLimit, getClientIp } from "@/lib/rate-limit";
@@ -17,8 +18,11 @@ export async function GET(request: Request) {
       },
     );
   }
+  const direct = await getSpotifyTrack?.().catch(() => undefined);
+  // A successful empty Spotify response must never resurrect an old live track.
   const username = process.env.LISTENBRAINZ_USERNAME?.trim() || "Zuhaib Rashid";
-  const track = await getListenBrainzTrack(username).catch(() => null);
+  const track =
+    direct === undefined ? await getListenBrainzTrack(username).catch(() => null) : direct;
   return NextResponse.json(track ?? { hasTrack: false }, {
     headers: { "Cache-Control": "no-store" },
   });

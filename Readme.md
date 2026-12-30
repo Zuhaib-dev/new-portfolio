@@ -152,7 +152,7 @@ I'm currently open to **freelance projects** and **full-time opportunities** —
 |---|---|
 | **🤖 Agentic AI Platform** | Full MCP server, OpenAPI 3.1, `llms.txt`, ARD catalog, ranked **#97 worldwide on Ora.ai** |
 | **⌘K Command Palette** | Navigate anywhere, switch themes, toggle cursor followers — all from the keyboard |
-| **🎵 Spotify Now Playing** | Spotify listens via ListenBrainz, refreshed every 15 seconds while visible |
+| **🎵 Spotify Now Playing** | Direct Spotify playback with recent history and a ListenBrainz fallback |
 | **🐱 Oneko Cat Follower** | An adorable pixel cat that chases your cursor around the page |
 | **📊 Live GitHub Stats** | Stars, forks, streak & contribution graph fetched via server-side API route |
 | **📱 PWA Support** | Native browser installation, offline pages and home screen shortcuts |
@@ -250,7 +250,8 @@ new-portfolio/
 ├── lib/
 │   ├── blogs.ts             # Blog content & metadata
 │   ├── projects-data.ts     # Projects data & types
-│   ├── listenbrainz.ts      # Spotify activity via ListenBrainz
+│   ├── spotify.ts           # Owner’s Spotify playback and history
+│   ├── listenbrainz.ts      # Public listening fallback
 │   └── utils.ts             # General utilities
 ├── next.config.mjs          # Next.js config, CSP & caching headers
 ├── tailwind.config.ts
@@ -314,11 +315,15 @@ This project is licensed under the **MIT License** — see the [LICENSE](LICENSE
 
 ## Listening widget
 
-Connect Spotify to [ListenBrainz](https://listenbrainz.org/settings/music-services/details/) and enable recording of listening history. Only connect an account whose listening activity you want to share publicly.
+The portfolio publicly displays the owner's current song and previous distinct track. Visitors never need to sign in. The server returns track metadata only.
 
-The widget reads public Spotify listens for `Zuhaib Rashid`. To use your own profile, set `LISTENBRAINZ_USERNAME` in `.env.local` and Vercel, then restart or redeploy. No private Spotify or ListenBrainz credentials are required.
+1. Register `http://127.0.0.1:8888/callback` as an exact redirect URI on your [Spotify app](https://developer.spotify.com/dashboard). Set `SPOTIFY_CLIENT_ID` in `.env`.
+2. With Node 22.18 or newer run `npm run spotify:connect` and open [the local helper](http://127.0.0.1:8888/) on the same machine. The helper uses PKCE and requests only `user-read-currently-playing` and `user-read-recently-played`. It saves the client ID and refresh token in the ignored `.env.local` file.
+3. Set `SPOTIFY_CLIENT_ID` as Config and `SPOTIFY_REFRESH_TOKEN` as Secret in Vercel Production. Restart locally and redeploy on Vercel. Keep these server-side. PKCE does not use the app secret.
+4. Play a Spotify track and check `/api/spotify` for `source: "spotify"`. The visible card polls direct data every five seconds. Simultaneous visitors share a three-second server snapshot. Album art and track links go to Spotify.
+5. [Spotify refresh tokens](https://developer.spotify.com/personal/documentation/web-api/concepts/refresh-tokens) expire after 180 days. Repeat the connection and update Vercel when the grant expires or is revoked. If Spotify rotates a token, a running server keeps the replacement only until it restarts. Reauthorize to update the stored secret.
 
-`/api/spotify` checks playing-now and recent listens in parallel. Only playing-now can turn on the live indicator. The widget checks every 15 seconds while the tab is visible and on return or reconnection. Listening data bypasses caches. Public album artwork is cached separately. ListenBrainz can report a track later than Spotify plays it.
+If Spotify is unavailable, the site checks the public [ListenBrainz](https://listenbrainz.org/settings/music-services/details/) profile every 15 seconds while visible. Set `LISTENBRAINZ_USERNAME` to override the default profile. This fallback can lag behind playback. A successful empty Spotify response leaves the player idle.
 
 ## Installed app
 
