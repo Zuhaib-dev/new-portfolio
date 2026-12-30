@@ -1,39 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { preference } from "./use-appearance";
 
-export type FollowerType = "oneko" | "oneko-white" | "oneko-multiple" | "custom" | "off";
+const types = ["oneko", "oneko-white", "oneko-multiple", "custom", "off"] as const;
+export type FollowerType = (typeof types)[number];
+const useCompanion = preference<FollowerType>("follower-type", "off", types);
 
 export function useFollower() {
-  const [followerType, setFollowerType] = useState<FollowerType>("off");
-
-  useEffect(() => {
-    // Read initial state from localStorage
-    const saved = localStorage.getItem("follower-type") as FollowerType;
-    if (saved) {
-      setFollowerType(saved);
-    }
-
-    // Listen for cross-component updates 
-    const handleStorageChange = () => {
-      const updated = localStorage.getItem("follower-type") as FollowerType;
-      if (updated) {
-        setFollowerType(updated);
-      }
-    };
-
-    window.addEventListener("follower-changed", handleStorageChange);
-    return () => {
-      window.removeEventListener("follower-changed", handleStorageChange);
-    };
-  }, []);
-
-  const changeFollowerType = (type: FollowerType) => {
-    setFollowerType(type);
-    localStorage.setItem("follower-type", type);
-    // Dispatch custom event to notify other components in the same window
-    window.dispatchEvent(new Event("follower-changed"));
-  };
-
-  return { followerType, setFollowerType: changeFollowerType };
+  const [followerType, setFollowerType] = useCompanion();
+  return { followerType, setFollowerType };
 }

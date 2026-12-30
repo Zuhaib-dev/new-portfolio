@@ -6,6 +6,8 @@ const assets = prefix + "assets-" + version;
 const core = ["/", "/blogs", "/projects", "/resume"];
 const files = [
   "/offline.html",
+  "/ladakh-night.webp",
+  "/ladakh-day.webp",
   "/dal-lake.webp",
   "/dal-lake-morning.webp",
   "/profilePic.webp",

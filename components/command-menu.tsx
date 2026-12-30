@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
@@ -12,6 +12,7 @@ import {
   BriefcaseBusiness,
   Cat,
   Check,
+  CircleX,
   CodeXml,
   CornerDownLeft,
   FileText,
@@ -26,6 +27,9 @@ import {
   MousePointer2,
   Newspaper,
   SearchX,
+  ChevronRight,
+  Snowflake,
+  Palette,
   FlaskConical,
   SlidersHorizontal,
   Shield,
@@ -35,6 +39,7 @@ import {
   Volume2,
   VolumeX,
 } from "lucide-react";
+import { scenes, useScene, useSnow, type Scene } from "@/hooks/use-appearance";
 import { socialLinks } from "@/lib/social-links";
 import { useFollower, type FollowerType } from "@/hooks/use-follower";
 import { feedback, useFeedback } from "./sound-provider";
@@ -95,10 +100,38 @@ export function SearchShortcut() {
 function PaletteResults({ projects, articles, close }: SearchIndex & { close: () => void }) {
   const router = useRouter();
   const [query, setQuery] = useState("");
+  const input = useRef<HTMLInputElement>(null);
+  const list = useRef<HTMLDivElement>(null);
+  const [scene, setScene] = useScene();
+  const [snow, setSnow] = useSnow();
   const { followerType, setFollowerType } = useFollower();
   const { resolvedTheme, setTheme } = useTheme();
   const { enabled, toggle } = useFeedback();
   const dark = resolvedTheme === "dark";
+  const renderPage = ({ title, href, Icon, key }: (typeof navigation)[number]) => (
+    <CommandItem
+      key={href}
+      value={title}
+      keywords={[
+        href,
+        ...(key === "w" ? ["work"] : href === "/hire" ? ["freelance", "job", "hiring"] : []),
+      ]}
+      onSelect={() => go(href)}
+    >
+      <Icon />
+      <span>{title}</span>
+      {key && <kbd>{key.toUpperCase()}</kbd>}
+    </CommandItem>
+  );
+  const showAppearance = () => {
+    feedback("expand");
+    setQuery("Appearance");
+    input.current?.focus();
+    requestAnimationFrame(() => {
+      input.current?.select();
+      list.current?.scrollTo(0, 0);
+    });
+  };
   const go = (href: string) => {
     feedback("collapse");
     close();
@@ -108,37 +141,183 @@ function PaletteResults({ projects, articles, close }: SearchIndex & { close: ()
   return (
     <>
       <CommandInput
+        ref={input}
         placeholder="Search pages, projects, posts…"
         value={query}
         onValueChange={setQuery}
+        onKeyDown={(event) => {
+          if (event.key === "Backspace" && query === "Appearance") {
+            event.preventDefault();
+            setQuery("");
+          }
+        }}
       />
-      <CommandList>
+      {query && (
+        <button
+          type="button"
+          className="palette-clear"
+          aria-label="Clear search"
+          onClick={() => {
+            setQuery("");
+            input.current?.focus();
+          }}
+        >
+          <CircleX size={17} />
+        </button>
+      )}
+      <CommandList ref={list}>
         <CommandEmpty>
           <SearchX size={22} />
           <strong>No matches for “{query}”</strong>
           <span>Try a project name, a technology or a page.</span>
-          <button onClick={() => setQuery("")}>Clear search</button>
         </CommandEmpty>
+        {query.trim() && (
+          <>
+            <CommandGroup className="scene-choices" heading="Home cover">
+              {(Object.keys(scenes) as Scene[]).map((key) => {
+                const option = scenes[key];
+                return (
+                  <CommandItem
+                    key={key}
+                    value={option.title}
+                    className="scene-choice"
+                    data-active={scene === key}
+                    keywords={[
+                      "appearance",
+                      "preferences",
+                      "settings",
+                      "home cover",
+                      "landscape",
+                      "background",
+                      "scene",
+                      "mountains",
+                      key === "ladakh" ? "campfire" : "Kashmir shikara",
+                    ]}
+                    onSelect={() => {
+                      if (key === scene) return;
+                      feedback("select");
+                      setScene(key);
+                    }}
+                  >
+                    <Image
+                      key={dark ? "night" : "day"}
+                      src={dark ? option.night : option.day}
+                      alt=""
+                      width={240}
+                      height={80}
+                      unoptimized
+                    />
+                    <span>
+                      {option.title}
+                      {scene === key && <Check aria-label="Selected" />}
+                    </span>
+                  </CommandItem>
+                );
+              })}
+            </CommandGroup>
+            <CommandGroup className="appearance-options" heading="Appearance">
+              <CommandItem
+                value="Theme"
+                keywords={[
+                  "appearance",
+                  "preferences",
+                  "settings",
+                  "switch to light mode",
+                  "switch to dark mode",
+                  "toggle theme",
+                ]}
+                onSelect={() => {
+                  feedback("toggle");
+                  setTheme(dark ? "light" : "dark");
+                }}
+              >
+                {dark ? <Moon /> : <Sun />}
+                <span>Theme</span>
+                <span className="setting-value">{dark ? "Dark" : "Light"}</span>
+              </CommandItem>
+              <CommandItem
+                value="Snowfall"
+                keywords={["appearance", "preferences", "settings", "snow", "winter", "flakes"]}
+                onSelect={() => {
+                  feedback("toggle");
+                  setSnow(snow === "on" ? "off" : "on");
+                }}
+              >
+                <Snowflake />
+                <span>Snowfall</span>
+                <span className="setting-value motion-reduce:hidden">
+                  {snow === "on" ? "On" : "Off"}
+                </span>
+                <span className="setting-value motion-safe:hidden">
+                  {snow === "on" ? "Reduced motion" : "Off"}
+                </span>
+                <span aria-hidden className="preference-switch" data-on={snow === "on"} />
+              </CommandItem>
+              <CommandItem
+                value="Sound and haptics"
+                data-feedback-toggle
+                keywords={[
+                  "appearance",
+                  "preferences",
+                  "settings",
+                  "mute",
+                  "unmute",
+                  "volume",
+                  "feedback",
+                  "audio",
+                  "turn on sound",
+                  "turn off sound",
+                ]}
+                onSelect={toggle}
+              >
+                {enabled ? <Volume2 /> : <VolumeX />}
+                <span>Sound &amp; haptics</span>
+                <span className="setting-value">{enabled ? "On" : "Off"}</span>
+                <span aria-hidden className="preference-switch" data-on={enabled} />
+              </CommandItem>
+            </CommandGroup>
+            <CommandGroup heading="Cursor companion">
+              {followers.map(([value, title]) => (
+                <CommandItem
+                  key={value}
+                  value={title}
+                  keywords={[
+                    "appearance",
+                    "preferences",
+                    "settings",
+                    "cursor companion",
+                    "cursor follower",
+                  ]}
+                  onSelect={() => {
+                    feedback("select");
+                    setFollowerType(value);
+                  }}
+                >
+                  {value === "off" ? <MousePointer2 /> : <Cat />}
+                  <span>{title}</span>
+                  {value === followerType && <Check className="ml-auto" aria-label="Active" />}
+                </CommandItem>
+              ))}
+            </CommandGroup>
+          </>
+        )}
         <CommandGroup heading="Navigate">
-          {navigation.map(({ title, href, Icon, key }) => (
-            <CommandItem
-              key={href}
-              value={title}
-              keywords={[
-                href,
-                ...(key === "w"
-                  ? ["work"]
-                  : href === "/hire"
-                    ? ["freelance", "job", "hiring"]
-                    : []),
-              ]}
-              onSelect={() => go(href)}
-            >
-              <Icon />
-              <span>{title}</span>
-              {key && <kbd>{key.toUpperCase()}</kbd>}
+          {navigation.slice(0, 3).map(renderPage)}
+          {!query.trim() && (
+            <CommandItem value="Appearance" className="appearance-link" onSelect={showAppearance}>
+              <Palette />
+              <span>Appearance</span>
+              <Image
+                src={dark ? scenes[scene].night : scenes[scene].day}
+                alt=""
+                width={72}
+                height={24}
+                unoptimized
+              />
+              <ChevronRight />
             </CommandItem>
-          ))}
+          )}
+          {navigation.slice(3).map(renderPage)}
         </CommandGroup>
         {[
           { heading: "Projects", base: "/projects/", entries: projects },
@@ -158,56 +337,6 @@ function PaletteResults({ projects, articles, close }: SearchIndex & { close: ()
             ))}
           </CommandGroup>
         ))}
-        <CommandGroup heading="Preferences">
-          <CommandItem
-            value={dark ? "Switch to light mode" : "Switch to dark mode"}
-            keywords={["toggle theme", "appearance"]}
-            onSelect={() => {
-              feedback("toggle");
-              setTheme(dark ? "light" : "dark");
-              close();
-            }}
-          >
-            {dark ? <Sun /> : <Moon />}
-            <span>Switch to {dark ? "light" : "dark"} mode</span>
-            <kbd>T</kbd>
-          </CommandItem>
-          <CommandItem
-            value="Sound and haptics"
-            data-feedback-toggle
-            keywords={[
-              "mute",
-              "unmute",
-              "volume",
-              "feedback",
-              "audio",
-              "turn on sound",
-              "turn off sound",
-            ]}
-            onSelect={() => {
-              toggle();
-              close();
-            }}
-          >
-            {enabled ? <VolumeX /> : <Volume2 />}
-            <span>Turn {enabled ? "off" : "on"} sound and haptics</span>
-          </CommandItem>
-          {followers.map(([value, title]) => (
-            <CommandItem
-              key={value}
-              keywords={["cursor follower"]}
-              onSelect={() => {
-                feedback("select");
-                setFollowerType(value);
-                close();
-              }}
-            >
-              {value === "off" ? <MousePointer2 /> : <Cat />}
-              <span>{title}</span>
-              {value === followerType && <Check className="ml-auto" aria-label="Active" />}
-            </CommandItem>
-          ))}
-        </CommandGroup>
         <CommandGroup heading="Elsewhere">
           {socialLinks.map(({ icon: Icon, href, label }) => (
             <CommandItem

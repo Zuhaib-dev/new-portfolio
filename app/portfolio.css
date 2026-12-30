@@ -152,6 +152,7 @@
   padding: 6px;
   scrollbar-width: thin;
   scroll-padding: 10px;
+  overflow-anchor: none;
 }
 .palette [cmdk-group-heading] {
   padding: 9px 10px;
@@ -179,9 +180,110 @@
   background: hsl(var(--muted) / 0.74);
   color: hsl(var(--foreground));
 }
-.palette [cmdk-item][data-selected="true"] svg,
-.palette [cmdk-empty] button {
+.palette [cmdk-item][data-selected="true"] svg {
   color: var(--lake);
+}
+.palette-clear {
+  position: absolute;
+  right: 54px;
+  top: 9px;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  border-radius: 50%;
+}
+.palette-clear:is(:hover, :focus-visible) {
+  background: hsl(var(--muted));
+}
+.palette:has(.palette-clear) [cmdk-input-wrapper] {
+  padding-right: 96px;
+}
+.palette [cmdk-item].appearance-link img {
+  margin-left: auto;
+  width: 72px;
+  height: 24px;
+}
+.palette .scene-choices [cmdk-group-items] {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding-inline: 4px;
+}
+.palette .scene-choice[cmdk-item] {
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 0;
+  padding: 4px;
+  gap: 4px;
+  border: 1px solid var(--rule);
+}
+.palette .scene-choice[cmdk-item] img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3;
+}
+.palette .scene-choice[cmdk-item] > span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 4px;
+}
+.palette .scene-choice[data-active="true"] {
+  border-color: var(--lake);
+  color: hsl(var(--foreground));
+}
+.palette .scene-choice[data-active="true"] svg {
+  color: var(--lake);
+}
+.palette .scene-choice[data-selected="true"] {
+  outline: 1px solid currentColor;
+  outline-offset: 1px;
+}
+.palette .setting-value {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--ink);
+}
+.preference-switch {
+  width: 28px;
+  height: 16px;
+  flex-shrink: 0;
+  padding: 2px;
+  border-radius: 999px;
+  background: hsl(var(--muted-foreground));
+}
+.preference-switch::before {
+  content: "";
+  display: block;
+  width: 12px;
+  height: 12px;
+  background: hsl(var(--background));
+  border-radius: 50%;
+}
+.preference-switch[data-on="true"] {
+  background: var(--lake);
+}
+.preference-switch[data-on="true"]::before {
+  transform: translateX(12px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .preference-switch {
+    transition: background-color 170ms ease;
+  }
+  .preference-switch::before {
+    transition: transform 190ms var(--ease-out);
+  }
+  .palette .scene-choice[cmdk-item] {
+    transition: border-color 160ms ease, background-color 160ms ease;
+  }
+  .palette .scene-choice img {
+    animation: scene-preview 220ms var(--ease-out);
+  }
+}
+@keyframes scene-preview {
+  from { opacity: 0.4; transform: translateY(2px); }
 }
 .palette [cmdk-empty] {
   display: grid;

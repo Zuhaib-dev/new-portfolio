@@ -53,7 +53,7 @@ export default function Hero() {
           <button
             className="bloom"
             title="Make a wish"
-            aria-label="Send a shooting star over Dal Lake"
+            aria-label="Send a shooting star over the mountains"
             onClick={() => setWish(wish + 1)}
           >
             <svg viewBox="0 0 24 24" key={wish} fill="currentColor" aria-hidden>

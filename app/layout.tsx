@@ -122,6 +122,8 @@ export default function RootLayout({
   return (
     <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
+        {/* Restore the cover before the first paint, alongside the theme. */}
+        <script dangerouslySetInnerHTML={{ __html: `try{if(localStorage.getItem("portfolio-cover")==="dal-lake")document.documentElement.dataset.cover="dal-lake"}catch{}` }} />
         <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-friendly content" />
         <link rel="alternate" type="text/markdown" href="/index.md" title="Markdown representation" />
 
