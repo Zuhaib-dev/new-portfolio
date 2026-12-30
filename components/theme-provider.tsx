@@ -7,6 +7,7 @@ function ThemeHotkey() {
   
   React.useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
+      if (!e.key || e.repeat || e.defaultPrevented || e.isComposing || e.altKey) return
       if (
         e.target instanceof HTMLInputElement ||
         e.target instanceof HTMLTextAreaElement ||
@@ -16,7 +17,7 @@ function ThemeHotkey() {
         return
       }
 
-      if (e.key === "d" || (e.key.toLowerCase() === "d" && (e.metaKey || e.ctrlKey) && e.shiftKey)) {
+      if ((e.key === "d" && !e.metaKey && !e.ctrlKey) || (e.key.toLowerCase() === "d" && (e.metaKey || e.ctrlKey) && e.shiftKey)) {
         e.preventDefault()
         setTheme(theme === "dark" ? "light" : "dark")
       }

@@ -17,11 +17,12 @@ import Link from "next/link";
 import { GoogleTagManager } from "@next/third-parties/google";
 import { Toaster } from "@/components/ui/toaster";
 
+import { portfolioImage } from "@/lib/social-image";
 import { WebMCPForm } from "@/components/webmcp-form";
 
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.zuhaibrashid.com"),
+  metadataBase: new URL("https://zuhaib-dev.vercel.app"),
   title: "Zuhaib Rashid — Full Stack Developer & Next.js Engineer | Portfolio",
   description:
     "Full Stack Developer from Srinagar specializing in React, Next.js, TypeScript & Node.js. Building modern, fast, accessible web apps. Open to freelance & full-time roles.",
@@ -78,14 +79,7 @@ export const metadata: Metadata = {
     title: "Zuhaib Rashid — Full Stack Developer & Next.js Engineer",
     description:
       "Full Stack Developer from Srinagar specializing in React, Next.js, TypeScript & Node.js. Building modern, fast, accessible web apps.",
-    images: [
-      {
-        url: "/og.webp",
-        width: 1200,
-        height: 630,
-        alt: "Zuhaib Rashid Portfolio Preview",
-      },
-    ],
+    images: [portfolioImage],
     type: "website",
     locale: "en_US",
     url: "https://www.zuhaibrashid.com",
@@ -97,7 +91,7 @@ export const metadata: Metadata = {
     description:
       "Portfolio showcasing React.js, Next.js, TypeScript and Node.js projects by Zuhaib Rashid from Srinagar, Kashmir.",
     creator: "@xuhaibx9",
-    images: ["/og.webp"],
+    images: [portfolioImage],
   },
   alternates: {
     canonical: "https://www.zuhaibrashid.com",
@@ -126,7 +120,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-friendly content" />
         <link rel="alternate" type="text/markdown" href="/index.md" title="Markdown representation" />
@@ -140,7 +134,7 @@ export default function RootLayout({
               "@type": "Person",
               name: "Zuhaib Rashid",
               url: "https://www.zuhaibrashid.com",
-              image: "https://www.zuhaibrashid.com/screenShot.webp",
+              image: "https://zuhaib-dev.vercel.app/profilePic.webp",
               sameAs: [
                 "https://x.com/xuhaib_x9",
                 "https://github.com/Zuhaib-dev",
@@ -310,7 +304,7 @@ export default function RootLayout({
         >
           <SoundProvider />
           <PortfolioApp />
-          <Analytics />
+          {process.env.NODE_ENV === "production" && <Analytics />}
           <CommandMenu
             projects={projects.map(({slug, title, image, tags}) => ({slug, title, image, tags}))}
             articles={blogs.map(({slug, title, coverImage, tags}) => ({slug, title, image: coverImage, tags}))}
@@ -337,19 +331,22 @@ export default function RootLayout({
           <Toaster />
         </ThemeProvider>
 
-        {/* ✅ Microsoft Clarity */}
-        <Script
-          id="microsoft-clarity"
-          strategy="lazyOnload"
-          dangerouslySetInnerHTML={{
-            __html: `(function(c,l,a,r,i,t,y){
-              c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-              t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-              y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-            })(window, document, "clarity", "script", "tpjufkrsmw");`,
-          }}
-        />
-        <GoogleTagManager gtmId="GTM-W2WHDB77" />
+        {process.env.NODE_ENV === "production" && (
+          <>
+            <Script
+              id="microsoft-clarity"
+              strategy="lazyOnload"
+              dangerouslySetInnerHTML={{
+                __html: `(function(c,l,a,r,i,t,y){
+                  c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+                  t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+                  y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+                })(window, document, "clarity", "script", "tpjufkrsmw");`,
+              }}
+            />
+            <GoogleTagManager gtmId="GTM-W2WHDB77" />
+          </>
+        )}
       </body>
     </html>
   );

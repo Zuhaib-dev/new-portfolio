@@ -5,11 +5,18 @@ import Skills from "@/components/skills";
 import Projects from "@/components/projects";
 import GithubStats from "@/components/github-stats";
 import FeaturedBlogs from "@/components/featured-blogs";
-import DailyQuote from "@/components/daily-quote";
+import Link from "next/link";
+import { BookOpen, Clapperboard, Monitor, Settings, Terminal } from "lucide-react";
 import Contact from "@/components/contact";
-import PersonalLife from "@/components/personal-life";
-import Development from "@/components/development";
 import { SectionIndex } from "@/components/header";
+
+const shortcuts = [
+  { href: "/gears", icon: Settings, title: "Gear", id: "development" },
+  { href: "/setup", icon: Monitor, title: "Setup" },
+  { href: "/terminal", icon: Terminal, title: "Terminal" },
+  { href: "/books", icon: BookOpen, title: "Books", id: "personal-life" },
+  { href: "/movies", icon: Clapperboard, title: "Movies" },
+];
 
 export default function Home() {
   return (
@@ -22,13 +29,15 @@ export default function Home() {
       <Skills />
       <FeaturedBlogs />
       <Education />
-      <section className="chapter" id="more">
-        <h2>Elsewhere</h2>
-        <Development />
-        <PersonalLife />
-      </section>
       <Contact />
-      <DailyQuote />
+      <nav className="chapter shortcuts" id="more" aria-label="More from Zuhaib">
+        {shortcuts.map(({ id, href, icon: Icon, title }) => (
+          <Link key={href} id={id} href={href}>
+            <Icon size={16} aria-hidden />
+            {title}
+          </Link>
+        ))}
+      </nav>
     </div>
   );
 }

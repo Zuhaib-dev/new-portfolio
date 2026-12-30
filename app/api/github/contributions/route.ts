@@ -6,18 +6,24 @@ export async function GET(req: Request) {
   const { searchParams } = new URL(req.url);
   const username = searchParams.get("username") || "Zuhaib-dev";
   const year = searchParams.get("year") || "last";
+  if (!/^[a-z0-9-]{1,39}$/i.test(username) || !/^(last|all|[0-9]{4})$/.test(year)) {
+    return NextResponse.json({ error: "Invalid GitHub username or year." }, { status: 400 });
+  }
 
   try {
-    const response = await fetch(
-      `https://github-contributions-api.jogruber.de/v4/${username}?y=${year}&client=react-github-calendar`,
-      {
-        next: { revalidate: 3600 },
-        headers: {
-          "User-Agent": "Portfolio-App/1.0",
+    const request = () =>
+      fetch(
+        `https://github-contributions-api.jogruber.de/v4/${username}?y=${year}&client=react-github-calendar`,
+        {
+          signal: AbortSignal.timeout(4500),
+          next: { revalidate: 3600 },
+          headers: {
+            "User-Agent": "Portfolio-App/1.0",
+          },
         },
-      }
-    );
+      );
 
+    const response = await request().catch(request);
     if (!response.ok) {
       throw new Error(`Upstream API returned status ${response.status}`);
     }
@@ -44,7 +50,7 @@ export async function GET(req: Request) {
         headers: {
           "Cache-Control": "no-store",
         },
-      }
+      },
     );
   }
 }

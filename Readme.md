@@ -152,7 +152,7 @@ I'm currently open to **freelance projects** and **full-time opportunities** —
 |---|---|
 | **🤖 Agentic AI Platform** | Full MCP server, OpenAPI 3.1, `llms.txt`, ARD catalog, ranked **#97 worldwide on Ora.ai** |
 | **⌘K Command Palette** | Navigate anywhere, switch themes, toggle cursor followers — all from the keyboard |
-| **🎵 Spotify Now Playing** | Public ListenBrainz metadata or direct Spotify integration, refreshed every 30 seconds while visible |
+| **🎵 Spotify Now Playing** | Spotify listens via ListenBrainz, refreshed every 15 seconds while visible |
 | **🐱 Oneko Cat Follower** | An adorable pixel cat that chases your cursor around the page |
 | **📊 Live GitHub Stats** | Stars, forks, streak & contribution graph fetched via server-side API route |
 | **📱 PWA Support** | Native browser installation, offline pages and home screen shortcuts |
@@ -250,7 +250,7 @@ new-portfolio/
 ├── lib/
 │   ├── blogs.ts             # Blog content & metadata
 │   ├── projects-data.ts     # Projects data & types
-│   ├── spotify.ts           # Spotify API helpers
+│   ├── listenbrainz.ts      # Spotify activity via ListenBrainz
 │   └── utils.ts             # General utilities
 ├── next.config.mjs          # Next.js config, CSP & caching headers
 ├── tailwind.config.ts
@@ -277,8 +277,8 @@ cd new-portfolio
 npm install
 
 # Set up environment variables
-cp .env.example .env
-# Fill in your Spotify, email, and other credentials
+# Set EMAIL_USER and EMAIL_PASSWORD in .env.local for the contact form.
+# LISTENBRAINZ_USERNAME optionally overrides the public listening profile.
 
 # Start development server
 npm run dev
@@ -314,10 +314,11 @@ This project is licensed under the **MIT License** — see the [LICENSE](LICENSE
 
 ## Listening widget
 
-1. Sign in to [ListenBrainz](https://listenbrainz.org/) with a MusicBrainz account. Listens are public. Use an account whose history you want to share.
-2. For browser playback, install [Web Scrobbler](https://webscrobbler.com/) and connect ListenBrainz under **Options → Accounts**. Play a track in Spotify Web Player or YouTube Music. Check that it appears on your ListenBrainz profile before testing the portfolio. For other players, see [supported integrations](https://listenbrainz.org/add-data/).
-3. Set `LISTENBRAINZ_USERNAME=your_musicbrainz_username` in `.env.local` and the hosting provider’s environment variables. Restart locally or redeploy. The portfolio needs only the public username. Keep the submission token in the scrobbler.
-4. Open `/api/spotify` to verify that the widget receives metadata. The existing URL stays compatible with older clients. With a ListenBrainz username configured, the route checks playing-now first and falls back to the latest listen. Without one it retains the direct Spotify and Last.fm integrations.
+Connect Spotify to [ListenBrainz](https://listenbrainz.org/settings/music-services/details/) and enable recording of listening history. Only connect an account whose listening activity you want to share publicly.
+
+The widget reads public Spotify listens for `Zuhaib Rashid`. To use your own profile, set `LISTENBRAINZ_USERNAME` in `.env.local` and Vercel, then restart or redeploy. No private Spotify or ListenBrainz credentials are required.
+
+`/api/spotify` checks playing-now and recent listens in parallel. Only playing-now can turn on the live indicator. The widget checks every 15 seconds while the tab is visible and on return or reconnection. Listening data bypasses caches. Public album artwork is cached separately. ListenBrainz can report a track later than Spotify plays it.
 
 ## Installed app
 

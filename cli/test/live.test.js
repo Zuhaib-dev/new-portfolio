@@ -31,12 +31,12 @@ test('Listening strips control characters and drops invalid or untrusted URLs', 
   const track = songUrl => loadLive('music', { request: async () => response({
     hasTrack: true, isPlaying: true, title: 'Title\x1b[2J\n', artist: 'Singer', songUrl,
   }) });
-  for (const url of ['invalid', 'https://example.com/', 'https://name@last.fm/test', 'file:///foo']) {
+  for (const url of ['invalid', 'https://example.com/', 'https://name@open.spotify.com/test', 'file:///foo']) {
     const result = await track(url);
     assert.doesNotMatch(result.title, /[\x00-\x1f]/);
     assert.equal(result.songUrl, undefined);
   }
-  const safe = 'https://www.last.fm/music/test';
+  const safe = 'https://open.spotify.com/track/test';
   assert.equal((await track(safe)).songUrl, safe);
   const empty = await loadLive('music', { request: async () => response({ hasTrack: false }) });
   assert.equal(empty.hasTrack, false);

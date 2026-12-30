@@ -1,6 +1,6 @@
 // Keep public documents separate from immutable, content-hashed bundles.
 const prefix = "zuhaib-portfolio-";
-const version = "v1";
+const version = "v2";
 const pages = prefix + "pages-" + version;
 const assets = prefix + "assets-" + version;
 const core = ["/", "/blogs", "/projects", "/resume"];

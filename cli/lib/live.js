@@ -80,7 +80,7 @@ async function loadLive(id, { signal, request = fetch, project } = {}) {
         try {
           const url = new URL(track.songUrl);
           if (!url.username && !url.password && url.protocol === 'https:' &&
-              ['www.last.fm', 'last.fm', 'open.spotify.com'].includes(url.host)) songUrl = url.href;
+              url.host === 'open.spotify.com') songUrl = url.href;
         } catch {
           // Invalid optional links shouldn't hide otherwise readable track details.
         }
@@ -123,7 +123,7 @@ function livePage(section, value) {
       ['Forks', value.forks.toLocaleString('en-US')],
     ] };
   }
-  if (!value.hasTrack) return { ...section, blocks: [['Last.fm', 'No recent track available.']] };
+  if (!value.hasTrack) return { ...section, blocks: [['Spotify', 'Nothing playing.']] };
   return {
     ...section,
     blocks: [

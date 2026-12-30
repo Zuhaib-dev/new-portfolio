@@ -1,3 +1,4 @@
+import { portfolioImage } from "@/lib/social-image";
 import { Collection } from "@/components/collection";
 import type { Metadata } from "next";
 
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
     canonical: "https://www.zuhaibrashid.com/books",
   },
   openGraph: {
+    images: [portfolioImage],
     title: "Books — Zuhaib Rashid",
     description:
       "Books that have shaped my thinking, influenced my work, and fueled my curiosity as a developer.",

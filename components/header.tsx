@@ -23,7 +23,6 @@ const sections = [
   ["skills", "Skills"],
   ["blogs", "Blog"],
   ["education", "Education"],
-  ["more", "Elsewhere"],
   ["contact", "Contact"],
 ];
 
@@ -75,6 +74,10 @@ export function SectionIndex() {
           Math.min(maxY, Math.round(window.scrollY + node.getBoundingClientRect().top - margin)),
         );
       });
+      // Keep the last headings distinct when the viewport is taller than the form.
+      for (let i = stops.length - 2; i > 0; i--) {
+        stops[i] = Math.min(stops[i], Math.max(0, stops[i + 1] - 100));
+      }
       queue();
     };
     const reveal = new IntersectionObserver(

@@ -125,7 +125,7 @@ test.afterEach(async ({ page }, testInfo) =&gt; {
   },
   {
     slug: "the-human-element-in-an-agi-world",
-    title: "The Human Element in an AGI World: Why Our Imperfections Are Our Greatest Feature",
+    title: "The Human Element in an AGI World",
     description: "As Artificial General Intelligence inches closer to reality, our focus shouldn't just be on what machines can do, but on preserving the beautifully flawed essence of human creativity and connection.",
     date: "September 7, 2026",
     tags: ["AGI", "Philosophy", "Technology", "Future"],

@@ -1,3 +1,4 @@
+import { portfolioImage } from "@/lib/social-image";
 import { blogs } from "@/lib/blogs";
 import ArchiveHeading from "@/components/archive-heading";
 import type { Metadata } from "next";
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
     canonical: "https://www.zuhaibrashid.com/blogs",
   },
   openGraph: {
+    images: [portfolioImage],
     title: "Blogs — Zuhaib Rashid",
     description:
       "Zuhaib Rashid’s notes on debugging, React, Next.js and the craft of building software.",

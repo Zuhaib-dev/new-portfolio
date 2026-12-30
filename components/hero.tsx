@@ -5,7 +5,7 @@ import Link from "next/link";
 import LakeCover from "./lake-cover";
 import { ProfileActions } from "./header";
 import { Copy, Mail, Terminal, Check, ArrowUpRight, MapPin } from "lucide-react";
-import { FaSpotify, FaYoutube } from "react-icons/fa6";
+import Listening from "./listening";
 import { socialLinks, email } from "@/lib/social-links";
 import Image from "next/image";
 import { useState, useEffect, useRef } from "react";
@@ -50,113 +50,6 @@ function CopyButton({ value, label }: { value: string; label: string }) {
       {status === "Copied" ? <Check size={14} /> : <Copy size={14} />}
       <span role="status">{status}</span>
     </button>
-  );
-}
-
-type Track = {
-  isPlaying: boolean;
-  source: "spotify" | "lastfm" | "listenbrainz";
-  service?: "youtube" | "spotify";
-  songUrl: string;
-  title: string;
-  artist: string;
-  albumImageUrl: string;
-  album: string;
-};
-
-function Listening() {
-  const [track, setTrack] = useState<Track | null>(null);
-  useEffect(() => {
-    const controller = new AbortController();
-    async function refresh() {
-      if (document.hidden) return;
-      if (!navigator.onLine) {
-        setTrack(null);
-        return;
-      }
-      try {
-        const res = await fetch("/api/spotify", { signal: controller.signal });
-        if (!res.ok) {
-          setTrack(null);
-          return;
-        }
-        const data = await res.json();
-        setTrack(data.hasTrack ? data : null);
-      } catch {
-        if (!controller.signal.aborted) setTrack(null);
-      }
-    }
-    refresh();
-    window.addEventListener("online", refresh);
-    window.addEventListener("offline", refresh);
-    document.addEventListener("visibilitychange", refresh);
-    const timer = setInterval(refresh, 30000);
-    return () => {
-      window.removeEventListener("online", refresh);
-      window.removeEventListener("offline", refresh);
-      document.removeEventListener("visibilitychange", refresh);
-      controller.abort();
-      clearInterval(timer);
-    };
-  }, []);
-  const playing = !!track?.isPlaying;
-  const youtube = track?.service === "youtube";
-  const service = youtube ? "YouTube Music" : "Spotify";
-  const listenUrl =
-    track && track.source !== "lastfm"
-      ? track.songUrl
-      : track
-        ? "https://open.spotify.com/search/" + encodeURIComponent(track.title + " " + track.artist)
-        : "https://open.spotify.com/";
-  return (
-    <div className="listening" data-playing={playing} data-service={track?.service}>
-      <span className="turntable" aria-hidden="true">
-        <span className="vinyl" />
-        {track?.albumImageUrl ? (
-          <Image unoptimized src={track.albumImageUrl} width={60} height={60} alt="" />
-        ) : (
-          <span className="sleeve" />
-        )}
-      </span>
-      <div className="min-w-0">
-        <span className="player-status">
-          {youtube ? <FaYoutube size={16} /> : <FaSpotify size={15} />} {service}
-          {playing && <span className="sr-only"> · Now playing</span>}
-          {playing && (
-            <span className="equalizer" aria-hidden="true">
-              {[8, 13, 6, 10].map((height, i) => (
-                <i key={i} style={{ height, animationDelay: -i * 0.16 + "s" }} />
-              ))}
-            </span>
-          )}
-        </span>
-        <strong className="block truncate">{track?.title || "Nothing playing"}</strong>
-        {track ? (
-          <a
-            className="block truncate text-xs"
-            href={track.songUrl}
-            target="_blank"
-            rel="noreferrer"
-          >
-            {playing ? "" : "Last played · "}
-            {track.artist}
-            {track.album ? " · " + track.album : ""}
-          </a>
-        ) : (
-          <span className="block text-xs">Record player idle</span>
-        )}
-      </div>
-      <a
-        className="spotify-action"
-        href={listenUrl}
-        aria-label={track ? "Find " + track.title + " on " + service : "Open Spotify"}
-        target="_blank"
-        rel="noreferrer"
-      >
-        <span>{track ? "Listen" : "Open Spotify"}</span>
-        <ArrowUpRight size={16} />
-      </a>
-    </div>
   );
 }
 

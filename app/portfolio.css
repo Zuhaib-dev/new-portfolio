@@ -11,8 +11,6 @@
   --vinyl-ridge: #151519;
   --vinyl-glow: #494956;
   --spotify-green: #1ed760;
-  --youtube-red: #ff445d;
-  --youtube-tint: rgb(255 68 93 / 8%);
   --player-tint: rgb(30 215 96 / 7%);
   --flourish-accent: #51bc96;
   --trace-accent: #a08aff;
@@ -265,12 +263,44 @@
 
 /* The sleeve stays in place when the live artwork arrives. */
 .listening {
+  display: block;
   min-height: 96px;
   padding: 14px 16px;
   gap: 16px;
   background: linear-gradient(108deg, var(--player-tint), transparent 72%), var(--panel);
   line-height: 1.45;
   color: var(--ink);
+}
+.player-main {
+  display: flex;
+  align-items: center;
+  gap: inherit;
+  min-height: 66px;
+}
+.player-status time { color: hsl(var(--muted-foreground)); font-weight: 420; white-space: nowrap; }
+.previous-song {
+  border-top: 1px dashed var(--rule);
+  margin-top: 11px;
+  padding-top: 9px;
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  color: hsl(var(--muted-foreground));
+  font-size: 12px;
+  gap: 8px;
+}
+.previous-song :is(svg, span:first-of-type) { flex: none; }
+.previous-song span:last-of-type { color: var(--ink); margin-left: 5px; }
+.previous-song svg:last-child { margin-left: auto; }
+@media (prefers-reduced-motion: no-preference) {
+  .song-info, .turntable img { animation: rise 250ms var(--ease-out) backwards; }
+  .turntable :is(img, .sleeve), .spotify-action svg, .previous-song svg:last-child {
+    transition: transform 230ms var(--ease-out);
+  }
+  @media (hover: hover) {
+    .listening:hover .turntable :is(img, .sleeve) { transform: translateX(-4px) rotate(-3deg); }
+    .listening a:hover svg:last-child { transform: translate(1px, -1px); }
+  }
 }
 .listening strong {
   font-size: 15px;
@@ -305,7 +335,7 @@
   height: 60px;
   border-radius: 5px;
 }
-.sleeve {
+.turntable img, .sleeve {
   background: center / cover url("/dal-lake.webp");
   box-shadow: inset 0 0 0 1px hsl(var(--foreground) / 0.1);
 }
@@ -345,6 +375,14 @@
     gap: 11px;
     padding: 12px;
   }
+  .previous-song span:last-of-type {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .player-status { flex-wrap: wrap; row-gap: 0; }
   .turntable {
     width: 74px;
   }
@@ -595,6 +633,8 @@
     gap: 9px;
     padding-inline: 10px;
   }
+  .player-status { gap: 3px; font-size: 11px; }
+  .player-status time { font-size: 10px; }
   .equalizer {
     gap: 2px;
   }
@@ -1296,13 +1336,6 @@ body:has(.resume-sheet) .site-footer {
   }
 }
 
-.listening[data-service="youtube"] {
-  --spotify-green: var(--youtube-red);
-  --player-tint: var(--youtube-tint);
-}
-:root:not(.dark) [data-service="youtube"] .player-status svg {
-  color: var(--youtube-red);
-}
 @media (display-mode: standalone) {
   .site-footer {padding-bottom: max(22px, env(safe-area-inset-bottom))}
   .inner-nav {padding-top: max(12px, env(safe-area-inset-top))}

@@ -76,7 +76,7 @@ node cli/index.js --preview --theme tokyo-night
 - `--no-motion` skips the intro, transitions, spinner and farewell. `NO_MOTION=1` and `CI=1` do the same.
 - `--plain` and redirected output skip prompts and styling. `--json` returns the local portfolio snapshot or a single command's result. Unknown project slugs and failed live requests return a nonzero exit status.
 - The portrait, projects, guides, recruiter brief and search work offline. Live requests run only when you open or refresh a live panel. Each has an eight-second deadline. `--offline` skips all of them.
-- GitHub totals and Listening use `www.zuhaibrashid.com` with `zuhaib-dev.vercel.app` as a fallback for network or server failures. Listening shows the current or most recent Last.fm track when available.
+- GitHub totals and Listening use `www.zuhaibrashid.com` with `zuhaib-dev.vercel.app` as a fallback for network or server failures. Listening shows the current or last Spotify track reported by ListenBrainz.
 - Project stats request stars from `api.github.com` and last week's downloads from `api.npmjs.org` for projects with a published package. A missing metric is shown as unavailable. Zero is a valid count.
 - Quickstarts display commands and example code for you to review. Nothing runs automatically.
 - Links open only on `O`. Copy uses the system clipboard on `Y`. Linux needs `wl-copy`, `xclip` or `xsel` for clipboard support.

@@ -126,7 +126,7 @@ test('motion can be skipped and an undersized terminal still accepts quit in sea
 });
 
 test('refresh drops old song links and returning during a request cancels it', async t => {
-  const songUrl = 'https://www.last.fm/music/test';
+  const songUrl = 'https://open.spotify.com/track/test';
   let calls = 0;
   let cancelled = false;
   const ui = terminal(t, {}, async (_, { signal }) => {

@@ -13,15 +13,45 @@ export default function GithubStats() {
   useEffect(() => {
     const controller = new AbortController();
     const { signal } = controller;
-    fetch("/api/github", { signal })
-      .then((response) => (response.ok ? response.json() : null))
-      .then(setStats)
-      .catch(() => setStats(null));
-    fetch("/api/github/contributions?username=Zuhaib-dev", { signal })
-      .then((response) => response.json())
-      .then((data) => setDays(data.contributions ?? []))
-      .catch(() => setDays([]));
-    return () => controller.abort();
+    let retry: ReturnType<typeof setTimeout>;
+    async function load(canRetry: boolean) {
+      clearTimeout(retry);
+      if (!navigator.onLine) {
+        setDays((value) => value ?? []);
+        return;
+      }
+      const read = (path: string) =>
+        fetch(path, { signal })
+          .then((response) => (response.ok ? response.json() : null))
+          .catch(() => null);
+      const results = await Promise.all([
+        read("/api/github").then((totals) => {
+          if (!totals || totals.error || signal.aborted) return false;
+          setStats(totals);
+          return true;
+        }),
+        read("/api/github/contributions?username=Zuhaib-dev").then((activity) => {
+          if (signal.aborted) return false;
+          if (!Array.isArray(activity?.contributions) || activity.error) {
+            setDays((value) => value ?? []);
+            return false;
+          }
+          setDays(activity.contributions);
+          return true;
+        }),
+      ]);
+      if (!signal.aborted && canRetry && results.includes(false)) {
+        retry = setTimeout(() => load(false), 15000);
+      }
+    }
+    const reconnect = () => load(true);
+    reconnect();
+    window.addEventListener("online", reconnect);
+    return () => {
+      clearTimeout(retry);
+      controller.abort();
+      window.removeEventListener("online", reconnect);
+    };
   }, []);
 
   // Keep the grid aligned to Sundays even when the API starts mid-week.

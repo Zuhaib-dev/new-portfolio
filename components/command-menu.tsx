@@ -248,7 +248,7 @@ export function CommandMenu(index: SearchIndex) {
   useEffect(() => {
     const show = () => changeOpen(true);
     function handleKey(event: KeyboardEvent) {
-      if (event.isComposing || event.defaultPrevented || event.altKey) return;
+      if (!event.key || event.isComposing || event.defaultPrevented || event.altKey) return;
       const key = event.key.toLowerCase();
       if (key === "k" && (event.metaKey || event.ctrlKey)) {
         event.preventDefault();

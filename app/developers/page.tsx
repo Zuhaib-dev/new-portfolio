@@ -1,3 +1,4 @@
+import { portfolioImage } from "@/lib/social-image";
 import type { Metadata } from "next";
 import { ArrowUpRight } from "lucide-react";
 
@@ -14,6 +15,7 @@ export const metadata: Metadata = {
     "Developer Console",
   ],
   openGraph: {
+    images: [portfolioImage],
     title: "Developer Portal & API Docs | Zuhaib Rashid",
     description:
       "Official Developer Portal and Agent Documentation for Zuhaib Rashid's portfolio APIs.",
