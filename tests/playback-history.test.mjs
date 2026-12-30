@@ -91,3 +91,30 @@ test("a delayed fallback cannot replace a newer observed pair", () => {
   assert.equal(idle.isPlaying, false);
   assert.equal(update(live("C"), 115000).previous.title, "B");
 });
+
+test("a same-tab reload preserves skips across cold servers, then expires", () => {
+  const data = new Map();
+  const storage = () => ({
+    getItem: (key) => data.get(key),
+    setItem: (key, value) => data.set(key, value),
+    removeItem: (key) => data.delete(key),
+  });
+  createPlaybackHistory(storage)(live("A"), 100000);
+  assert.equal(createPlaybackHistory(storage)(live("B"), 105000).previous.title, "A");
+  assert.equal(createPlaybackHistory(storage)(live("B"), 110000).previous.title, "A");
+  const [key, raw] = [...data][0];
+  const pair = JSON.parse(raw);
+  pair.before.songUrl = "javascript:alert(1)";
+  data.set(key, JSON.stringify(pair));
+  assert.equal(createPlaybackHistory(storage)(live("B"), 115000).previous.title, "Z");
+  assert.equal(createPlaybackHistory(storage)(live("D"), 180000).previous.title, "Z");
+});
+
+test("blocked or corrupt tab storage leaves live tracking functional", () => {
+  const blocked = () => { throw Error("blocked"); };
+  for (const storage of [blocked, () => ({ getItem: () => "{", setItem: blocked })]) {
+    const update = createPlaybackHistory(storage);
+    update(live("A"), 100000);
+    assert.equal(update(live("B"), 105000).previous.title, "A");
+  }
+});

@@ -19,7 +19,7 @@ export default function Listening() {
   const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
-    const reconcile = createPlaybackHistory();
+    const reconcile = createPlaybackHistory(() => window.sessionStorage);
     let active: AbortController | undefined;
     let timer: ReturnType<typeof setTimeout>;
     async function refresh() {
