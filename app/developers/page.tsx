@@ -58,7 +58,14 @@ export default function DevelopersPage() {
       <h2>Model Context Protocol</h2>
       <p>
         Use <code className="break-all">https://www.zuhaibrashid.com/api/mcp</code> as the server
-        address. See the agent guide for available tools and connection details.
+        address. Send JSON-RPC requests by POST. The server exposes <code>get_projects</code>,{" "}
+        <code>get_blog_posts</code> and <code>get_github_stats</code>.
+      </p>
+      <h2>Portfolio search</h2>
+      <p>
+        <a href="/ask?q=Traceora" className="underline">GET /ask?q=Traceora</a> searches the published
+        catalog and returns matching summaries and links as server-sent events. You can also POST
+        JSON with a <code>q</code> field or a chat-style <code>messages</code> array.
       </p>
       <h2>Reference</h2>
       {resources.map(([name, href]) => (

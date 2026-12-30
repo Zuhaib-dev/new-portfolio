@@ -1,85 +1,36 @@
-import { NextRequest, NextResponse } from "next/server";
+import { answerQuestion } from "@/lib/portfolio-catalog";
 
-export async function GET(request: NextRequest) {
-  return handleRequest(request);
-}
-
-export async function POST(request: NextRequest) {
-  return handleRequest(request);
-}
-
-async function handleRequest(request: NextRequest) {
-  let query = "";
-
-  if (request.method === "GET") {
-    query = request.nextUrl.searchParams.get("q") || "";
-  } else if (request.method === "POST") {
-    try {
-      const body = await request.json();
-      if (body.messages && body.messages.length > 0) {
-        query = body.messages[body.messages.length - 1].content;
-      } else if (body.q) {
-        query = body.q;
-      }
-    } catch (error) {
-      // ignore
-    }
+async function ask(request: Request) {
+  let query: unknown = new URL(request.url).searchParams.get("q");
+  if (request.method === "POST") {
+    const body = await request.json().catch(() => null);
+    query = body?.q ?? (Array.isArray(body?.messages) ? body.messages.at(-1)?.content : null);
   }
+  if (typeof query !== "string" || !query.trim() || query.length > 500)
+    return Response.json({ error: "Send a question of 1 to 500 characters." }, { status: 400 });
 
-  const stream = new ReadableStream({
-    start(controller) {
-      const encoder = new TextEncoder();
-      const message = `Hello! You asked: "${query}". This is a dummy response from Zuhaib Rashid's portfolio NLWeb endpoint.`;
-      const chunks = message.split(" ");
-      let i = 0;
-      
-      const interval = setInterval(() => {
-        if (i < chunks.length) {
-          const text = chunks[i] + (i < chunks.length - 1 ? " " : "");
-          const chunkData = JSON.stringify({
-            id: "chatcmpl-123",
-            object: "chat.completion.chunk",
-            created: Math.floor(Date.now() / 1000),
-            model: "portfolio-gpt",
-            choices: [
-              {
-                index: 0,
-                delta: { content: text },
-                finish_reason: null
-              }
-            ]
-          });
-          controller.enqueue(encoder.encode(`data: ${chunkData}\n\n`));
-          i++;
-        } else {
-          const doneData = JSON.stringify({
-            id: "chatcmpl-123",
-            object: "chat.completion.chunk",
-            created: Math.floor(Date.now() / 1000),
-            model: "portfolio-gpt",
-            choices: [
-              {
-                index: 0,
-                delta: {},
-                finish_reason: "stop"
-              }
-            ]
-          });
-          controller.enqueue(encoder.encode(`data: ${doneData}\n\n`));
-          controller.enqueue(encoder.encode(`data: [DONE]\n\n`));
-          controller.close();
-          clearInterval(interval);
-        }
-      }, 50);
-    }
-  });
-
-  return new NextResponse(stream, {
+  const answer = answerQuestion(query.trim());
+  const id = "portfolio-" + crypto.randomUUID();
+  const created = Math.floor(Date.now() / 1000);
+  function chunk(content?: string) {
+    const data = {
+      id,
+      created,
+      model: "portfolio-search",
+      object: "chat.completion.chunk",
+      choices: [
+        { index: 0, delta: content ? { content } : {}, finish_reason: content ? null : "stop" },
+      ],
+    };
+    return "data: " + JSON.stringify(data) + "\n\n";
+  }
+  return new Response(chunk(answer) + chunk() + "data: [DONE]\n\n", {
     headers: {
-      "Content-Type": "text/event-stream",
-      "Cache-Control": "no-cache, no-transform",
-      "Connection": "keep-alive",
-      "Access-Control-Allow-Origin": "*"
-    }
+      "Content-Type": "text/event-stream; charset=utf-8",
+      "Cache-Control": "no-store, no-transform",
+      "Access-Control-Allow-Origin": "*",
+    },
   });
 }
+
+export { ask as GET, ask as POST };

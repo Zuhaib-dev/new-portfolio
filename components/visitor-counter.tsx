@@ -1,77 +1,91 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
 import { Eye } from "lucide-react";
 
-function getOrdinalSuffix(n: number): string {
-  const s = ["th", "st", "nd", "rd"];
-  const v = n % 100;
-  return s[(v - 20) % 10] || s[v] || s[0];
-}
+const key = "portfolio:homepage-visit";
+const format = new Intl.NumberFormat("en-US");
+type Total = { count: number; legacyEstimate: number; preview?: boolean };
+let counted = false;
+let pending: Promise<Total> | undefined;
 
-function formatNumber(n: number): string {
-  return n.toLocaleString("en-US");
+async function readVisits() {
+  try {
+    counted ||= sessionStorage.getItem(key) === "1";
+  } catch {
+    // Page memory still deduplicates visits if storage is disabled.
+  }
+  const visit = !counted;
+  const response = await fetch("/api/visitor-count", {
+    cache: "no-store",
+    method: visit ? "POST" : "GET",
+    headers: visit ? { "X-Portfolio-Visit": "1" } : {},
+  });
+  if (!response.ok) throw new Error("Visit count unavailable");
+  const data = await response.json();
+  if (!Number.isSafeInteger(data?.count) || data.count < 0) throw new Error("Invalid count");
+  counted = true;
+  try {
+    sessionStorage.setItem(key, "1");
+  } catch {
+    // Storage may be read-only.
+  }
+  return data;
 }
 
 export default function VisitorCounter() {
-  const [count, setCount] = useState<number | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [total, setTotal] = useState<Total>();
+  const number = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
-    fetch("/api/visitor-count")
-      .then((r) => r.json())
-      .then((data) => {
-        setCount(data.count ?? 12450);
-      })
-      .catch(() => setCount(12450))
-      .finally(() => setLoading(false));
+    let mounted = true;
+    function load() {
+      if (document.hidden) return;
+      document.removeEventListener("visibilitychange", load);
+      pending ??= readVisits().finally(() => {
+        pending = undefined;
+      });
+      pending
+        .then((value) => {
+          if (mounted) setTotal(value);
+        })
+        .catch(() => {});
+    }
+    document.addEventListener("visibilitychange", load);
+    load();
+    return () => {
+      mounted = false;
+      document.removeEventListener("visibilitychange", load);
+    };
   }, []);
 
-  const suffix = count !== null ? getOrdinalSuffix(count) : "";
+  useEffect(() => {
+    const el = number.current;
+    if (!el || !total) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const start = performance.now();
+    let frame = 0;
+    const tick = (now: number) => {
+      const t = reduced.matches ? 1 : Math.min(1, Math.max(0, (now - start) / 1150));
+      el.textContent = format.format(Math.round(total.count * (1 - (1 - t) ** 5)));
+      if (t < 1) frame = requestAnimationFrame(tick);
+    };
+    tick(start);
+    return () => cancelAnimationFrame(frame);
+  }, [total]);
 
+  if (!total) return null;
+  const label =
+    format.format(total.count) +
+    (total.preview ? " preview" : "") +
+    " homepage visits, including " +
+    format.format(total.legacyEstimate) +
+    " estimated before migration";
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.5, ease: "easeOut" }}
-      className="flex justify-center py-6"
-    >
-      <div className="inline-flex items-center gap-3 rounded-2xl border border-border/50 bg-muted/30 px-6 py-4 backdrop-blur-sm">
-        {/* Eye icon */}
-        <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-border/50 bg-background/60">
-          <Eye className="h-4 w-4 text-muted-foreground" />
-        </div>
-
-        {/* Text */}
-        <p className="text-sm sm:text-base font-medium">
-          You are the{" "}
-          <AnimatePresence mode="wait">
-            {loading ? (
-              <motion.span
-                key="loading"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                className="inline-block w-16 h-4 rounded bg-muted animate-pulse align-middle"
-              />
-            ) : (
-              <motion.span
-                key="count"
-                initial={{ opacity: 0, y: 4 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4 }}
-                className="font-bold text-foreground"
-              >
-                {formatNumber(count!)}
-                <sup className="text-xs font-semibold">{suffix}</sup>
-              </motion.span>
-            )}
-          </AnimatePresence>{" "}
-          visitor
-        </p>
-      </div>
-    </motion.div>
+    <span className="profile-visits" title={label}>
+      <Eye size={13} aria-hidden />
+      <span ref={number} aria-hidden />
+      <span className="sr-only">{label}</span>
+    </span>
   );
 }

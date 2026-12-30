@@ -9,7 +9,7 @@ export interface Project {
   npmUrl?: string;
   weeklyDownloads?: string;
   label?: string;
-  content?: string;
+  content: string;
   quickstart?: {
     intro: string;
     dependencies: string[];
@@ -23,7 +23,7 @@ export const projects: Project[] = [
     slug: "flourish-ui",
     title: "Flourish UI",
     description:
-      "54+ editable React components, from animated text to interactive WebGL experiments.",
+      "65 editable React components, from animated text to interactive WebGL experiments.",
     image: "/Flourish-UI.webp",
     tags: ["React", "Next.js", "Tailwind CSS", "Framer Motion", "WebGL", "UI Components"],
     demoUrl: "https://flourish-ui.vercel.app",
@@ -60,7 +60,7 @@ export const projects: Project[] = [
     },
     content: `
 <h2>A component library shaped by digital craft</h2>
-<p><strong>Flourish UI</strong> is an ongoing exploration of polished, tactile interface design. Its collection includes more than 54 high-fidelity components and design experiments for modern web applications.</p>
+<p><strong>Flourish UI</strong> is an ongoing exploration of polished, tactile interface design. Its collection includes 65 components and design experiments for modern web applications.</p>
 <h2>Made to feel interactive</h2>
 <p>Components combine React and Next.js with Tailwind CSS, Framer Motion, and WebGL. The collection ranges from expressive text and shader effects to navigation, galleries, forms, dashboards, and editorial layouts.</p>
 <h2>Explore and build</h2>
@@ -263,52 +263,93 @@ export const projects: Project[] = [
     slug: "friend-circle",
     title: "Friend Circle",
     description:
-      "A dynamic website showcasing my adventurous friend circle with profiles, testimonials, and stunning visuals of our trips and hobbies.",
+      "A shared space for planning trips, organizing convoys and keeping a record of the people who went.",
     image: "/FriendCirclee.webp",
     tags: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Framer Motion", "MongoDB", "NextAuth", "Zod", "Radix UI"],
     demoUrl: "https://friendcirclee.netlify.app/",
-    githubUrl: "https://zuhaib-dev.github.io/Friend-circle",
+    githubUrl: "https://github.com/Zuhaib-dev/Friend-circle",
+    content: `
+<h2>Where’s the plan for Saturday?</h2>
+<p>A group chat is great for deciding to go somewhere. It’s less useful the night before a drive, when you’re scrolling past a hundred replies to find the meeting point. I built Friend Circle to give the trip a page of its own.</p>
+<h2>Before, during and after the trip</h2>
+<p>A tour describes the outing. A convoy groups the people travelling together, and the gear list handles what they need to bring. After the trip, the crew can publish a dispatch and add memories. That separation lets a photograph stay attached to the outing without cluttering the plan for the next one.</p>
+<h2>What belongs on the home screen?</h2>
+<p>The active convoy gets its own Next.js route, <code>/api/convoys/active</code>. That means the screen someone checks on the road can ask for the current trip directly. The archive and the crew profiles can afford to tell a longer story.</p>
+    `.trim(),
   },
   {
     slug: "kilamate",
     title: "Kilamate",
     description:
-      "A modern weather forecasting app displaying real-time weather data with interactive charts, a sleek UI, and responsive design.",
+      "A weather dashboard that compares upcoming days using temperature, rain risk and air quality.",
     image: "/Kilamate.webp",
     tags: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Recharts"],
     demoUrl: "https://kilamate.netlify.app/",
     githubUrl: "https://github.com/Zuhaib-dev/Kilamate",
+    content: `
+<h2>Which day would you pick for a walk?</h2>
+<p>Two days can have the same average temperature and feel very different outside. A dry morning followed by a downpour is a good example. I wanted Kilamate to help me pick a day, then let me check the hours before leaving.</p>
+<h2>Keep the rain spike</h2>
+<p>The weekly comparison groups forecast entries by day. It keeps the average temperature, the highest chance of rain and, when available, the air quality reading. Taking the highest rain chance keeps a short storm visible even if the rest of the day looks clear.</p>
+<h2>Show the reasoning</h2>
+<p>The recommendation pairs a day with the conditions behind it. The hourly chart answers the follow-up question. If rain is the reason a day ranks lower, is it actually expected during the walk? That’s a decision I’d rather leave to the person looking at the forecast.</p>
+    `.trim(),
   },
   {
     slug: "lenscapes",
     title: "Lenscapes",
     description:
-      "A visually stunning photography portfolio showcasing creative works, breathtaking landscapes, and timeless portraits — built to highlight artistry and storytelling.",
+      "A photography portfolio with independently browsable galleries, service details and a booking enquiry form.",
     image: "/Lenscapes.webp",
     tags: ["Next.js", "React.js", "TypeScript", "Tailwind CSS", "Framer Motion", "PWA"],
     demoUrl: "https://lenscapes.netlify.app/",
     githubUrl: "https://github.com/Zuhaib-dev/photography",
+    content: `
+<h2>Let people browse at their own pace</h2>
+<p>When I’m looking through a photographer’s work, I often want to compare two shots from the same series. A single slideshow makes that awkward. Scroll away to see another series and it’s easy to lose the photograph you were considering.</p>
+<h2>One set of controls per gallery</h2>
+<p>Lenscapes builds a Swiper carousel for each group of photographs. Each pair of arrows gets a selector derived from the group ID. Moving through one gallery leaves the others on the frames you chose.</p>
+<h2>From a photograph to an enquiry</h2>
+<p>I kept pricing and service details on their own page so the galleries could stay focused on the images. The contact form posts to a Next.js route. A visitor can look through the work, check what a shoot involves and send an enquiry without opening a separate mail app.</p>
+    `.trim(),
   },
   
   {
     slug: "dealdrop",
     title: "DealDrop",
     description:
-      "A full-stack price tracker with lightning-fast scraping via Firecrawl, interactive price history charts, instant email alerts via Resend, smart anti-bot proxies, and Google OAuth via Supabase.",
+      "Track a product’s price over time and get an email when the price drops.",
     image: "/dealDrop.webp",
     tags: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase", "Firecrawl", "Resend", "Recharts"],
     demoUrl: "https://dealdropp.netlify.app/",
-    githubUrl: "https://github.com/Zuhaib-dev/DealDrop",
+    githubUrl: "https://github.com/Zuhaib-dev/pricetracker",
+    content: `
+<h2>Is this actually a good deal?</h2>
+<p>A crossed-out price tells you what a store wants you to compare against. I wanted to compare today’s price with what the same product cost when I first saved it. That’s the reason DealDrop keeps a history.</p>
+<h2>Follow one product</h2>
+<p>Start with a product URL. Firecrawl reads the product page, Supabase stores the tracked item and its price observations, and Recharts plots those observations over time. The URL ties the chart back to the listing so you can check the offer yourself.</p>
+<h2>When an email earns its place</h2>
+<p>Checking a chart every morning defeats the point of a tracker. DealDrop uses Resend for price-drop alerts. The email gets you back to the listing, while the chart gives you context. A drop after a one-day spike looks very different from the lowest price you’ve seen in a month.</p>
+    `.trim(),
   },
   {
     slug: "repoviz",
     title: "Repoviz",
     description:
-      "A modern web app to visualize GitHub repository README files and folder structures instantly — with syntax highlighting, interactive tree views, repo stats, export options, and a premium glassmorphism UI.",
+      "Turn a GitHub URL into a browsable file tree with a README preview and text or JSON exports.",
     image: "/Repoviz.webp",
-    tags: ["React", "Vite", "TypeScript", "Tailwind CSS", "Axios", "Lenis"],
+    tags: ["React", "Vite", "JavaScript", "Tailwind CSS", "Axios", "Lenis"],
     demoUrl: "https://repoviz.netlify.app/",
     githubUrl: "https://github.com/Zuhaib-dev/Repoviz",
+    content: `
+<h2>What’s inside this repository?</h2>
+<p>When I open an unfamiliar project, I usually read the README and then go looking for the files it mentions. Repoviz puts the two views together so I can follow along without repeatedly going back to the repository root.</p>
+<h2>Turning paths into branches</h2>
+<p>GitHub’s tree response contains paths like <code>src/components/FolderTree.jsx</code>. I sort the entries by path so directories come before their children. A lookup table maps each full path to a node. When the file arrives, the builder can find <code>src/components</code> and append the file there.</p>
+<p>Using the whole path matters. Two folders can each contain <code>index.js</code> and both files still end up in the right place.</p>
+<h2>Take the structure with you</h2>
+<p>The same tree powers the expandable view, a plain-text outline you can paste into a README, and a JSON download for scripts. The export uses the underlying structure, so a collapsed folder still has its children.</p>
+    `.trim(),
   },
 ];
 

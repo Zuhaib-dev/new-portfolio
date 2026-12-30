@@ -3,7 +3,7 @@
     {
       "slug": "flourish-ui",
       "name": "Flourish UI",
-      "description": "A premium, highly interactive UI component library for modern web apps, with 54+ crafted components and design experiments built with React, Next.js, WebGL, Framer Motion, and Tailwind CSS.",
+      "description": "A premium, highly interactive UI component library for modern web apps, with 65 crafted components and design experiments built with React, Next.js, WebGL, Framer Motion, and Tailwind CSS.",
       "stack": [
         "React",
         "Next.js",
@@ -177,7 +177,7 @@
     {
       "slug": "friend-circle",
       "name": "Friend Circle",
-      "description": "A dynamic website showcasing my adventurous friend circle with profiles, testimonials, and stunning visuals of our trips and hobbies.",
+      "description": "A shared space for planning trips, organizing convoys and keeping a record of the people who went.",
       "stack": [
         "Next.js",
         "React",
@@ -195,7 +195,7 @@
     {
       "slug": "kilamate",
       "name": "Kilamate",
-      "description": "A modern weather forecasting app displaying real-time weather data with interactive charts, a sleek UI, and responsive design.",
+      "description": "A weather dashboard that compares upcoming days using temperature, rain risk and air quality.",
       "stack": [
         "Next.js",
         "React",
@@ -209,7 +209,7 @@
     {
       "slug": "lenscapes",
       "name": "Lenscapes",
-      "description": "A visually stunning photography portfolio showcasing creative works, breathtaking landscapes, and timeless portraits — built to highlight artistry and storytelling.",
+      "description": "A photography portfolio with independently browsable galleries, service details and a booking enquiry form.",
       "stack": [
         "Next.js",
         "React.js",
@@ -224,7 +224,7 @@
     {
       "slug": "dealdrop",
       "name": "DealDrop",
-      "description": "A full-stack price tracker with lightning-fast scraping via Firecrawl, interactive price history charts, instant email alerts via Resend, smart anti-bot proxies, and Google OAuth via Supabase.",
+      "description": "Track a product’s price over time and get an email when the price drops.",
       "stack": [
         "Next.js",
         "TypeScript",
@@ -240,11 +240,11 @@
     {
       "slug": "repoviz",
       "name": "Repoviz",
-      "description": "A modern web app to visualize GitHub repository README files and folder structures instantly — with syntax highlighting, interactive tree views, repo stats, export options, and a premium glassmorphism UI.",
+      "description": "Turn a GitHub URL into a browsable file tree with a README preview and text or JSON exports.",
       "stack": [
         "React",
         "Vite",
-        "TypeScript",
+        "JavaScript",
         "Tailwind CSS",
         "Axios",
         "Lenis"

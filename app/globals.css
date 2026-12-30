@@ -217,6 +217,20 @@ html:not(.dark) .bloom { display: none; }
   gap: 18px;
   padding: 15px var(--edge) 19px;
 }
+.profile-visits {
+  position: absolute;
+  inset: 13px var(--edge) auto auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: hsl(var(--muted-foreground));
+  font-size: 12px;
+  line-height: 16px;
+  font-variant-numeric: tabular-nums;
+}
+@media (min-width: 576px) {
+  .profile-visits { margin-right: 9px; }
+}
 .portrait {
   width: 88px;
   flex-shrink: 0;
@@ -681,4 +695,9 @@ html:not(.dark) .bloom { display: none; }
   .collection, .chapter[data-entered] { animation: rise 250ms var(--ease-out) backwards; }
   .archive button:active { transform: scale(.97); }
   .archive button { transition: transform 120ms var(--ease-out), color 150ms, background-color 150ms; }
+}
+
+@media (max-width: 440px) {
+  .profile { padding-top: 28px; }
+  .profile-visits { top: 8px; }
 }

@@ -42,7 +42,7 @@ export async function GET() {
         visitorCount: {
           path: "/api/visitor-count",
           method: "GET",
-          description: "Real-time portfolio visitor analytics counter.",
+          description: "Read the approximate number of homepage visits. Reading never increments the counter.",
         },
         spotify: {
           path: "/api/spotify",

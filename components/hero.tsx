@@ -5,6 +5,7 @@ import Link from "next/link";
 import LakeCover from "./lake-cover";
 import { ProfileActions } from "./header";
 import { Copy, Mail, Terminal, Check, ArrowUpRight, MapPin } from "lucide-react";
+import VisitorCounter from "./visitor-counter";
 import Listening from "./listening";
 import { socialLinks, email } from "@/lib/social-links";
 import Image from "next/image";
@@ -91,6 +92,7 @@ export default function Hero() {
             <MapPin size={13} /> Srinagar, India <LocalTime />
           </div>
         </div>
+        <VisitorCounter />
         <ProfileActions />
       </div>
 

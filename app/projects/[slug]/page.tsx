@@ -10,7 +10,7 @@ export function generateStaticParams() {
 import Link from "next/link";
 import ProjectPreview from "@/components/project-preview";
 import ArticleOutline from "@/components/article-outline";
-import { ArrowLeft, ExternalLink, Layers } from "lucide-react";
+import { ArrowLeft, ExternalLink } from "lucide-react";
 import { FaGithub, FaNpm } from "react-icons/fa6";
 import type { Metadata } from "next";
 import sanitizeHtml from "sanitize-html";
@@ -57,7 +57,7 @@ export default async function ProjectCaseStudy({ params }: Props) {
     notFound();
   }
 
-  const { content, items } = articleSections(project.content ?? "", !!project.quickstart);
+  const { content, items } = articleSections(project.content, !!project.quickstart);
   return (
     <div className="archive reading">
       <script
@@ -148,51 +148,40 @@ export default async function ProjectCaseStudy({ params }: Props) {
 
       {/* Case Study Content */}
       <article className="prose dark:prose-invert max-w-none prose-h2:font-semibold prose-h2:tracking-tight prose-a:text-[var(--lake)]">
-        {project.content ? (
-          <div
-            dangerouslySetInnerHTML={{
-              __html: sanitizeHtml(content, {
-                allowedTags: [
-                  ...sanitizeHtml.defaults.allowedTags,
-                  "pre",
-                  "code",
-                  "span",
-                  "figure",
-                  "figcaption",
-                  "h1",
-                  "h2",
-                  "h3",
-                  "h4",
-                  "h5",
-                  "h6",
-                  "details",
-                  "summary",
-                  "mark",
-                  "kbd",
-                  "abbr",
-                ],
-                allowedAttributes: {
-                  ...sanitizeHtml.defaults.allowedAttributes,
-                  "*": ["class", "id", "data-*", "aria-*", "style"],
-                  a: ["href", "name", "target", "rel"],
-                  img: ["src", "srcset", "alt", "title", "width", "height", "loading"],
-                  pre: ["class", "data-language"],
-                  code: ["class", "data-language"],
-                },
-                allowedSchemes: ["https", "http", "mailto"],
-              }),
-            }}
-          />
-        ) : (
-          <div className="text-center py-20 px-4 border border-border/30 border-dashed rounded-3xl bg-muted/5">
-            <Layers className="h-10 w-10 text-muted-foreground/30 mx-auto mb-4" />
-            <h2 className="text-xl font-bold mb-2 mt-0">Detailed Case Study Coming Soon</h2>
-            <p className="text-muted-foreground m-0">
-              I am currently writing a deep dive into the architecture, challenges, and code behind{" "}
-              {project.title}. In the meantime, feel free to check out the live demo or source code!
-            </p>
-          </div>
-        )}
+        <div
+          dangerouslySetInnerHTML={{
+            __html: sanitizeHtml(content, {
+              allowedTags: [
+                ...sanitizeHtml.defaults.allowedTags,
+                "pre",
+                "code",
+                "span",
+                "figure",
+                "figcaption",
+                "h1",
+                "h2",
+                "h3",
+                "h4",
+                "h5",
+                "h6",
+                "details",
+                "summary",
+                "mark",
+                "kbd",
+                "abbr",
+              ],
+              allowedAttributes: {
+                ...sanitizeHtml.defaults.allowedAttributes,
+                "*": ["class", "id", "data-*", "aria-*", "style"],
+                a: ["href", "name", "target", "rel"],
+                img: ["src", "srcset", "alt", "title", "width", "height", "loading"],
+                pre: ["class", "data-language"],
+                code: ["class", "data-language"],
+              },
+              allowedSchemes: ["https", "http", "mailto"],
+            }),
+          }}
+        />
       </article>
     </div>
   );

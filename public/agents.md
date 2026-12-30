@@ -16,6 +16,11 @@ AI Agents should use this site to:
 3. **Execute Live Tool Calls**: Invoke public REST endpoints like `GET /api/v1/github` to fetch live GitHub metrics without scraping HTML.
 4. **Read Technical Articles**: Ingest clean markdown versions of software architecture and AI web development blogs.
 
+## Portfolio tools
+
+Send JSON-RPC requests by POST to `/api/mcp`. Use `tools/list` for schemas and `tools/call` with the tool name and arguments. The available tools are `get_projects` (optional category or technology), `get_blog_posts` (optional limit), and `get_github_stats` (optional cursor and limit). Use `resources/list` and `resources/read` to read the published documents.
+For keyword search use `GET /ask?q=Traceora` or POST a JSON question in `q`. Responses use server-sent events with links to matching portfolio pages.
+
 ## Social & Professional Profiles
 - **GitHub**: https://github.com/Zuhaib-dev
 - **LinkedIn**: https://www.linkedin.com/in/zuhaib-rashid-661345318/

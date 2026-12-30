@@ -1,50 +1,56 @@
-import { NextResponse } from "next/server";
-import { rateLimit, getClientIp } from "@/lib/rate-limit";
+import { getClientIp, rateLimit } from "@/lib/rate-limit";
+import { visitCount, visitTotal } from "@/lib/visits";
 
-// Use a global variable to persist count across requests while the lambda is warm
-let sessionCount = 0;
+export const dynamic = "force-dynamic";
+const headers = { "Cache-Control": "no-store" };
+const production =
+  process.env.VERCEL_ENV === "production" ||
+  (!process.env.VERCEL_ENV && !!process.env.VISITOR_COUNTER_KEY);
+let previewVisits = 0;
 
-// Base configuration
-const BASE_DATE = new Date("2026-04-20").getTime();
-const BASE_COUNT = 12450;
-const VISITS_PER_DAY = 24; // Simulate roughly 1 visit per hour
-
-export async function GET(request: Request) {
-  const ip = getClientIp(request);
-  const { limited, retryAfterMs } = rateLimit(ip, 'visitor', 15, 60_000);
-
-  if (limited) {
-    return NextResponse.json(
-      { error: 'Too many requests' },
+async function handle(request: Request, increment: boolean) {
+  if (
+    increment &&
+    (request.headers.get("x-portfolio-visit") !== "1" ||
+      request.headers.get("sec-fetch-site") === "cross-site")
+  ) {
+    return Response.json({ error: "Invalid visit" }, { status: 403, headers });
+  }
+  const limit = rateLimit(
+    getClientIp(request),
+    increment ? "visit" : "visit-read",
+    increment ? 10 : 60,
+    60000,
+  );
+  if (limit.limited) {
+    return Response.json(
+      { error: "Too many requests" },
       {
         status: 429,
-        headers: { 'Retry-After': String(Math.ceil(retryAfterMs / 1000)) },
-      }
+        headers: { ...headers, "Retry-After": String(Math.ceil(limit.retryAfterMs / 1000)) },
+      },
     );
   }
-
-  try {
-    // 1. Attempt to use an external API (optional/future-proofing if it comes back)
-    // We'll skip the external API for now since it's confirmed down and causing latency.
-
-    // 2. Dynamic Simulation Fallback
-    // Calculate how many days have passed since our base date
-    const now = new Date().getTime();
-    const daysPassed = Math.max(0, (now - BASE_DATE) / (1000 * 60 * 60 * 24));
-    
-    // Calculate the baseline count based on time passed
-    const timeBasedCount = Math.floor(BASE_COUNT + (daysPassed * VISITS_PER_DAY));
-    
-    // Increment the session count for this specific lambda instance
-    // This gives the user the immediate feedback of the counter going up when they refresh
-    sessionCount++;
-
-    // Final dynamic count
-    const finalCount = timeBasedCount + sessionCount;
-
-    return NextResponse.json({ count: finalCount });
-  } catch (err) {
-    console.error("[visitor-count] calculation failed:", err);
-    return NextResponse.json({ count: BASE_COUNT }); 
+  // Development and preview deployments never inflate the public total.
+  if (!production) {
+    if (increment) previewVisits++;
+    return Response.json({ ...visitTotal(previewVisits), preview: true }, { headers });
   }
+  try {
+    const count = await visitCount(
+      increment,
+      process.env.VISITOR_COUNTER_KEY || "zuhaibrashid_portfolio_home_v1",
+    );
+    return Response.json(visitTotal(count), { headers });
+  } catch {
+    return Response.json({ error: "Visit count unavailable" }, { status: 503, headers });
+  }
+}
+
+export function GET(request: Request) {
+  return handle(request, false);
+}
+
+export function POST(request: Request) {
+  return handle(request, true);
 }

@@ -160,7 +160,7 @@ I'm currently open to **freelance projects** and **full-time opportunities** —
 | **🖥️ Terminal Page** | Showcases real terminal setup — Ghostty, Zsh, Starship, tmux & CLI tools |
 | **✍️ Blog System** | Dynamic blog pages with syntax highlighting via Shiki |
 | **📬 Contact Form** | Working email delivery powered by Nodemailer API route with honeypot security |
-| **👁️ Visitor Counter** | Tracks live visitor count |
+| **👁️ Visitor Counter** | Counts homepage visits once per tab session |
 | **🌗 Theme Switcher** | System, Light & Dark modes via `next-themes` |
 | **🧈 Smooth Scroll** | Butter-smooth scrolling powered by Lenis |
 | **📈 SEO & Semantic Web** | Open Graph, Twitter Cards, BreadcrumbList, FAQPage, Service JSON-LD schemas |
@@ -332,3 +332,7 @@ If Spotify is unavailable, the site checks the public [ListenBrainz](https://lis
 ## Installed app
 
 The browser handles installation on HTTPS or localhost. Test with `npm run build -- --webpack` and `npm run start`. The production worker stores the home page, project and blog lists, résumé, and visited portfolio pages. Live API calls, form submissions and external requests stay outside the cache. Bump the version in `public/portfolio-sw.js` when changing the offline shell or replacing unversioned files. Use new filenames when updating immutable images or PDFs.
+
+### Homepage visits
+
+The eye in the profile carries forward the old estimated total of 18,558 and counts visible homepage visits once per tab session. GET /api/visitor-count only reads the total. The homepage sends a same-origin POST on its first visit. Vercel production uses the public [CountAPI](https://countapi.mileshilliard.com/) with a shared key, without visitor identifiers. This approximate counter can be affected by bots or public edits and is unsuitable for unique visitor analytics. It disappears during outages. Local and preview servers count only in memory. Set VISITOR_COUNTER_KEY only to opt into a separate persistent counter on another host.

@@ -4,6 +4,8 @@ import { withSentryConfig } from "@sentry/nextjs/config";
 const nextConfig = {
   devIndicators: false,
   outputFileTracingIncludes: {
+    "/api/mcp": ["./public/llms.txt", "./public/agents.md", "./public/openapi.json"],
+    "/api/mcp/message": ["./public/llms.txt", "./public/agents.md", "./public/openapi.json"],
     "/api/send-email": ["./public/mail/*.png", "./public/mail/*.jpg"],
   },
   images: {

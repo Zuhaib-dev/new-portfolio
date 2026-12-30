@@ -5,7 +5,7 @@
   "icon": "https://www.zuhaibrashid.com/favicon.svg",
   "iconUrl": "https://www.zuhaibrashid.com/favicon.svg",
   "version": "1.0.0",
-  "protocolVersion": "2024-11-05",
+  "protocolVersion": "2025-11-25",
   "serverUrl": "https://www.zuhaibrashid.com/api/mcp",
   "mcpUrl": "https://www.zuhaibrashid.com/api/mcp",
   "url": "https://www.zuhaibrashid.com/api/mcp",
@@ -22,7 +22,7 @@
   "tools": [
     {
       "name": "get_github_stats",
-      "description": "Fetch real-time aggregated GitHub statistics (stars, forks, repositories count) for Zuhaib Rashid",
+      "description": "Read GitHub repository, star and fork totals for one page of Zuhaib Rashid’s public repositories.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -34,38 +34,45 @@
             "type": "integer",
             "description": "Number of repositories to process",
             "default": 100,
-            "maximum": 100
+            "maximum": 100,
+            "minimum": 1
           }
-        }
+        },
+        "additionalProperties": false
       },
       "url": "https://www.zuhaibrashid.com/api/mcp"
     },
     {
       "name": "get_projects",
-      "description": "Fetch portfolio showcase projects including HealOS, Rydexx, DealDrop, Repoviz, and Resumind with architecture tech stacks",
+      "description": "List published portfolio projects, including Flourish UI and Traceora, with technologies, demos and source links.",
       "inputSchema": {
         "type": "object",
         "properties": {
           "category": {
             "type": "string",
-            "description": "Optional project filter"
+            "description": "Filter by title, technology, ai, fullstack, web or tools.",
+            "maxLength": 80
           }
-        }
+        },
+        "additionalProperties": false
       },
       "url": "https://www.zuhaibrashid.com/api/mcp"
     },
     {
       "name": "get_blog_posts",
-      "description": "Retrieve list of published technical articles on Next.js security, AI agent web development, and performance optimization",
+      "description": "List published articles with descriptions, topics and reading links, newest first.",
       "inputSchema": {
         "type": "object",
         "properties": {
           "limit": {
             "type": "integer",
             "description": "Max articles to return",
-            "default": 10
+            "default": 10,
+            "minimum": 1,
+            "maximum": 100
           }
-        }
+        },
+        "additionalProperties": false
       },
       "url": "https://www.zuhaibrashid.com/api/mcp"
     }
