@@ -4,10 +4,7 @@ import Image from "next/image";
 import { ArrowUpRight, History } from "lucide-react";
 import { FaSpotify } from "react-icons/fa6";
 import { useEffect, useState } from "react";
-import type { getListenBrainzTrack } from "@/lib/listenbrainz";
-import type { SpotifyActivity } from "@/lib/spotify";
-
-type Track = Awaited<ReturnType<typeof getListenBrainzTrack>> | SpotifyActivity;
+import { createPlaybackHistory, type Playback } from "@/lib/playback-history";
 
 function since(timestamp: number) {
   const mins = Math.floor((Date.now() / 1000 - timestamp) / 60);
@@ -18,10 +15,11 @@ function since(timestamp: number) {
 }
 
 export default function Listening() {
-  const [track, setTrack] = useState<Track>(null);
+  const [track, setTrack] = useState<Playback | null>(null);
   const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
+    const reconcile = createPlaybackHistory();
     let active: AbortController | undefined;
     let timer: ReturnType<typeof setTimeout>;
     async function refresh() {
@@ -48,7 +46,10 @@ export default function Listening() {
         if (data?.source === "spotify") interval = 5000;
         if (response.status === 429)
           interval = Math.max(interval, Number(response.headers.get("Retry-After") || 30) * 1000);
-        if (active === controller) setTrack(data?.hasTrack ? data : null);
+        if (active === controller) {
+          const next = data?.hasTrack ? data : null;
+          setTrack(next ? reconcile(next) : null);
+        }
       } catch {
         if (active === controller) setTrack(null);
       } finally {
