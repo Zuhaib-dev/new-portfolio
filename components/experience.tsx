@@ -1,77 +1,85 @@
-import { ChevronDown, CodeXml, HeartPulse, Mountain } from "lucide-react";
-
-const marks = [CodeXml, HeartPulse, Mountain];
+import { ArrowUpRight, ChevronDown } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
 
 const experiences = [
   {
-    title: "Frontend Developer",
-    type: "Internship · Remote",
-    company: "Internpe",
+    company: "InternPe",
+    logo: "internpe",
+    type: "Internship",
     period: "Nov 2025 – Dec 2025",
     responsibilities: [
-      "Built and shipped 12+ pixel-perfect, responsive UI components with React, Next.js, Tailwind, and shadcn/ui, improving UI consistency and reducing CSS duplication by 35%.",
-      "Integrated RESTful APIs with loading states, skeletons, and optimistic UI, decreasing perceived wait time by 25% and reducing error retries by 18% across core user flows.",
-      "Improved Core Web Vitals (CLS 0.11 → 0.03, LCP +28%) via image optimization, preloading, and route-level code splitting, raising Lighthouse Performance from 67 to 92.",
+      "Built 12+ responsive components with React, Next.js and shadcn/ui, cutting duplicate CSS by 35%.",
+      "Added loading states and optimistic updates to API requests. Perceived wait time fell by 25% and retries by 18%.",
+      "Optimized images, preloaded key assets and split code by route. Lighthouse performance rose from 67 to 92, LCP improved by 28% and layout shift fell from 0.11 to 0.03.",
     ],
-    skills: ["React.js", "TypeScript", "Redux", "Appwrite", "Tailwind"],
+    skills: ["React", "TypeScript", "Redux", "Appwrite", "Tailwind CSS"],
   },
   {
-    title: "Frontend Developer",
-    type: "Freelance · Remote",
-    company: "Perfect Health Care",
+    company: "Perfect Healthcare",
+    logo: "perfect-healthcare",
+    type: "Freelance",
     period: "Jun 2024 – Oct 2024",
     responsibilities: [
-      "Developed a healthcare portal supporting 200+ bookings, user authentication, and real-time doctor scheduling (React.js, TypeScript, Zustand).",
-      "Engineered reusable UI components, dynamic form validation, and API integrations with Appwrite and Twilio for secure notifications.",
-      "Led automated testing (Jest, Cypress) and CI/CD configuration for reliable and maintainable delivery.",
+      "Built a patient portal that handled 200+ bookings, with sign-in and real-time doctor schedules.",
+      "Connected appointment forms to Appwrite and Twilio for validation and notifications.",
+      "Set up automated tests with Jest and Cypress and ran them as part of the deployment process.",
     ],
-    skills: ["React.js", "TypeScript", "Zustand", "Appwrite", "Twilio", "Jest", "Cypress"],
+    skills: ["React", "TypeScript", "Zustand", "Appwrite", "Twilio", "Jest", "Cypress"],
   },
   {
-    title: "Frontend Developer",
-    type: "Freelance · Remote",
-    company: "TravelwithTehseen",
+    company: "Travel with Tehseen",
+    logo: "travel-with-tehseen",
+    type: "Freelance",
     period: "Apr 2024 – Sep 2024",
     responsibilities: [
-      "Built and maintained a responsive travel booking platform (React.js, Zustand, Tailwind CSS), serving 50+ daily visitor sessions.",
-      "Implemented modular component architecture and complex state management for booking workflows.",
-      "Enhanced user experience with animated SVG interfaces, boosting booking conversions by 20%.",
+      "Built and maintained a travel booking site with over 50 visitor sessions a day.",
+      "Used Zustand to keep booking details in sync across steps and React components.",
+      "Added SVG animations to the booking flow. Booking conversions rose by 20%.",
     ],
-    skills: ["React.js", "Zustand", "Tailwind CSS"],
+    skills: ["React", "Zustand", "Tailwind CSS"],
   },
 ];
 
 export default function Experience() {
   return (
     <section id="experience" className="chapter">
-      <h2>Experience</h2>
-      {experiences.map((item, i) => {
-        const Icon = marks[i];
-        return (
-          <details key={item.company} className="history">
-            <summary>
-              <span className="mark">
-                <Icon size={20} strokeWidth={1.75} />
-              </span>
-              <span>
-                <strong>{item.company}</strong>
-                <span>{item.title}</span>
-              </span>
-              <span className="period">{item.period}</span>
-              <ChevronDown size={15} />
-            </summary>
-            <div>
-              <p>{item.type}</p>
-              <ul>
-                {item.responsibilities.map((line) => (
-                  <li key={line}>{line}</li>
-                ))}
-              </ul>
-              <p>{item.skills.join(" · ")}</p>
-            </div>
-          </details>
-        );
-      })}
+      <div className="chapter-head">
+        <h2>Experience</h2>
+        <Link href="/resume" target="_blank" rel="noopener">
+          Résumé <ArrowUpRight size={14} />
+        </Link>
+      </div>
+      {experiences.map((item) => (
+        <details key={item.company} className="position-row">
+          <summary>
+            <Image
+              src={"/experience/" + item.logo + ".webp"}
+              width={48}
+              height={48}
+              alt=""
+              unoptimized
+            />
+            <span className="role-name">
+              <strong>{item.company}</strong>
+              <span>Frontend Developer</span>
+            </span>
+            <span className="role-meta">
+              <span>{item.period}</span>
+              <span>{item.type} · Remote</span>
+            </span>
+            <ChevronDown size={16} aria-hidden />
+          </summary>
+          <div className="role-details">
+            <ul>
+              {item.responsibilities.map((line) => (
+                <li key={line}>{line}</li>
+              ))}
+            </ul>
+            <p>{item.skills.join(" · ")}</p>
+          </div>
+        </details>
+      ))}
     </section>
   );
 }

@@ -9,10 +9,13 @@ const files = [
   "/dal-lake.webp",
   "/dal-lake-morning.webp",
   "/profilePic.webp",
-  "/Flourish-UI.webp",
-  "/Traceora.webp",
+  "/projects/flourish-ui.webp",
+  "/projects/traceora.webp",
   "/why-i-built-traceora.webp",
   "/human-element.webp",
+  "/experience/internpe.webp",
+  "/experience/perfect-healthcare.webp",
+  "/experience/travel-with-tehseen.webp",
   "/education/university.webp",
   "/education/sheryians.webp",
   "/education/jkbose.webp",
@@ -24,7 +27,7 @@ const files = [
   "/journal.svg",
 ];
 const pagePath =
-  /^\/(?:about|books|contact|developers|gears|movies|privacy|resume|setup|terminal|(?:blogs|projects)(?:\/[a-z0-9-]+)?)?$/;
+  /^\/(?:about|hire|lab|playground|books|contact|developers|gears|movies|privacy|resume|setup|terminal|(?:blogs|projects)(?:\/[a-z0-9-]+)?)?$/;
 
 function isAsset(url) {
   if (url.origin !== self.location.origin) return false;
@@ -33,7 +36,7 @@ function isAsset(url) {
   if (url.pathname.startsWith("/_next/static/")) return /\.(js|css|woff2)$/.test(url.pathname);
   return (
     !url.search &&
-    (files.includes(url.pathname) || /^\/(?:education\/)?[\w-]+\.(webp|svg)$/.test(url.pathname))
+    (files.includes(url.pathname) || /^\/(?:(?:education|projects)\/)?[\w-]+\.(webp|svg)$/.test(url.pathname))
   );
 }
 

@@ -179,6 +179,16 @@ export function ProfileActions() {
           </DropdownMenuItem>
           <FeedbackToggle />
           <DropdownMenuSeparator />
+          <DropdownMenuItem asChild>
+            <Link href="/hire">Hire me</Link>
+          </DropdownMenuItem>
+          <DropdownMenuItem asChild>
+            <Link href="/lab">Both sides of a click</Link>
+          </DropdownMenuItem>
+          <DropdownMenuItem asChild>
+            <Link href="/playground">Design playground</Link>
+          </DropdownMenuItem>
+          <DropdownMenuSeparator />
           {sections.map(([id, label]) => (
             <DropdownMenuItem asChild key={id}>
               <Link href={"/#" + id}>{label}</Link>

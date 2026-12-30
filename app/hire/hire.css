@@ -1,0 +1,588 @@
+/* Hallmark · shape: editorial · theme: portfolio · Dal Lake postcard */
+:root {
+  --paper: #fffaf0;
+  --post-ink: #26222b;
+  --stamp: #993b30;
+  --night-stamp: #ed9e86;
+}
+.hire :focus-visible {
+  outline: 2px solid var(--lake);
+  outline-offset: 4px;
+}
+.hire {
+  position: relative;
+  padding-top: 40px;
+}
+.hire-byline,
+.hire-links,
+.hire-links a,
+.post-caption,
+.post-caption span,
+.brief-story div > a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.hire-byline {
+  font-size: 14px;
+  gap: 12px;
+}
+.hire-byline img {
+  border-radius: 50%;
+  border: 1px solid var(--rule);
+}
+.hire-byline strong {
+  font-weight: 550;
+}
+.hire-byline p {
+  font-size: 13px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.hire-lead {
+  display: grid;
+  grid-template-columns: 53% 47%;
+  align-items: center;
+  margin-block: 28px 36px;
+}
+.hire .hire-lead h1 {
+  font-size: clamp(50px, 9.6vw, 70px);
+  position: relative;
+  letter-spacing: -0.034em;
+  line-height: 1.06;
+  margin: 0;
+}
+.postcard {
+  position: relative;
+  width: 92%;
+  margin: 0 auto;
+  transform: rotate(6deg);
+  background: var(--paper);
+  padding: 8px 8px 0;
+  box-shadow: 0 4px 16px var(--menu-shadow);
+  border-radius: 2px;
+  color: var(--post-ink);
+}
+.lake-print {
+  position: relative;
+  display: block;
+  aspect-ratio: 2.25;
+  overflow: hidden;
+}
+.lake-print img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% center;
+}
+.postcard[data-day="false"] .lake-print img + img {
+  opacity: 0;
+}
+.post-caption {
+  justify-content: space-between;
+  padding: 8px 4px;
+  font:
+    italic 15px Georgia,
+    serif;
+}
+.post-caption span {
+  font: 500 11px var(--sans);
+  gap: 4px;
+}
+.post-caption svg {
+  width: 14px;
+  height: 14px;
+}
+.postmark {
+  position: absolute;
+  width: 44%;
+  top: -24%;
+  right: -5%;
+  color: var(--stamp);
+  transform: rotate(-14deg);
+  filter: drop-shadow(0 0 0.65px var(--paper));
+}
+.dark .postmark {
+  color: var(--night-stamp);
+  filter: drop-shadow(0 0 0.75px var(--post-ink));
+}
+.hire-intro {
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--ink);
+  max-width: 57ch;
+  text-wrap: pretty;
+}
+.hire-links {
+  margin-top: 24px;
+  gap: 20px;
+  font-size: 14px;
+  font-weight: 530;
+}
+.hire-links a {
+  min-height: 44px;
+}
+.hire-links a:first-child {
+  background: hsl(var(--foreground));
+  color: hsl(var(--background));
+  border-radius: 30px;
+  padding: 0 16px;
+}
+.hire-links svg,
+.brief-story a svg {
+  width: 16px;
+  height: 16px;
+}
+.hire-choices,
+.hire #contact {
+  border-top: 1px dashed var(--rule);
+  margin-top: 40px;
+  padding: 32px 0 0;
+}
+.hire #contact {
+  padding-bottom: 40px;
+  scroll-margin-top: 20px;
+}
+.hire h2 {
+  text-wrap: balance;
+  font: italic 550 clamp(24px, 5vw, 30px)/1.25 var(--display);
+  letter-spacing: -0.033em;
+}
+.brief-switch {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-bottom: 1px solid var(--rule);
+  margin: 16px 0 24px;
+}
+.brief-switch button {
+  min-height: 46px;
+  font-weight: 500;
+  font-size: 14px;
+  color: hsl(var(--muted-foreground));
+}
+.brief-switch button[aria-pressed="true"] {
+  color: var(--lake);
+}
+.brief-switch span {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 25%;
+  height: 2px;
+  background: var(--lake);
+}
+.brief-story {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 46%;
+  gap: 24px;
+  align-items: center;
+  min-height: 188px;
+}
+.brief-art {
+  position: relative;
+  aspect-ratio: 1200 / 630;
+  overflow: hidden;
+  border-radius: 10px;
+}
+.brief-art img {
+  border-radius: 9px;
+  object-fit: cover;
+  border: 1px solid var(--rule);
+}
+
+.brief-story h3 {
+  font-weight: 580;
+  letter-spacing: -0.018em;
+  font-size: 21px;
+  text-wrap: pretty;
+}
+.brief-story p {
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 8px 0;
+  text-wrap: pretty;
+}
+.brief-story div > a {
+  width: fit-content;
+  min-height: 36px;
+  color: var(--lake);
+  font-size: 14px;
+  font-weight: 520;
+}
+.brief-story div > a::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 auto;
+  margin: auto 0;
+  width: 46%;
+  aspect-ratio: 1200 / 630;
+  z-index: 1;
+}
+.brief-subject {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  color: hsl(var(--muted-foreground));
+}
+.brief-subject strong {
+  color: hsl(var(--foreground));
+  font-weight: 520;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .postcard:hover {
+    transform: rotate(2deg) translateY(-4px);
+  }
+  .brief-switch button:hover {
+    color: var(--lake);
+  }
+  .hire-links a:first-child:hover svg {
+    transform: translateY(3px);
+  }
+  .hire-links a:last-child:hover svg:last-child,
+  .brief-story div > a:hover svg {
+    transform: translate(2px, -2px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hire header > * {
+    animation: rise 420ms var(--ease-out) backwards;
+  }
+  .hire header .hire-lead {
+    animation-delay: 45ms;
+  }
+  .hire .hire-intro {
+    animation-delay: 85ms;
+  }
+  .hire .hire-links {
+    animation-delay: 120ms;
+  }
+  .postcard {
+    transition: transform 340ms var(--ease-out);
+    animation: land 640ms 90ms var(--ease-out) backwards;
+  }
+  .postmark {
+    animation: stamp 260ms 490ms var(--ease-out) backwards;
+  }
+  .postcard:active {
+    transform: rotate(3deg) scale(0.975);
+  }
+  .post-caption span,
+  .brief-story {
+    animation: rise 245ms var(--ease-out);
+  }
+  .lake-print img + img {
+    transition: opacity 480ms ease;
+  }
+  .hire a svg,
+  .hire a,
+  .brief-switch button {
+    transition:
+      transform 180ms var(--ease-out),
+      color 150ms;
+  }
+  .hire a:active {
+    transform: scale(0.98);
+  }
+  .brief-switch span {
+    transition: transform 290ms var(--ease-out);
+  }
+  @keyframes land {
+    from {
+      opacity: 0;
+      transform: translate(16px, -14px) rotate(13deg);
+    }
+  }
+  @keyframes stamp {
+    from {
+      opacity: 0;
+      transform: rotate(-21deg) scale(1.28);
+    }
+  }
+}
+@media (max-width: 570px) {
+  .hire {
+    padding-top: 28px;
+  }
+  .hire-lead {
+    margin: 36px 0 24px;
+    grid-template-columns: 52% 48%;
+  }
+  .hire .hire-lead h1 {
+    font-size: 9.4vw;
+  }
+  .postcard {
+    padding: 4px 4px 0;
+    width: 96%;
+  }
+  .lake-print {
+    aspect-ratio: 1.65;
+  }
+  .post-caption {
+    font-size: 12px;
+    padding: 4px 0;
+    gap: 0;
+  }
+  .post-caption span {
+    font-size: 0;
+    gap: 0;
+  }
+  .hire-intro {
+    font-size: 16px;
+  }
+  .hire-links {
+    font-size: 13px;
+    gap: 16px;
+  }
+  .hire-links a {
+    gap: 8px;
+  }
+  .hire-links a:first-child {
+    padding: 0 12px;
+  }
+  .brief-switch button {
+    font-size: clamp(12px, 3.2vw, 14px);
+  }
+  .brief-story {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .brief-story div > a::after {
+    inset: 0 0 auto;
+    margin: 0;
+    width: 100%;
+  }
+  .brief-story .brief-art {
+    grid-row: 1;
+  }
+  .hire .airmail {
+    width: 37%;
+    top: 18px;
+  }
+  .hire .hire-lead {
+    margin-bottom: 28px;
+  }
+  .hire .signature {
+    bottom: -10px;
+  }
+
+  .hire-choices,
+  .hire #contact {
+    margin-top: 32px;
+    padding-top: 24px;
+  }
+}
+@media (max-width: 350px) {
+  .hire-links {
+    gap: 8px;
+  }
+  .post-caption {
+    font-size: 11px;
+  }
+  .hire-links a:last-child svg:first-child {
+    display: none;
+  }
+  .brief-switch {
+    margin-inline: -8px;
+  }
+}
+
+.airmail {
+  position: absolute;
+  width: 46%;
+  right: 0;
+  top: 24px;
+  color: var(--lake);
+  pointer-events: none;
+}
+.signature {
+  position: absolute;
+  left: 3%;
+  width: 68%;
+  bottom: -16px;
+  stroke: var(--lake);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.stamp-stars {
+  position: absolute;
+  inset: 0;
+  fill: var(--moon);
+  width: 100%;
+  height: 100%;
+}
+.postcard[data-day="true"] .stamp-stars {
+  opacity: 0;
+}
+.score {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  padding: 12%;
+  place-content: center stretch;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 450;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+}
+.score strong {
+  font-size: 36px;
+  font-variant-numeric: tabular-nums;
+  color: hsl(var(--foreground));
+  letter-spacing: -0.05em;
+}
+.score strong span {
+  color: var(--lake);
+}
+.score div {
+  height: 5px;
+  background: var(--rule);
+  border-radius: 4px;
+}
+.score i {
+  display: block;
+  background: var(--lake);
+  height: 100%;
+  width: 92%;
+  border-radius: 4px;
+  transform-origin: left;
+}
+.hire .brief-subject a {
+  margin-left: auto;
+  color: var(--lake);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.hire .contact-links {
+  margin-bottom: 16px;
+}
+.hire .copy-address {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  color: var(--ink);
+}
+.copy-address span:not(:empty) {
+  position: absolute;
+  bottom: 100%;
+  white-space: nowrap;
+  background: hsl(var(--foreground));
+  color: hsl(var(--background));
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  right: 0;
+}
+.hire #contact fieldset {
+  padding: 20px;
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  background: var(--panel);
+}
+.hire #contact :is(input, textarea) {
+  background: hsl(var(--background));
+  border-color: var(--rule);
+  min-height: 44px;
+}
+.hire #contact textarea {
+  min-height: 130px;
+}
+.hire #contact :is(input, textarea):focus-visible {
+  outline: 2px solid var(--lake);
+  outline-offset: 1px;
+  box-shadow: none;
+}
+.hire #contact .contact-send button {
+  transition: transform 160ms var(--ease-out);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .hire #contact .contact-send button:hover svg {
+    transform: translate(1px, -1px);
+  }
+}
+#hire-title {
+  scroll-margin-top: 24px;
+}
+@media (max-width: 480px) {
+  .hire #contact fieldset {
+    padding: 12px;
+  }
+  .hire .brief-subject {
+    font-size: 12px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 4px;
+  }
+  .hire .brief-subject strong {
+    grid-column: 1;
+  }
+  .hire .brief-subject a {
+    grid-area: 1/2/3/3;
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .hire .contact-links {
+    gap: 0 12px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .signature path {
+    stroke-dasharray: 1;
+    animation: sign 640ms 200ms var(--ease-out) backwards;
+  }
+  @keyframes sign {
+    from {
+      stroke-dashoffset: 1;
+    }
+  }
+  .stamp-stars path {
+    animation: glint 1400ms ease-in-out 2;
+  }
+  @keyframes glint {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.14;
+    }
+  }
+  .score i {
+    animation: score 480ms var(--ease-out);
+  }
+  @keyframes score {
+    from {
+      transform: scaleX(0.73);
+    }
+  }
+  .brief-art {
+    transition: transform 210ms var(--ease-out);
+  }
+  @media (hover: hover) {
+    .brief-story:has(a:hover) .brief-art {
+      transform: translateY(-3px);
+    }
+  }
+  .postcard[data-day="true"] .lake-print img + img {
+    animation: dawn 700ms var(--ease-out);
+  }
+  @keyframes dawn {
+    from {
+      transform: scale(1.06);
+    }
+  }
+  .hire #contact .contact-send button svg {
+    transition: transform 200ms var(--ease-out);
+  }
+}

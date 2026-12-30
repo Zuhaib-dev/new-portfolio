@@ -10,23 +10,7 @@ import Listening from "./listening";
 import { socialLinks, email } from "@/lib/social-links";
 import Image from "next/image";
 import { useState, useEffect, useRef } from "react";
-
-const clock = new Intl.DateTimeFormat("en-US", {
-  hour: "numeric",
-  minute: "2-digit",
-  timeZone: "Asia/Kolkata",
-});
-
-function LocalTime() {
-  const [time, setTime] = useState("");
-  useEffect(() => {
-    const update = () => setTime(clock.format(new Date()));
-    update();
-    const timer = setInterval(update, 10000);
-    return () => clearInterval(timer);
-  }, []);
-  return time ? <span>· &nbsp;{time}</span> : null;
-}
+import { LocalTime } from "./local-time";
 
 function CopyButton({ value, label }: { value: string; label: string }) {
   const [status, setStatus] = useState("");
@@ -102,7 +86,7 @@ export default function Hero() {
           <strong>React</strong>, <strong>Next.js</strong> and <strong>TypeScript</strong>.
         </p>
         <p>
-          I like working on both sides of a click. In{" "}
+          I like working on <Link href="/lab">both sides of a click</Link>. In{" "}
           <Link href="/projects/flourish-ui">Flourish UI</Link>, I’m figuring out how a button
           should feel. In <Link href="/projects/traceora">Traceora</Link>, I’m following the request
           it sends all the way to the database.
@@ -114,8 +98,8 @@ export default function Hero() {
             </a>
             <CopyButton value={email} label="Copy email address" />
           </div>
-          <Link href="/projects" className="work-action">
-            View work <ArrowUpRight size={16} />
+          <Link href="/hire" className="work-action">
+            Hire me <ArrowUpRight size={16} />
           </Link>
         </div>
         <Listening />

@@ -26,6 +26,8 @@ import {
   MousePointer2,
   Newspaper,
   SearchX,
+  FlaskConical,
+  SlidersHorizontal,
   Shield,
   Sun,
   Terminal,
@@ -49,6 +51,9 @@ const navigation = [
   { title: "Home", href: "/", Icon: House, key: "h" },
   { title: "Projects", href: "/projects", Icon: FolderOpen, key: "p" },
   { title: "Blog", href: "/blogs", Icon: Newspaper, key: "b" },
+  { title: "Hire me", href: "/hire", Icon: BriefcaseBusiness },
+  { title: "Both sides of a click", href: "/lab", Icon: FlaskConical },
+  { title: "Design playground", href: "/playground", Icon: SlidersHorizontal },
   { title: "Experience", href: "/#experience", Icon: BriefcaseBusiness, key: "w" },
   { title: "Résumé", href: "/resume", Icon: FileText, key: "r" },
   { title: "Contact", href: "/#contact", Icon: Mail, key: "c" },
@@ -119,7 +124,14 @@ function PaletteResults({ projects, articles, close }: SearchIndex & { close: ()
             <CommandItem
               key={href}
               value={title}
-              keywords={[href, ...(key === "w" ? ["work"] : [])]}
+              keywords={[
+                href,
+                ...(key === "w"
+                  ? ["work"]
+                  : href === "/hire"
+                    ? ["freelance", "job", "hiring"]
+                    : []),
+              ]}
               onSelect={() => go(href)}
             >
               <Icon />

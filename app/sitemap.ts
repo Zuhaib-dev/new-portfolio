@@ -13,6 +13,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 1.0,
     },
+    { url: baseUrl + "/hire", lastModified: now, priority: 0.9 },
+    { url: baseUrl + "/lab", lastModified: now, priority: 0.8 },
+    { url: baseUrl + "/playground", lastModified: now, priority: 0.8 },
     {
       url: `${baseUrl}/projects`,
       lastModified: now,

@@ -3,10 +3,45 @@ import { feedback } from "./sound-provider";
 
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Mail, Phone, CheckCircle, Send } from "lucide-react";
-import { useState } from "react";
+import { Mail, Phone, CheckCircle, Send, Copy, Check } from "lucide-react";
+import { useState, useEffect, useRef } from "react";
+import { email } from "@/lib/social-links";
 
-export default function Contact({ standalone = false }: { standalone?: boolean }) {
+function CopyAddress() {
+  const [result, setResult] = useState("");
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  useEffect(() => () => clearTimeout(timer.current), []);
+  return (
+    <button
+      type="button"
+      className="copy-address"
+      aria-label="Copy email address"
+      onClick={async () => {
+        clearTimeout(timer.current);
+        try {
+          await navigator.clipboard.writeText(email);
+          feedback("copied");
+          setResult("Copied");
+        } catch {
+          feedback("error");
+          setResult("Select the address to copy");
+        }
+        timer.current = setTimeout(() => setResult(""), 2200);
+      }}
+    >
+      {result === "Copied" ? <Check size={14} /> : <Copy size={14} />}
+      <span role="status">{result}</span>
+    </button>
+  );
+}
+
+export default function Contact({
+  standalone = false,
+  brief,
+}: {
+  standalone?: boolean;
+  brief?: { subject: string; prompt: string };
+}) {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -43,7 +78,7 @@ export default function Contact({ standalone = false }: { standalone?: boolean }
       const response = await fetch("/api/send-email", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
+        body: JSON.stringify(brief ? { ...formData, subject: brief.subject } : formData),
       });
       const data = await response.json().catch(() => null);
 
@@ -68,12 +103,19 @@ export default function Contact({ standalone = false }: { standalone?: boolean }
   const Heading = standalone ? "h1" : "h2";
   return (
     <section id="contact" className="chapter">
-      <Heading>Get in touch</Heading>
+      <Heading>{brief ? "Send me a note" : "Get in touch"}</Heading>
       <div className="contact-links">
-        <a href="mailto:zuhaibrashid01@gmail.com">
-          <Mail size={15} />
-          zuhaibrashid01@gmail.com
-        </a>
+        <div className="flex items-center">
+          <a
+            href={
+              "mailto:" + email + (brief ? "?subject=" + encodeURIComponent(brief.subject) : "")
+            }
+          >
+            <Mail size={15} />
+            {email}
+          </a>
+          {brief && <CopyAddress />}
+        </div>
         <a href="tel:+916006414088">
           <Phone size={15} />
           +91 6006414088
@@ -127,19 +169,27 @@ export default function Contact({ standalone = false }: { standalone?: boolean }
                 />
               </label>
             </div>
-            <label>
-              Subject <span>(optional)</span>
-              <Input
-                id="subject"
-                maxLength={150}
-                value={formData.subject}
-                onChange={handleChange}
-              />
-            </label>
+            {brief ? (
+              <p className="brief-subject">
+                Subject <strong>{brief.subject}</strong>
+                <a href="#hire-title">Change</a>
+              </p>
+            ) : (
+              <label>
+                Subject <span>(optional)</span>
+                <Input
+                  id="subject"
+                  maxLength={150}
+                  value={formData.subject}
+                  onChange={handleChange}
+                />
+              </label>
+            )}
             <label>
               Message <span className="float-right">{formData.message.length}/500</span>
               <Textarea
                 id="message"
+                placeholder={brief?.prompt}
                 rows={4}
                 value={formData.message}
                 onChange={handleChange}

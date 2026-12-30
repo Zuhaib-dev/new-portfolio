@@ -449,12 +449,8 @@ html:not(.dark) .bloom { display: none; }
   min-width: 0;
   transition: border-color 200ms;
 }
-.preview { position: relative; aspect-ratio: 1.85; overflow: hidden; border-radius: 6px; background: var(--panel); }
+.preview { position: relative; aspect-ratio: 1200 / 630; overflow: hidden; border-radius: 6px; background: var(--panel); }
 .preview img { object-fit: cover; object-position: center; }
-/* The supplied mockups include outer frames of different widths. */
-.preview:is([data-project="flourish-ui"], [data-project="traceora"]) img { transform: scale(1.35); }
-.preview[data-project="healos"] img { transform: scale(1.16); }
-.preview[data-project="rydexx"] img { filter: saturate(.65); }
 .project h3 { margin: 14px 3px 6px; font-size: 16px; }
 .project p {
   font-size: 13px;

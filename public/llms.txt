@@ -15,6 +15,9 @@ We provide public, keyless REST endpoints with zero-auth access. Additionally, t
 ## Core Pages
 - [About](/about): Professional background, engineering philosophy, and core tech stack.
 - [Developers](/developers): Official Developer Portal, API documentation, and live sandbox.
+- [Hire Zuhaib](/hire) for full-stack web apps, UI development, developer tooling or a full-time role.
+- [Both sides of a click](/lab) follows a sample booking from the browser to SQLite using Traceora.
+- [Design playground](/playground) lets you adjust two Flourish UI demos and copy the React source.
 - [Projects](/projects): Showcase of production full-stack web applications and open-source software.
 - [Blogs](/blogs): Technical articles covering Next.js, Web Security, AI Agents, and Frontend Performance.
 - [Resume](/resume): Interactive CV with work experience, education, and credentials.

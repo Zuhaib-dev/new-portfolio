@@ -92,6 +92,7 @@ export function ProjectCard({
   priority?: boolean;
 }) {
   const Heading = archive ? "h2" : "h3";
+  const host = project.demoUrl && new URL(project.demoUrl).hostname;
   const links = [
     { label: "Live demo", href: project.demoUrl, Icon: Globe },
     { label: "GitHub", href: project.githubUrl, Icon: FaGithub },
@@ -100,11 +101,17 @@ export function ProjectCard({
   return (
     <article className="project" data-project={project.slug}>
       <Link href={"/projects/" + project.slug}>
-        <ProjectPreview slug={project.slug} image={project.image} priority={priority} />
         <Heading>
           {project.title}
           <ArrowUpRight size={16} />
         </Heading>
+        {archive && host && <span className="project-host">{host}</span>}
+        <ProjectPreview
+          slug={project.slug}
+          image={project.image}
+          priority={priority}
+          sizes={archive ? "(max-width: 620px) 94vw, 460px" : "(max-width: 540px) 90vw, 288px"}
+        />
       </Link>
       <p>{project.description}</p>
       {(project.weeklyDownloads || project.label) && (
@@ -146,7 +153,12 @@ export function ProjectCard({
 export default function Projects() {
   return (
     <section id="projects" className="chapter">
-      <h2>Projects</h2>
+      <div className="chapter-head">
+        <h2>Projects</h2>
+        <Link href="/playground">
+          Design playground <ArrowRight size={14} />
+        </Link>
+      </div>
       <div className="project-grid">
         {projects.slice(0, 2).map((project) => (
           <ProjectCard key={project.slug} project={project} />

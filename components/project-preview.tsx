@@ -8,11 +8,13 @@ export default function ProjectPreview({
   image,
   title = "",
   priority = false,
+  sizes = "(max-width: 680px) 94vw, 630px",
 }: {
   slug: string;
   image: string;
   title?: string;
   priority?: boolean;
+  sizes?: string;
 }) {
   const [state, setState] = useState<"loading" | "loaded" | "error">("loading");
   return (
@@ -21,12 +23,11 @@ export default function ProjectPreview({
         <span>Preview unavailable</span>
       ) : (
         <Image
-          unoptimized
+          sizes={sizes}
           src={image}
           alt={title}
           fill
           priority={priority}
-
           onLoad={() => setState("loaded")}
           onError={() => setState("error")}
         />

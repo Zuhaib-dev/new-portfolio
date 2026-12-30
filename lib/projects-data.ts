@@ -24,7 +24,7 @@ export const projects: Project[] = [
     title: "Flourish UI",
     description:
       "65 editable React components, from animated text to interactive WebGL experiments.",
-    image: "/Flourish-UI.webp",
+    image: "/projects/flourish-ui.webp",
     tags: ["React", "Next.js", "Tailwind CSS", "Framer Motion", "WebGL", "UI Components"],
     demoUrl: "https://flourish-ui.vercel.app",
     githubUrl: "https://github.com/Zuhaib-dev/Flourish-UI",
@@ -72,7 +72,7 @@ export const projects: Project[] = [
     title: "Traceora",
     description:
       "Follow a browser interaction through an API request and database query in one local timeline.",
-    image: "/Traceora.webp",
+    image: "/projects/traceora.webp",
     tags: ["TypeScript", "React", "Next.js", "Vite", "OpenTelemetry", "Playwright", "Express.js"],
     demoUrl: "https://traceora-web.vercel.app/",
     githubUrl: "https://github.com/zuhaib-dev/traceora",
@@ -126,7 +126,7 @@ export const projects: Project[] = [
     title: "HealOS",
     description:
       "A hospital dashboard for appointments, patient records, staff schedules and billing.",
-    image: "/HealOs.webp",
+    image: "/projects/healos.webp",
     tags: ["Next.js 15", "React 19", "Tailwind", "Framer Motion", "Zustand", "React Query", "Node.js", "Express.js", "MongoDB", "Socket.io"],
     demoUrl: "https://healos-theta.vercel.app/",
     githubUrl: "https://github.com/zuhaib-dev/HealOS",
@@ -156,7 +156,7 @@ export const projects: Project[] = [
     title: "Rydexx",
     description:
       "A rental marketplace for bikes, cars and trucks with date checks to prevent double bookings.",
-    image: "/rydexx.webp",
+    image: "/projects/rydexx.webp",
     tags: ["Next.js", "TypeScript", "Tailwind CSS", "Auth.js", "NextAuth", "Framer Motion", "Axios", "ZegoCloud", "MongoDB", "Cloudinary"],
     demoUrl: "https://rydexx.netlify.app/",
     githubUrl: "https://github.com/zuhaib-dev/rydex",
@@ -183,7 +183,7 @@ export const projects: Project[] = [
     title: "Resumind",
     description:
       "A full-stack AI resume builder leveraging GPT-3.5 to generate optimized, role-specific content with instant editing and export features.",
-    image: "/Resumind.webp",
+    image: "/projects/resumind.webp",
     tags: ["Next.js", "TypeScript", "Tailwind CSS", "React"],
     demoUrl: "https://resumind-ebon.vercel.app/",
     githubUrl: "https://github.com/Zuhaib-dev/Resumind",
@@ -207,12 +207,12 @@ export const projects: Project[] = [
   },
   {
     slug: "roomify",
-    title: "Rommify",
+    title: "Roomify",
     description:
       "AI-powered architectural visualization SaaS that transforms 2D floor plans into photorealistic 3D renders. Powered by Claude & Gemini with permanent hosting, KV storage, and a global community feed.",
-    image: "/Roomify.webp",
+    image: "/projects/roomify.webp",
     tags: ["React", "Vite", "TypeScript", "Tailwind CSS", "Puter", "Claude", "Gemini"],
-    demoUrl: "https://airoomify.netlify.app//",
+    demoUrl: "https://airoomify.netlify.app/",
     githubUrl: "https://github.com/Zuhaib-dev/Roomify",
     content: `
 <h2>Redefining Architectural Visualization</h2>
@@ -238,7 +238,7 @@ export const projects: Project[] = [
     title: "CarePulse",
     description:
       "A real-time healthcare dashboard for hospitals, tracking patient vitals via API integrations and providing automated, actionable alerts to healthcare professionals.",
-    image: "/Carepulse.webp",
+    image: "/projects/carepulse.webp",
     tags: ["React.js", "Nextjs", "Tailwind CSS", "Typescript", "Appwrite"],
     demoUrl: "https://hms-seven-green.vercel.app/",
     githubUrl: "https://github.com/Zuhaib-dev/HMS",
@@ -264,7 +264,7 @@ export const projects: Project[] = [
     title: "Friend Circle",
     description:
       "A shared space for planning trips, organizing convoys and keeping a record of the people who went.",
-    image: "/FriendCirclee.webp",
+    image: "/projects/friend-circle.webp",
     tags: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Framer Motion", "MongoDB", "NextAuth", "Zod", "Radix UI"],
     demoUrl: "https://friendcirclee.netlify.app/",
     githubUrl: "https://github.com/Zuhaib-dev/Friend-circle",
@@ -282,7 +282,7 @@ export const projects: Project[] = [
     title: "Kilamate",
     description:
       "A weather dashboard that compares upcoming days using temperature, rain risk and air quality.",
-    image: "/Kilamate.webp",
+    image: "/projects/kilamate.webp",
     tags: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Recharts"],
     demoUrl: "https://kilamate.netlify.app/",
     githubUrl: "https://github.com/Zuhaib-dev/Kilamate",
@@ -300,7 +300,7 @@ export const projects: Project[] = [
     title: "Lenscapes",
     description:
       "A photography portfolio with independently browsable galleries, service details and a booking enquiry form.",
-    image: "/Lenscapes.webp",
+    image: "/projects/lenscapes.webp",
     tags: ["Next.js", "React.js", "TypeScript", "Tailwind CSS", "Framer Motion", "PWA"],
     demoUrl: "https://lenscapes.netlify.app/",
     githubUrl: "https://github.com/Zuhaib-dev/photography",
@@ -319,7 +319,7 @@ export const projects: Project[] = [
     title: "DealDrop",
     description:
       "Track a product’s price over time and get an email when the price drops.",
-    image: "/dealDrop.webp",
+    image: "/projects/dealdrop.webp",
     tags: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase", "Firecrawl", "Resend", "Recharts"],
     demoUrl: "https://dealdropp.netlify.app/",
     githubUrl: "https://github.com/Zuhaib-dev/pricetracker",
@@ -337,7 +337,7 @@ export const projects: Project[] = [
     title: "Repoviz",
     description:
       "Turn a GitHub URL into a browsable file tree with a README preview and text or JSON exports.",
-    image: "/Repoviz.webp",
+    image: "/projects/repoviz.webp",
     tags: ["React", "Vite", "JavaScript", "Tailwind CSS", "Axios", "Lenis"],
     demoUrl: "https://repoviz.netlify.app/",
     githubUrl: "https://github.com/Zuhaib-dev/Repoviz",

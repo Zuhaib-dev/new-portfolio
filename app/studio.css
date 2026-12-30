@@ -1,0 +1,339 @@
+/* Hallmark · shape: app screen · theme: portfolio · lab and playground */
+/* The ticket leads. Shared controls stay quiet while the trace changes. */
+:root {
+  --pixel-paper: #faf8f4;
+  --studio-success: #186644;
+  --night-success: #83dca7;
+  --studio-line: color-mix(in srgb, var(--ink) 17%, transparent);
+}
+.dark {
+  --studio-success: var(--night-success);
+}
+.studio {
+  font-size: 14px;
+  line-height: 1.55;
+}
+.studio header {
+  margin-bottom: 24px;
+}
+.studio header h1 {
+  font-size: clamp(36px, 6vw, 50px);
+  margin: 0 0 12px;
+  min-width: 0;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+.studio header h1 span,
+.studio a {
+  color: var(--lake);
+}
+.studio header p {
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.65;
+  max-width: 58ch;
+  text-wrap: pretty;
+}
+.studio a {
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 4px;
+}
+.studio button,
+.choices,
+.tool-line,
+.play-hint,
+.studio-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.studio button {
+  justify-content: center;
+  min-height: 38px;
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: 999px;
+  color: var(--ink);
+  padding: 4px 8px;
+}
+.studio button svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  stroke-width: 1.8;
+}
+.studio button:disabled {
+  cursor: default;
+}
+.studio .solid {
+  color: hsl(var(--background));
+  background: hsl(var(--foreground));
+  padding-inline: 20px;
+  min-height: 42px;
+  font-size: 14px;
+}
+.studio .positive {
+  color: var(--studio-success);
+}
+.studio .negative {
+  color: var(--error-text);
+}
+.bench {
+  border-radius: 16px;
+  border: 1px solid var(--rule);
+  padding: 20px;
+  background:
+    radial-gradient(var(--studio-line) 0.7px, transparent 1px) 0 0/13px 13px,
+    var(--panel);
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+}
+.bench p {
+  margin-top: 8px;
+  color: var(--ink);
+  font-size: 13px;
+  text-align: center;
+}
+.choices {
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  padding: 4px;
+  gap: 0px;
+  background: var(--panel);
+}
+.choices button {
+  padding: 8px 16px;
+  min-height: 34px;
+}
+.choices button[aria-pressed="true"] {
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+  box-shadow: 0 1px 4px var(--menu-shadow);
+}
+.ticket-space,
+.pixel-space {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-width: 0;
+  padding: 28px 0 32px;
+}
+.ticket-space {
+  grid-template-columns: minmax(0, 1fr);
+}
+.play-area {
+  margin: 16px 0 24px;
+  padding-block: 24px 12px;
+}
+.play-area :is(.ticket-space, .pixel-space) {
+  min-height: 245px;
+}
+.pixel-space {
+  padding: 0;
+  background: var(--pixel-paper);
+  border-radius: 9px;
+  margin-bottom: 8px;
+}
+.play-hint,
+.tool-line,
+.studio-foot {
+  justify-content: space-between;
+  width: 100%;
+  color: var(--ink);
+  font-size: 13px;
+}
+.play-hint button {
+  margin-right: -8px;
+}
+.studio .tool-line h2 {
+  font-size: 18px;
+  font-weight: 550;
+  letter-spacing: -0.025em;
+  color: hsl(var(--foreground));
+}
+.trace {
+  margin-top: 32px;
+}
+.trace-id,
+.trace-note small {
+  display: block;
+  color: hsl(var(--muted-foreground));
+  font-size: 12px;
+}
+.trace ol {
+  margin: 12px 0;
+  border-block: 1px solid var(--rule);
+}
+.trace li + li {
+  border-top: 1px dashed var(--rule);
+}
+.trace li button {
+  border-radius: 0;
+  text-align: left;
+  width: 100%;
+  justify-content: flex-start;
+  padding: 12px 4px;
+  min-height: 49px;
+  font-size: 14px;
+  gap: 12px;
+}
+.trace li button small {
+  margin-left: auto;
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 400;
+  color: hsl(var(--muted-foreground));
+  font-variant-numeric: tabular-nums;
+}
+.trace li.captured button {
+  color: hsl(var(--foreground));
+}
+.trace .captured button > svg:first-child {
+  color: var(--lake);
+}
+.trace [aria-expanded="true"] svg:last-child {
+  transform: rotate(180deg);
+}
+.trace-note {
+  padding: 0 28px 16px 32px;
+  color: var(--ink);
+  font-size: 14px;
+}
+.trace-note code {
+  display: block;
+  overflow-wrap: anywhere;
+  background: var(--panel);
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  margin: 8px 0;
+}
+.trace-note small {
+  margin-top: 8px;
+}
+.studio .caption {
+  color: hsl(var(--muted-foreground));
+  font-size: 13px;
+  line-height: 1.65;
+}
+.studio-foot {
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px dashed var(--rule);
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.studio-foot a {
+  text-decoration: none;
+}
+.dial {
+  min-height: 48px;
+  display: grid;
+  align-items: center;
+  grid-template-columns: 90px minmax(0, 1fr) 48px;
+  gap: 16px;
+}
+.dial input {
+  accent-color: var(--lake);
+  width: 100%;
+  cursor: pointer;
+  height: 34px;
+}
+.dial output {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.code-line {
+  margin: 16px 0 8px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--rule);
+}
+.studio pre,
+.manual-copy {
+  margin-top: 16px;
+  width: 100%;
+  max-height: 380px;
+  overflow: auto;
+  padding: 16px;
+  font-size: 12px;
+  border: 1px solid var(--rule);
+  background: var(--panel);
+  border-radius: 12px;
+  line-height: 1.7;
+  tab-size: 2;
+}
+@media (hover: hover) and (pointer: fine) {
+  .studio a:hover {
+    text-decoration: underline;
+  }
+  .studio button:not(:disabled, .solid):hover {
+    color: var(--lake);
+  }
+  .studio .solid:not(:disabled):hover {
+    background: color-mix(in srgb, hsl(var(--foreground)) 89%, hsl(var(--background)));
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .trace-note {
+    animation: rise 180ms var(--ease-out);
+  }
+  .trace li button svg:last-child {
+    transition: transform 180ms var(--ease-out);
+  }
+}
+@media (max-width: 510px) {
+  .studio .bench {
+    padding-inline: 12px;
+  }
+  .play-area :is(.ticket-space, .pixel-space) {
+    min-height: 182px;
+  }
+  .play-hint {
+    font-size: 12px;
+    gap: 4px;
+  }
+  .dial {
+    grid-template-columns: 68px minmax(0, 1fr) 37px;
+    gap: 8px;
+  }
+  .choices button {
+    padding-inline: 8px;
+  }
+  .trace li button {
+    font-size: 13px;
+    gap: 8px;
+  }
+  .trace-note {
+    padding-inline: 28px 8px;
+  }
+  .studio .tool-line h2 {
+    font-size: 17px;
+  }
+  .studio header p {
+    font-size: 15px;
+  }
+}
+
+.studio :focus-visible {
+  outline: 2px solid var(--lake);
+  outline-offset: 3px;
+}
+.studio .solid:disabled {
+  cursor: progress;
+  color: var(--ink);
+  background: hsl(var(--muted));
+}
+.studio button:active {
+  color: var(--lake);
+}
+@media (prefers-reduced-motion: reduce) {
+  .studio .play-hint button {
+    display: none;
+  }
+  .studio button:active {
+    transform: none;
+  }
+}

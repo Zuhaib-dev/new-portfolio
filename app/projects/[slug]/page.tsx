@@ -10,7 +10,7 @@ export function generateStaticParams() {
 import Link from "next/link";
 import ProjectPreview from "@/components/project-preview";
 import ArticleOutline from "@/components/article-outline";
-import { ArrowLeft, ExternalLink } from "lucide-react";
+import { ArrowLeft, ArrowRight, ExternalLink } from "lucide-react";
 import { FaGithub, FaNpm } from "react-icons/fa6";
 import type { Metadata } from "next";
 import sanitizeHtml from "sanitize-html";
@@ -143,6 +143,12 @@ export default async function ProjectCaseStudy({ params }: Props) {
         <ProjectPreview slug={project.slug} image={project.image} title={project.title} priority />
       </header>
 
+      {project.quickstart && (
+        <Link className="directory-link mb-6" href={slug === "traceora" ? "/lab" : "/playground"}>
+          {slug === "traceora" ? "Trace a checkout in the lab" : "Open the design playground"}
+          <ArrowRight size={16} />
+        </Link>
+      )}
       <ArticleOutline items={items} />
       <ProjectQuickstart slug={project.slug} quickstart={project.quickstart} />
 

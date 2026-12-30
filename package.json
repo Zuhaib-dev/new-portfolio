@@ -47,6 +47,7 @@
     "@radix-ui/react-tooltip": "^1.1.6",
     "@sentry/nextjs": "^10.75.2",
     "@tailwindcss/typography": "^0.5.19",
+    "@traceora/core": "1.0.0",
     "@types/sanitize-html": "^2.16.1",
     "@vercel/analytics": "^1.5.0",
     "autoprefixer": "^10.4.20",
