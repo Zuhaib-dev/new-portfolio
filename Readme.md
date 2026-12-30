@@ -323,6 +323,8 @@ The portfolio publicly displays the owner's current song and previous distinct t
 4. Play a Spotify track and check `/api/spotify` for `source: "spotify"`. The visible card polls direct data every five seconds. Simultaneous visitors share a three-second server snapshot. Album art and track links go to Spotify.
 5. [Spotify refresh tokens](https://developer.spotify.com/personal/documentation/web-api/concepts/refresh-tokens) expire after 180 days. Repeat the connection and update Vercel when the grant expires or is revoked. If Spotify rotates a token, a running server keeps the replacement only until it restarts. Reauthorize to update the stored secret.
 
+When a configured local Spotify connection is unavailable, `next dev` tries the public Spotify metadata from `zuhaib-dev.vercel.app` before ListenBrainz. These responses carry `X-Listening-Preview: production`. The preview request sends no local credentials and is disabled in production.
+
 If Spotify is unavailable, the site checks the public [ListenBrainz](https://listenbrainz.org/settings/music-services/details/) profile every 15 seconds while visible. Set `LISTENBRAINZ_USERNAME` to override the default profile. This fallback can lag behind playback. A successful empty Spotify response leaves the player idle.
 
 ## Installed app
