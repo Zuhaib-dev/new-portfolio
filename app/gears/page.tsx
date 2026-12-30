@@ -3,6 +3,9 @@ import { Laptop, Smartphone, ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
 import DailyQuote from "@/components/daily-quote";
 
+// Regenerate the page with a fresh quote every eight hours.
+export const revalidate = 28800;
+
 export const metadata: Metadata = {
   title: "Gears — Zuhaib Rashid",
   description: "Tools, devices, and software I use to get work done.",

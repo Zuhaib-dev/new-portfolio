@@ -1,6 +1,3 @@
-"use client";
-
-
 const quotes = [
   { text: "First, solve the problem. Then, write the code.", author: "John Johnson" },
   { text: "Talk is cheap. Show me the code.", author: "Linus Torvalds" },
@@ -71,11 +68,8 @@ const quotes = [
 ];
 
 function getDailyQuote() {
-  const now = new Date();
-  const start = new Date(now.getFullYear(), 0, 0);
-  const diff = now.getTime() - start.getTime();
-  // Divide time by 8 hours so the quote changes 3 times a day
-  const periods = Math.floor(diff / (1000 * 60 * 60 * 8));
+  // Render one quote per eight-hour interval, independent of the visitor's time zone.
+  const periods = Math.floor(Date.now() / (1000 * 60 * 60 * 8));
   return quotes[periods % quotes.length];
 }
 
