@@ -11,9 +11,13 @@
   --vinyl-ridge: #151519;
   --vinyl-glow: #494956;
   --spotify-green: #1ed760;
+  --listen-ink: #286342;
   --player-tint: rgb(30 215 96 / 7%);
   --flourish-accent: #51bc96;
   --trace-accent: #a08aff;
+}
+.dark {
+  --listen-ink: #8fd6aa;
 }
 /* Inner pages share the same baseline and inset as the profile. */
 .page-content:not(:has(.portfolio)),
@@ -349,16 +353,16 @@
   font-weight: 550;
   line-height: 1;
   border-radius: 24px;
-  background: var(--spotify-green);
+  background: var(--player-tint);
   padding: 10px 14px;
-  color: var(--vinyl-black);
+  color: var(--listen-ink);
 }
 .spotify-action:active {
   transform: scale(0.97);
 }
 @media (hover: hover) and (pointer: fine) {
   .spotify-action:hover {
-    filter: brightness(1.07);
+    background: color-mix(in srgb, var(--spotify-green) 14%, transparent);
   }
   .listening a:not(.spotify-action):hover {
     text-decoration: underline;

@@ -36,7 +36,7 @@ const skillCategories = [
     title: "Languages",
     skills: [
       { name: "JavaScript", icon: <FaJs className="text-yellow-400" /> },
-      { name: "Java", icon: <FaJava className="text-red-500" /> },
+      { name: "Java", icon: <FaJava className="text-red-500 dark:text-red-400 dark:stroke-[2%]" /> },
       { name: "TypeScript", icon: <SiTypescript className="text-blue-500" /> },
       { name: "HTML5", icon: <FaHtml5 className="text-orange-500" /> },
       { name: "CSS3", icon: <FaCss3 className="text-blue-400" /> },
@@ -77,7 +77,7 @@ const skillCategories = [
         icon: <SiExpress className="text-black dark:text-white" />,
       },
       { name: "MongoDB", icon: <SiMongodb className="text-green-500" /> },
-      { name: "MySQL", icon: <SiMysql className="text-blue-500" /> },
+      { name: "MySQL", icon: <SiMysql className="text-blue-500 dark:text-blue-400 dark:stroke-[2%]" /> },
       { name: "Appwrite", icon: <SiAppwrite className="text-pink-500" /> },
       { name: "Supabase", icon: <SiSupabase className="text-emerald-500" /> },
       { name: "Prisma", icon: <SiPrisma className="text-teal-400" /> },
