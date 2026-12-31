@@ -142,7 +142,7 @@ body {
 }
 .inner-nav > a, .cli a { gap: 6px; }
 .profile-actions { margin-left: auto; gap: 2px; }
-.profile-actions > *, .connections nav a, .copy-action, .bloom {
+.profile-actions > *, .connections nav a, .copy-action {
   display: grid;
   place-items: center;
   width: 36px;
@@ -217,10 +217,9 @@ html[data-cover="dal-lake"] .winter:not([data-switched]) .ladakh {
   pointer-events: none;
   z-index: 30;
 }
-.night-lights, .winter-controls, .lake-pause, .shooting-star { display: none; }
+.night-lights, .winter-controls, .lake-pause { display: none; }
 .dark .night-lights { display: block; width: 100%; height: 100%; }
 .landscape::after { pointer-events: none; }
-html:not(.dark) .bloom { display: none; }
 .landscape::after {
   content: "";
   position: absolute;
@@ -228,15 +227,6 @@ html:not(.dark) .bloom { display: none; }
   background: hsl(var(--background));
   mask: linear-gradient(to right, black, transparent 12% 88%, black),
     linear-gradient(to top, black, transparent 22%);
-}
-.shooting-star {
-  position: absolute;
-  left: 60%;
-  top: 0;
-  width: 12%;
-  height: 1px;
-  background: linear-gradient(to right, var(--moon), transparent);
-  opacity: 0;
 }
 .profile {
   display: flex;
@@ -277,13 +267,6 @@ html:not(.dark) .bloom { display: none; }
   text-wrap: balance;
 }
 .identity h1 { display: inline; font-size: clamp(27px, 6vw, 34px); }
-.bloom {
-  display: inline-grid;
-  vertical-align: text-bottom;
-  margin: 0 -5px -3px 3px;
-  color: var(--lake);
-}
-.bloom svg { width: 22px; height: 22px; }
 .identity p { margin-block: 5px 3px; color: var(--lake); font-weight: 500; }
 .location { gap: 5px; font-size: 12.5px; color: hsl(var(--muted-foreground)); font-variant-numeric: tabular-nums; }
 .intro {
@@ -586,7 +569,6 @@ html:not(.dark) .bloom { display: none; }
 }
 @media (max-width: 359px) {
   .portrait { width: 62px; }
-  .bloom { margin-left: -3px; }
   .identity h1 { font-size: 24px; }
   .intro-actions a { padding-inline: 11px; }
   .inner-nav { gap: 8px; }
@@ -626,20 +608,12 @@ html:not(.dark) .bloom { display: none; }
 @keyframes rise {
   from { opacity: .25; transform: translateY(6px); }
 }
-@keyframes meteor {
-  0% { transform: translate(0, -15px) rotate(-28deg) scaleX(.3); opacity: 0; }
-  30% { opacity: 1; }
-  100% { transform: translate(-140%, 32px) rotate(-28deg) scaleX(1); opacity: 0; }
-}
-@keyframes turn { from { transform: rotate(-135deg); } }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
   .profile, .intro, .history[open] > div, .copy-action span:not(:empty), .page-content:not(:has(.portfolio)) {
     animation: rise 250ms var(--ease-out) backwards;
   }
   .intro { animation-delay: 50ms; }
-  .bloom svg { animation: turn 500ms var(--ease-out); }
-  .dark .shooting-star { display: block; animation: meteor 900ms 150ms linear; }
   .winter-controls {
     display: flex;
     position: absolute;
@@ -676,10 +650,10 @@ html:not(.dark) .bloom { display: none; }
   .flames path:nth-child(2) { animation-duration: .64s; animation-delay: -.32s; }
   .flames path:nth-child(3) { animation-duration: .49s; }
   .ember { animation: ember 2s ease-out infinite; }
-  .landscape:is([data-paused],[data-offscreen]) :is(.night-lights *, .shooting-star) {
+  .landscape:is([data-paused],[data-offscreen]) .night-lights * {
     animation-play-state: paused;
   }
-  :is(.profile-actions, .intro-actions, .connections, #contact) :is(a, button):active, .bloom:active {
+  :is(.profile-actions, .intro-actions, .connections, #contact) :is(a, button):active {
     transform: scale(.96);
   }
   .work-action svg, .chapter-head svg, .project h3 svg, .directory-link > svg {
@@ -701,7 +675,7 @@ html:not(.dark) .bloom { display: none; }
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .dark .night-lights, .bloom, .snowfall { display: none; }
+  .dark .night-lights, .snowfall { display: none; }
   *, *::before, *::after {
     scroll-behavior: auto !important;
     animation-duration: .01ms !important;
@@ -763,4 +737,100 @@ html:not(.dark) .bloom { display: none; }
 @media (max-width: 440px) {
   .profile { padding-top: 28px; }
   .profile-visits { top: 8px; }
+}
+
+.profile-name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.pronunciation {
+  position: relative;
+  color: hsl(var(--muted-foreground));
+}
+.pronunciation button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 32px;
+  border-radius: 8px;
+  touch-action: manipulation;
+}
+.pronunciation button::before {
+  content: "";
+  position: absolute;
+  inset: -6px -5px;
+}
+.pronunciation [role="tooltip"] {
+  position: absolute;
+  z-index: 32;
+  bottom: calc(100% + 7px);
+  right: -4px;
+  width: max-content;
+  padding: 6px 10px;
+  background: hsl(var(--foreground));
+  color: hsl(var(--background));
+  font: 500 12px/1.5 var(--sans);
+  border-radius: 8px;
+  visibility: hidden;
+  opacity: 0;
+}
+.pronunciation [role="tooltip"]::after {
+  content: "";
+  position: absolute;
+  inset: 100% 0 -8px;
+}
+.pronunciation [role="status"] { display: block; }
+@media (max-width: 440px) {
+  .pronunciation { position: static; }
+  .pronunciation [role="tooltip"] {
+    bottom: auto;
+    top: 0;
+    left: var(--edge);
+    right: auto;
+    padding-block: 4px;
+  }
+}
+.pronunciation:not([data-dismissed]):is(:has(:focus-visible), [data-state="playing"], [data-state="error"]) [role="tooltip"] {
+  visibility: visible;
+  opacity: 1;
+}
+.pronunciation button:focus-visible,
+.pronunciation[data-state="playing"] button { color: var(--lake); }
+.pronunciation[data-state="playing"] svg { display: none; }
+.name-wave { display: none; }
+.pronunciation[data-state="playing"] .name-wave {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 20px;
+}
+.name-wave i {
+  height: 7px;
+  width: 2px;
+  border-radius: 2px;
+  background: currentColor;
+}
+.name-wave i:nth-child(even) { height: 13px; }
+.name-wave i:nth-child(3) { height: 18px; }
+@media (hover: hover) and (pointer: fine) {
+  .pronunciation:hover button { color: var(--lake); }
+  .pronunciation:not([data-dismissed]):hover [role="tooltip"] {
+    visibility: visible;
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pronunciation button { transition: transform 150ms var(--ease-out), color 150ms; }
+  .pronunciation button:active { transform: scale(.92); }
+  .pronunciation [role="tooltip"] { transition: opacity 150ms var(--ease-out); }
+  .name-wave i { animation: pronounce 250ms ease-in-out infinite alternate; }
+  .name-wave i:nth-child(2) { animation-delay: -180ms; }
+  .name-wave i:nth-child(3) { animation-delay: -90ms; }
+  .name-wave i:nth-child(4) { animation-delay: -240ms; }
+  .name-wave i:nth-child(5) { animation-delay: -120ms; }
+}
+@keyframes pronounce {
+  to { transform: scaleY(.38); }
 }

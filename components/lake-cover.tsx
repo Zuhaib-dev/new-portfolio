@@ -127,7 +127,7 @@ function DalLake() {
   );
 }
 
-export default function LakeCover({ wish }: { wish: number }) {
+export default function LakeCover() {
   const cover = useRef<HTMLDivElement>(null);
   const [paused, setPaused] = useState(false);
   const [scene] = useScene();
@@ -189,7 +189,6 @@ export default function LakeCover({ wish }: { wish: number }) {
           <span className="sr-only">A shikara crossing Dal Lake in the mountains of Kashmir</span>
           <DalLake />
         </div>
-        <span key={wish} aria-hidden className="shooting-star" />
         <div className="winter-controls">
           <button
             type="button"

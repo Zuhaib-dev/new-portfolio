@@ -91,7 +91,7 @@ export default function SoundProvider() {
         target.matches(".section-index a,.article-outline a,.view-all,[aria-label='Scroll to top']")
       )
         emit("section");
-      else if (target.matches(".collection-filters button,.bloom")) emit("select");
+      else if (target.matches(".collection-filters button")) emit("select");
       else if (target.matches(".lake-pause")) emit("toggle");
     }
     const cue = (event: Event) => emit((event as CustomEvent<Cue>).detail);

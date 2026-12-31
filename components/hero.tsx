@@ -3,6 +3,7 @@ import { feedback } from "./sound-provider";
 
 import Link from "next/link";
 import LakeCover from "./lake-cover";
+import NamePronunciation from "./name-pronunciation";
 import { ProfileActions } from "./header";
 import { Copy, Mail, Terminal, Check, ArrowUpRight, MapPin } from "lucide-react";
 import VisitorCounter from "./visitor-counter";
@@ -39,38 +40,19 @@ function CopyButton({ value, label }: { value: string; label: string }) {
 }
 
 export default function Hero() {
-  const [wish, setWish] = useState(0);
   return (
     <section id="about">
-      <LakeCover wish={wish} />
+      <LakeCover />
 
       <div className="profile">
         <Link href="/about" className="portrait" aria-label="About Zuhaib Rashid">
           <Image src="/profilePic.webp" alt="" width={96} height={96} priority />
         </Link>
         <div className="identity">
-          <h1>Zuhaib Rashid</h1>
-          <button
-            className="bloom"
-            title="Make a wish"
-            aria-label="Send a shooting star over the mountains"
-            onClick={() => setWish(wish + 1)}
-          >
-            <svg viewBox="0 0 24 24" key={wish} fill="currentColor" aria-hidden>
-              {[0, 45, 90, 135].map((angle) => (
-                <rect
-                  key={angle}
-                  x="10"
-                  y="1"
-                  width="4"
-                  height="22"
-                  rx="1"
-                  transform={"rotate(" + angle + " 12 12)"}
-                />
-              ))}
-              <circle cx="12" cy="12" r="3" fill="hsl(var(--background))" />
-            </svg>
-          </button>
+          <div className="profile-name">
+            <h1>Zuhaib Rashid</h1>
+            <NamePronunciation />
+          </div>
           <p>Full Stack Engineer</p>
           <div className="location">
             <MapPin size={13} /> Srinagar, India <LocalTime />
