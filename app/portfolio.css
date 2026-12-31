@@ -398,8 +398,37 @@
 .previous-song :is(svg, span:first-of-type) { flex: none; }
 .previous-song span:last-of-type { color: var(--ink); margin-left: 5px; }
 .previous-song svg:last-child { margin-left: auto; }
+.song-window { position: relative; overflow: clip; }
+.departing-song, .departing-cover { position: absolute; inset: 0; pointer-events: none; }
+.record-cover, .departing-cover { width: 60px; transform-origin: 90% 80%; }
+@keyframes sleeve-in {
+  from { opacity: 0; transform: translate(10px, -6px) rotate(7deg) scale(.94); }
+}
+@keyframes sleeve-out {
+  to { opacity: 0; transform: translate(-12px, 5px) rotate(-9deg) scale(.95); }
+}
+@keyframes cue-disc {
+  35% { translate: 6px 0; }
+}
+@keyframes track-out {
+  to { opacity: 0; transform: translateY(14px); }
+}
+@keyframes track-in {
+  from { opacity: 0; transform: translateY(-14px); }
+}
+@keyframes history-in {
+  from { opacity: 0; transform: translateY(-6px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .departing-cover, .departing-song { display: none; }
+}
 @media (prefers-reduced-motion: no-preference) {
-  .song-info, .turntable img { animation: rise 250ms var(--ease-out) backwards; }
+  .listening[data-changing] .record-cover { animation: sleeve-in 300ms var(--ease-out) both; }
+  .listening[data-changing] .vinyl { animation: spin-disc 5s linear infinite, cue-disc 300ms var(--ease-out); }
+  .departing-cover { animation: sleeve-out 230ms var(--ease-out) both; }
+  .departing-song { animation: track-out 170ms var(--ease-out) both; }
+  .listening[data-changing] .song-info { animation: track-in 250ms 40ms var(--ease-out) both; }
+  .listening[data-changing] .previous-song .truncate { animation: history-in 200ms 100ms var(--ease-out) both; }
   .turntable :is(img, .sleeve), .spotify-action svg, .previous-song svg:last-child {
     transition: transform 230ms var(--ease-out);
   }

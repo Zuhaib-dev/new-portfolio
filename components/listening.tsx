@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { ArrowUpRight, History } from "lucide-react";
 import { FaSpotify } from "react-icons/fa6";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPlaybackHistory, type Playback } from "@/lib/playback-history";
 
 function since(timestamp: number) {
@@ -14,12 +14,55 @@ function since(timestamp: number) {
   return Math.floor(mins / 1440) + "d ago";
 }
 
+function Cover({ track }: { track: Playback | null }) {
+  return track?.albumImageUrl ? (
+    <Image
+      key={track.albumImageUrl}
+      loading="eager"
+      unoptimized
+      src={track.albumImageUrl}
+      width={60}
+      height={60}
+      alt=""
+      onError={(event) => {
+        if (event.currentTarget.getAttribute("src") !== "/dal-lake.webp") {
+          event.currentTarget.src = "/dal-lake.webp";
+        }
+      }}
+    />
+  ) : (
+    <span className="sleeve" />
+  );
+}
+
+type Player = { track: Playback | null; outgoing?: Playback };
+
 export default function Listening() {
-  const [track, setTrack] = useState<Playback | null>(null);
+  const card = useRef<HTMLElement>(null);
+  const [{ track, outgoing }, setPlayer] = useState<Player>({ track: null });
   const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
     const reconcile = createPlaybackHistory(() => window.sessionStorage);
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    function display(next: Playback | null) {
+      const box = card.current?.getBoundingClientRect();
+      const visible = box && box.top < window.innerHeight && box.bottom > 0 && !document.hidden;
+      setPlayer(({ track }) => ({
+        track: next,
+        outgoing:
+          visible &&
+          !reduced.matches &&
+          next?.isPlaying &&
+          track &&
+          track.songUrl !== next.songUrl &&
+          (track.title !== next.title || track.artist !== next.artist)
+            ? track
+            : undefined,
+      }));
+    }
+    // A single delayed response shouldn't flash an older scrobble or empty the card.
+    let lastLive = 0;
     let active: AbortController | undefined;
     let timer: ReturnType<typeof setTimeout>;
     async function refresh() {
@@ -28,7 +71,7 @@ export default function Listening() {
       active = undefined;
       if (document.hidden) return;
       if (!navigator.onLine) {
-        setTrack(null);
+        display(null);
         setLoaded(true);
         return;
       }
@@ -43,15 +86,18 @@ export default function Listening() {
           signal: controller.signal,
         });
         const data = response.ok ? await response.json() : null;
-        if (data?.source === "spotify") interval = 5000;
+        if (data?.source === "spotify" || Date.now() - lastLive < 15_000) interval = 5000;
         if (response.status === 429)
           interval = Math.max(interval, Number(response.headers.get("Retry-After") || 30) * 1000);
         if (active === controller) {
           const next = data?.hasTrack ? data : null;
-          setTrack(next ? reconcile(next) : null);
+          if (next?.source === "spotify" && next.isPlaying) lastLive = Date.now();
+          else if (next?.source === "spotify" || data?.hasTrack === false) lastLive = 0;
+          else if (Date.now() - lastLive < 15_000) return;
+          display(next ? reconcile(next) : null);
         }
       } catch {
-        if (active === controller) setTrack(null);
+        if (active === controller && Date.now() - lastLive >= 15_000) display(null);
       } finally {
         clearTimeout(timeout);
         if (active === controller) {
@@ -73,11 +119,21 @@ export default function Listening() {
       active = undefined;
     };
   }, []);
+  useEffect(() => {
+    if (!outgoing) return;
+    const timer = window.setTimeout(
+      () => setPlayer((state) => (state.outgoing === outgoing ? { track: state.track } : state)),
+      400,
+    );
+    return () => clearTimeout(timer);
+  }, [outgoing]);
   const playing = !!track?.isPlaying;
   const previous = track?.previous;
   return (
     <aside
+      ref={card}
       className="listening"
+      data-changing={outgoing ? "true" : undefined}
       data-playing={playing}
       aria-label="Spotify listening activity"
       aria-busy={!loaded}
@@ -85,23 +141,13 @@ export default function Listening() {
       <div className="player-main">
         <span className="turntable" aria-hidden>
           <span className="vinyl" />
-          {track?.albumImageUrl ? (
-            <Image
-              key={track.albumImageUrl}
-              loading="eager"
-              unoptimized
-              src={track.albumImageUrl}
-              width={60}
-              height={60}
-              alt=""
-              onError={(event) => {
-                if (event.currentTarget.getAttribute("src") !== "/dal-lake.webp") {
-                  event.currentTarget.src = "/dal-lake.webp";
-                }
-              }}
-            />
-          ) : (
-            <span className="sleeve" />
+          <span className="record-cover">
+            <Cover track={track} />
+          </span>
+          {outgoing && (
+            <span className="departing-cover">
+              <Cover track={outgoing} />
+            </span>
           )}
         </span>
         <div className="min-w-0 flex-1">
@@ -122,13 +168,21 @@ export default function Listening() {
               </time>
             ) : null}
           </span>
-          <div key={track?.songUrl} className="song-info">
-            <strong className="block truncate" title={track?.title}>
-              {track?.title || (loaded ? "Nothing playing" : "Checking Spotify…")}
-            </strong>
-            <span className="block truncate text-xs">
-              {track?.artist || (loaded ? "Record player idle" : "Fetching recent listens")}
-            </span>
+          <div className="song-window">
+            {outgoing && (
+              <div className="departing-song" aria-hidden>
+                <strong className="block truncate">{outgoing.title}</strong>
+                <span className="block truncate text-xs">{outgoing.artist}</span>
+              </div>
+            )}
+            <div key={track?.songUrl} className="song-info" aria-live="polite" aria-atomic="true">
+              <strong className="block truncate" title={track?.title}>
+                {track?.title || (loaded ? "Nothing playing" : "Checking Spotify…")}
+              </strong>
+              <span className="block truncate text-xs">
+                {track?.artist || (loaded ? "Record player idle" : "Fetching recent listens")}
+              </span>
+            </div>
           </div>
         </div>
         <a

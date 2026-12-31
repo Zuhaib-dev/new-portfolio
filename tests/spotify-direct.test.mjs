@@ -24,6 +24,7 @@ function setup(t) {
     history: { items: history },
     clock: 100000,
     status: 200,
+    historyStatus: 200,
   };
   t.mock.method(Date, "now", () => state.clock);
   t.mock.method(console, "warn", () => {});
@@ -35,6 +36,11 @@ function setup(t) {
       return new Response(null, { status: state.status, headers: { "Retry-After": "60" } });
     if (url.endsWith("currently-playing"))
       return state.current ? Response.json(state.current) : new Response(null, { status: 204 });
+    if (state.historyStatus !== 200)
+      return new Response(null, {
+        status: state.historyStatus,
+        headers: { "Retry-After": "9386" },
+      });
     return Response.json(state.history);
   });
   return { state, read: createSpotifyReader("client", "refresh") };
@@ -64,7 +70,7 @@ test("direct Spotify uses read-only PKCE tokens and exposes only song metadata",
   state.clock += 5000;
   state.current.item = second;
   assert.equal((await read()).title, "Second");
-  assert.equal(state.calls.length, 5);
+  assert.equal(state.calls.length, 4);
 });
 
 test("pauses, local files and podcasts never indicate live music", async (t) => {
@@ -82,7 +88,7 @@ test("pauses, local files and podcasts never indicate live music", async (t) => 
     assert.equal(last.isPlaying, false);
     assert.equal(last.listenedAt, 1767225600);
   }
-  state.clock += 5000;
+  state.clock += 120000;
   state.history.items = [];
   assert.equal(await read(), null);
 });
@@ -112,4 +118,46 @@ test("expired access token is replaced and bad artwork is excluded", async (t) =
   state.current.item = { ...second, album: { images: [{ url: "https://example.org/art" }] } };
   assert.equal((await read()).albumImageUrl, "");
   assert.equal(state.calls.filter((c) => c.url.includes("api/token")).length, 2);
+});
+
+test("history quota does not interrupt current playback or resume polling history early", async (t) => {
+  const { state, read } = setup(t);
+  const historyCalls = () =>
+    state.calls.filter(({ url }) => url.includes("recently-played")).length;
+  state.historyStatus = 429;
+  assert.equal((await read()).title, "First");
+  state.clock += 5000;
+  state.current.item = second;
+  const next = await read();
+  assert.equal(next.title, "Second");
+  assert.equal(next.isPlaying, true);
+  assert.equal(next.previous, null);
+  state.clock += 5000;
+  state.current.is_playing = false;
+  const paused = await read();
+  assert.equal(paused.title, "Second");
+  assert.equal(paused.isPlaying, false);
+  assert.equal(paused.listenedAt, 105);
+  state.clock += 9_370_000;
+  state.current.is_playing = true;
+  state.historyStatus = 200;
+  assert.equal((await read()).isPlaying, true);
+  assert.equal(historyCalls(), 1);
+  state.clock += 6000;
+  assert.equal((await read()).previous.title, "First");
+  assert.equal(historyCalls(), 2);
+});
+
+test("history is reused across live polls and refreshed after two minutes", async (t) => {
+  const { state, read } = setup(t);
+  await read();
+  for (let i = 1; i < 24; i++) {
+    state.clock += 5000;
+    assert.equal((await read()).previous.title, "Second");
+  }
+  assert.equal(state.calls.filter((c) => c.url.includes("recently-played")).length, 1);
+  state.clock += 5000;
+  state.history.items = [];
+  assert.equal((await read()).previous, null);
+  assert.equal(state.calls.filter((c) => c.url.includes("recently-played")).length, 2);
 });

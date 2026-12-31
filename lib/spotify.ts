@@ -69,17 +69,22 @@ export function createSpotifyReader(clientId: string, initialToken: string) {
   let refreshToken = initialToken;
   let accessToken = "";
   let expires = 0;
-  let retryAt = 0;
+  // Spotify applies separate quotas. History may be blocked for hours while
+  // the live player is still available.
+  const retryAt = { auth: 0, current: 0, recent: 0 };
+  let history: Recent | null | undefined;
+  let historyUntil = 0;
+  let observed: SpotifyActivity = null;
   // null is a confirmed idle player. undefined means the API is unavailable.
   type Result = ReturnType<typeof activity> | undefined;
   let inFlight: Promise<Result> | undefined;
   let snapshot: Result;
   let validUntil = 0;
 
-  function backoff(response: Response) {
+  function backoff(endpoint: keyof typeof retryAt, response: Response) {
     const wait = Number(response.headers.get("retry-after"));
-    retryAt = Math.max(
-      retryAt,
+    retryAt[endpoint] = Math.max(
+      retryAt[endpoint],
       Date.now() + (wait > 0 ? wait : response.status === 403 ? 60 : 30) * 1000,
     );
   }
@@ -90,7 +95,7 @@ export function createSpotifyReader(clientId: string, initialToken: string) {
       method: "POST",
       cache: "no-store",
       redirect: "error",
-      signal: AbortSignal.timeout(3200),
+      signal: AbortSignal.timeout(7000),
       headers: { "Content-Type": "application/x-www-form-urlencoded" },
       body: new URLSearchParams({
         client_id: clientId,
@@ -99,7 +104,7 @@ export function createSpotifyReader(clientId: string, initialToken: string) {
       }),
     });
     if (!response.ok) {
-      backoff(response);
+      backoff("auth", response);
       console.warn("Spotify authorization failed", response.status);
       return false;
     }
@@ -116,37 +121,72 @@ export function createSpotifyReader(clientId: string, initialToken: string) {
     return true;
   }
 
-  async function read<T>(path: string): Promise<T | null | undefined> {
+  async function read<T>(
+    endpoint: "current" | "recent",
+    path: string,
+  ): Promise<T | null | undefined> {
+    if (Date.now() < retryAt[endpoint]) return undefined;
     const response = await fetch("https://api.spotify.com/v1/me/player/" + path, {
       headers: { Authorization: "Bearer " + accessToken },
       cache: "no-store",
       redirect: "error",
-      signal: AbortSignal.timeout(4000),
+      signal: AbortSignal.timeout(endpoint === "current" ? 8000 : 2500),
     });
     if (response.status === 204) return null;
     if (!response.ok) {
       if (response.status === 401) accessToken = "";
-      if (response.status === 429 || response.status === 403) backoff(response);
+      if (response.status === 429 || response.status === 403) backoff(endpoint, response);
       console.warn("Spotify playback request failed", path, response.status);
       return undefined;
     }
     return response.json();
   }
 
+  async function recentPlays() {
+    if (Date.now() < historyUntil) return history;
+    const result = await read<Recent>("recent", "recently-played?limit=8").catch(() => {
+      retryAt.recent = Date.now() + 30_000;
+      return undefined;
+    });
+    if (result !== undefined) {
+      history = result;
+      // Skips are tracked by the playback history reconciler between polls.
+      historyUntil = Date.now() + 120_000;
+    }
+    return result;
+  }
+
   async function update() {
     if (!(await authorize())) return undefined;
     const [current, recent] = await Promise.all([
-      read<Current>("currently-playing").catch(() => undefined),
-      read<Recent>("recently-played?limit=8").catch(() => undefined),
+      read<Current>("current", "currently-playing").catch((error) => {
+        console.warn("Spotify live request unavailable", error?.name);
+        return undefined;
+      }),
+      recentPlays(),
     ]);
-    const track = activity(current ?? null, recent ?? null);
-    if (!track && (current === undefined || recent === undefined)) return undefined;
+    // An unavailable live endpoint is different from confirmed idle playback.
+    if (current === undefined) return undefined;
+    const track = activity(current, recent ?? null);
+    if (track?.isPlaying) {
+      observed = { ...track, isPlaying: false, listenedAt: Math.floor(Date.now() / 1000) };
+      return track;
+    }
+    // A pause shouldn't switch to an older cached song during a history outage.
+    if (
+      observed &&
+      (recent === undefined || (track && (track.listenedAt ?? 0) < (observed.listenedAt ?? 0)))
+    ) {
+      return observed;
+    }
+    if (recent === undefined) return undefined;
+    observed = null;
     return track;
   }
 
   return async function getTrack() {
     if (Date.now() < validUntil) return snapshot;
-    if (Date.now() < retryAt) return undefined;
+    if (Date.now() < retryAt.auth) return undefined;
     inFlight ??= update()
       .then((result) => {
         snapshot = result;
