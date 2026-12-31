@@ -8,6 +8,13 @@ export const scenes = {
 } as const;
 export type Scene = keyof typeof scenes;
 
+export function sceneImage(scene: Scene, dark: boolean) {
+  const src = dark ? scenes[scene].night : scenes[scene].day;
+  return matchMedia("(max-width: 520px), (max-resolution: 1dppx)").matches
+    ? src.replace(".webp", "-compact.webp")
+    : src;
+}
+
 // A single store per preference keeps the cover, menu and other tabs in sync.
 export function preference<T extends string>(key: string, initial: T, options: readonly T[]) {
   let temporary: T | undefined;

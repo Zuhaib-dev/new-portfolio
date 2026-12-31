@@ -1137,6 +1137,31 @@
   }
 }
 @media (prefers-reduced-motion: no-preference) {
+  /* Daylight rises from the horizon. Night settles from the top. */
+  html[data-theme-wipe]::view-transition {
+    pointer-events: none;
+  }
+  html[data-theme-wipe]::view-transition-group(root),
+  html[data-theme-wipe]::view-transition-old(root),
+  html[data-theme-wipe]::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+  html[data-theme-wipe]::view-transition-new(root) {
+    animation: nightfall 500ms ease-in-out both;
+  }
+  html[data-theme-wipe="light"]::view-transition-new(root) {
+    animation-name: daybreak;
+  }
+  @keyframes nightfall {
+    from { clip-path: inset(0 0 100% 0); }
+    to { clip-path: inset(0); }
+  }
+  @keyframes daybreak {
+    from { clip-path: inset(100% 0 0 0); }
+    to { clip-path: inset(0); }
+  }
+
   .profile-actions [aria-label="Toggle theme"] svg {
     animation: switch-icon 260ms var(--ease-out);
   }

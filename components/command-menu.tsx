@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
+import { useThemeSwitch } from "./theme-provider";
 import {
   ArrowDown,
   ArrowUp,
@@ -107,7 +108,8 @@ function PaletteResults({ projects, articles, close }: SearchIndex & { close: ()
   const [shortcuts, setShortcuts] = useShortcuts();
   const [snow, setSnow] = useSnow();
   const { followerType, setFollowerType } = useFollower();
-  const { resolvedTheme, setTheme } = useTheme();
+  const { resolvedTheme } = useTheme();
+  const switchTheme = useThemeSwitch();
   const { enabled, toggle } = useFeedback();
   const dark = resolvedTheme === "dark";
   const renderPage = ({ title, href, Icon, key }: (typeof navigation)[number]) => (
@@ -230,7 +232,7 @@ function PaletteResults({ projects, articles, close }: SearchIndex & { close: ()
                 ]}
                 onSelect={() => {
                   feedback("toggle");
-                  setTheme(dark ? "light" : "dark");
+                  switchTheme();
                 }}
               >
                 {dark ? <Moon /> : <Sun />}
@@ -402,7 +404,7 @@ export function CommandMenu(index: SearchIndex) {
     setOpen(value);
   }, []);
   const router = useRouter();
-  const { resolvedTheme, setTheme } = useTheme();
+  const switchTheme = useThemeSwitch();
 
   useEffect(() => {
     const show = () => changeOpen(true);
@@ -425,7 +427,7 @@ export function CommandMenu(index: SearchIndex) {
         return;
       if (key === "d" && event.shiftKey && (event.metaKey || event.ctrlKey)) {
         event.preventDefault();
-        setTheme(resolvedTheme === "dark" ? "light" : "dark");
+        switchTheme();
         return;
       }
       if (shortcuts === "off" || event.metaKey || event.ctrlKey || event.shiftKey) return;
@@ -440,9 +442,8 @@ export function CommandMenu(index: SearchIndex) {
         router.push(page.href);
       }
       if (key === "t" || key === "d") {
-        const next = resolvedTheme === "dark" ? "light" : "dark";
         feedback("toggle");
-        setTheme(next);
+        switchTheme();
       }
     }
     window.addEventListener(searchEvent, show);
@@ -451,7 +452,7 @@ export function CommandMenu(index: SearchIndex) {
       window.removeEventListener(searchEvent, show);
       document.removeEventListener("keydown", handleKey);
     };
-  }, [open, router, resolvedTheme, setTheme, changeOpen, shortcuts]);
+  }, [open, router, switchTheme, changeOpen, shortcuts]);
 
   return (
     <CommandDialog open={open} onOpenChange={changeOpen}>

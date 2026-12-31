@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useTheme } from "next-themes";
+import { prepareThemeCover, useThemeSwitch } from "./theme-provider";
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, FileText, List, Menu, Moon, Search, Sun } from "lucide-react";
 import { FeedbackToggle, feedback } from "@/components/sound-provider";
@@ -135,7 +135,7 @@ export function SectionIndex() {
 }
 
 export function ProfileActions() {
-  const { resolvedTheme, setTheme } = useTheme();
+  const switchTheme = useThemeSwitch();
   const ownCue = useRef(false);
   return (
     <div className="profile-actions">
@@ -143,10 +143,10 @@ export function ProfileActions() {
         <FileText />
       </Link>
       <button
+        onPointerEnter={() => prepareThemeCover()}
         onClick={() => {
-          const theme = resolvedTheme === "dark" ? "light" : "dark";
           feedback("toggle");
-          setTheme(theme);
+          switchTheme();
         }}
         aria-label="Toggle theme"
         title="Toggle theme"

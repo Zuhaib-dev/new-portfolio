@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Pause, Play, Snowflake } from "lucide-react";
-import { scenes, useScene, useSnow } from "@/hooks/use-appearance";
+import { sceneImage, useScene, useSnow } from "@/hooks/use-appearance";
 import { feedback } from "./sound-provider";
 import Snowfall from "./snowfall";
 
@@ -142,10 +142,7 @@ export default function LakeCover({ wish }: { wish: number }) {
     // Allow the saved preference to hydrate before requesting another scene.
     const frame = requestAnimationFrame(async () => {
       const next = new Image();
-      const src = root.classList.contains("dark") ? scenes[scene].night : scenes[scene].day;
-      next.src = matchMedia("(max-width: 520px), (max-resolution: 1dppx)").matches
-        ? src.replace(".webp", "-compact.webp")
-        : src;
+      next.src = sceneImage(scene, root.classList.contains("dark"));
       try {
         await next.decode();
       } catch {
