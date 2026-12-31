@@ -224,12 +224,8 @@ export default function Header() {
           Blog
         </Link>
       </nav>
-      <button
-        className="open-search"
-        onClick={openSearch}
-        aria-label="Search portfolio"
-        aria-haspopup="dialog"
-      >
+      <button className="open-search" onClick={openSearch} aria-haspopup="dialog">
+        <span className="sr-only">Search portfolio</span>
         <Search size={16} />
         <SearchShortcut />
       </button>

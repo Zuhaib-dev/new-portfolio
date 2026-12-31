@@ -17,7 +17,7 @@ export function LakeTicket({
   const rotateY = useSpring(y, { stiffness, damping });
   const reduce = useReducedMotion();
   const mask = useId().replace(/:/g, "");
-  const art = sunrise ? "/dal-lake-morning.webp" : "/dal-lake.webp";
+  const art = sunrise ? "/dal-lake-morning-compact.webp" : "/dal-lake-compact.webp";
   return (
     <motion.div
       style={{ width: "100%", maxWidth: 434, margin: "auto", perspective: 1200 }}

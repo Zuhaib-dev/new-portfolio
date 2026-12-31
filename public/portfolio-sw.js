@@ -6,10 +6,11 @@ const assets = prefix + "assets-" + version;
 const core = ["/", "/blogs", "/projects", "/resume"];
 const files = [
   "/offline.html",
-  "/ladakh-night.webp",
-  "/ladakh-day.webp",
-  "/dal-lake.webp",
-  "/dal-lake-morning.webp",
+  "/ladakh-night-compact.webp",
+  "/ladakh-day-compact.webp",
+  "/dal-lake-compact.webp",
+  "/dal-lake-morning-compact.webp",
+  "/dal-lake-sleeve.webp",
   "/profilePic.webp",
   "/projects/flourish-ui.webp",
   "/projects/traceora.webp",
@@ -78,6 +79,11 @@ async function staticFile(request) {
     if (url.pathname === "/_next/image") {
       const original = await cache.match(url.searchParams.get("url"), { ignoreVary: true });
       if (original) return original;
+    }
+    const compact = url.pathname.replace(/\.webp$/, "-compact.webp");
+    if (files.includes(compact)) {
+      const fallback = await cache.match(compact, { ignoreVary: true });
+      if (fallback) return fallback;
     }
     throw error;
   }

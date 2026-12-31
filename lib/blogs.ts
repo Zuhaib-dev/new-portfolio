@@ -267,7 +267,7 @@ Zuhaib Rashid is a Full Stack Developer specializing in React, Next.js, and Type
 <p>Why? Because Lighthouse checks whether a human on a 4G mobile device can view rendered pixels within 2.5 seconds. It does not check if an LLM can understand your site's data flow, whether dynamic hydration breaks headless DOM parsers, or whether your forms are protected against bot hallucination.</p>
 
 <div class="my-8 p-6 rounded-2xl bg-gradient-to-br from-violet-500/10 to-blue-500/10 border border-violet-500/20">
-  <h4 class="text-lg font-bold text-violet-400 mb-2">⚡ The Rise of Agentic Audit Platforms</h4>
+  <h3 class="text-lg font-bold text-[var(--lake)] mb-2">⚡ The Rise of Agentic Audit Platforms</h3>
   <p class="text-sm text-muted-foreground leading-relaxed">
     Platforms like <strong>is-agentic.org</strong>, <strong>ora.ai</strong>, and <strong>AI Readiness Indexers</strong> have emerged to test how seamlessly AI agents can crawl, reason about, and interact with your web application.
   </p>

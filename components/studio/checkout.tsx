@@ -163,7 +163,7 @@ export function Checkout() {
         </div>
         <button
           className="solid"
-          disabled={busy}
+          aria-disabled={busy}
           onClick={() => (success ? reset(false) : checkout(sold ? true : sunrise))}
         >
           {busy ? (
@@ -227,7 +227,7 @@ export function Checkout() {
               <li key={i} className={e ? "captured" : ""}>
                 <button
                   disabled={!e}
-                  aria-expanded={open}
+                  aria-expanded={!!e && open}
                   onClick={() => {
                     setDetail(open ? null : i);
                     feedback(open ? "collapse" : "expand");

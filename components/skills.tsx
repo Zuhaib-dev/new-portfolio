@@ -113,7 +113,7 @@ export default function Skills() {
           <ul>
             {skills.map(({ icon, name }) => (
               <li key={name}>
-                {icon}
+                <span aria-hidden>{icon}</span>
                 {name}
               </li>
             ))}

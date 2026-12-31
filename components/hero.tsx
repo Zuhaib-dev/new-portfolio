@@ -114,7 +114,7 @@ export default function Hero() {
                 target="_blank"
                 rel="noreferrer"
               >
-                <Icon />
+                <Icon aria-hidden />
               </a>
             ))}
           </nav>

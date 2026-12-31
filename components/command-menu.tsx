@@ -20,6 +20,7 @@ import {
   FolderOpen,
   GraduationCap,
   House,
+  Keyboard,
   Laptop,
   Mail,
   Monitor,
@@ -39,7 +40,7 @@ import {
   Volume2,
   VolumeX,
 } from "lucide-react";
-import { scenes, useScene, useSnow, type Scene } from "@/hooks/use-appearance";
+import { scenes, useScene, useSnow, useShortcuts, type Scene } from "@/hooks/use-appearance";
 import { socialLinks } from "@/lib/social-links";
 import { useFollower, type FollowerType } from "@/hooks/use-follower";
 import { feedback, useFeedback } from "./sound-provider";
@@ -94,7 +95,7 @@ export function openSearch() {
 export function SearchShortcut() {
   const [apple, setApple] = useState(true);
   useEffect(() => setApple(/Mac|iPad|iPhone/.test(navigator.platform)), []);
-  return <kbd aria-hidden>{apple ? "⌘" : "Ctrl"} K</kbd>;
+  return <kbd>{apple ? "⌘" : "Ctrl"} K</kbd>;
 }
 
 function PaletteResults({ projects, articles, close }: SearchIndex & { close: () => void }) {
@@ -103,6 +104,7 @@ function PaletteResults({ projects, articles, close }: SearchIndex & { close: ()
   const input = useRef<HTMLInputElement>(null);
   const list = useRef<HTMLDivElement>(null);
   const [scene, setScene] = useScene();
+  const [shortcuts, setShortcuts] = useShortcuts();
   const [snow, setSnow] = useSnow();
   const { followerType, setFollowerType } = useFollower();
   const { resolvedTheme, setTheme } = useTheme();
@@ -120,7 +122,7 @@ function PaletteResults({ projects, articles, close }: SearchIndex & { close: ()
     >
       <Icon />
       <span>{title}</span>
-      {key && <kbd>{key.toUpperCase()}</kbd>}
+      {key && shortcuts === "on" && <kbd>{key.toUpperCase()}</kbd>}
     </CommandItem>
   );
   const showAppearance = () => {
@@ -201,7 +203,7 @@ function PaletteResults({ projects, articles, close }: SearchIndex & { close: ()
                   >
                     <Image
                       key={dark ? "night" : "day"}
-                      src={dark ? option.night : option.day}
+                      src={(dark ? option.night : option.day).replace(".webp", "-compact.webp")}
                       alt=""
                       width={240}
                       height={80}
@@ -276,6 +278,18 @@ function PaletteResults({ projects, articles, close }: SearchIndex & { close: ()
                 <span aria-hidden className="preference-switch" data-on={enabled} />
               </CommandItem>
             </CommandGroup>
+            <CommandGroup heading="Accessibility">
+              <CommandItem
+                value="Single-key shortcuts"
+                keywords={["appearance", "keyboard", "settings", "accessibility", "hotkeys"]}
+                onSelect={() => setShortcuts(shortcuts === "on" ? "off" : "on")}
+              >
+                <Keyboard />
+                <span>Single-key shortcuts</span>
+                <span className="setting-value">{shortcuts === "on" ? "On" : "Off"}</span>
+                <span aria-hidden className="preference-switch" data-on={shortcuts === "on"} />
+              </CommandItem>
+            </CommandGroup>
             <CommandGroup heading="Cursor companion">
               {followers.map(([value, title]) => (
                 <CommandItem
@@ -308,7 +322,10 @@ function PaletteResults({ projects, articles, close }: SearchIndex & { close: ()
               <Palette />
               <span>Appearance</span>
               <Image
-                src={dark ? scenes[scene].night : scenes[scene].day}
+                src={(dark ? scenes[scene].night : scenes[scene].day).replace(
+                  ".webp",
+                  "-compact.webp",
+                )}
                 alt=""
                 width={72}
                 height={24}
@@ -378,6 +395,7 @@ function PaletteResults({ projects, articles, close }: SearchIndex & { close: ()
 }
 
 export function CommandMenu(index: SearchIndex) {
+  const [shortcuts] = useShortcuts();
   const [open, setOpen] = useState(false);
   const changeOpen = useCallback((value: boolean) => {
     feedback(value ? "expand" : "collapse");
@@ -396,7 +414,7 @@ export function CommandMenu(index: SearchIndex) {
         if (!event.repeat) changeOpen(!open);
         return;
       }
-      if (open || event.metaKey || event.ctrlKey || event.repeat || event.shiftKey) return;
+      if (open || event.repeat) return;
       if (
         event.target instanceof HTMLElement &&
         (event.target.isContentEditable ||
@@ -405,6 +423,12 @@ export function CommandMenu(index: SearchIndex) {
           ))
       )
         return;
+      if (key === "d" && event.shiftKey && (event.metaKey || event.ctrlKey)) {
+        event.preventDefault();
+        setTheme(resolvedTheme === "dark" ? "light" : "dark");
+        return;
+      }
+      if (shortcuts === "off" || event.metaKey || event.ctrlKey || event.shiftKey) return;
       if (key === "/") {
         event.preventDefault();
         changeOpen(true);
@@ -415,7 +439,7 @@ export function CommandMenu(index: SearchIndex) {
         if (page.href.includes("#")) feedback("section");
         router.push(page.href);
       }
-      if (key === "t") {
+      if (key === "t" || key === "d") {
         const next = resolvedTheme === "dark" ? "light" : "dark";
         feedback("toggle");
         setTheme(next);
@@ -427,7 +451,7 @@ export function CommandMenu(index: SearchIndex) {
       window.removeEventListener(searchEvent, show);
       document.removeEventListener("keydown", handleKey);
     };
-  }, [open, router, resolvedTheme, setTheme, changeOpen]);
+  }, [open, router, resolvedTheme, setTheme, changeOpen, shortcuts]);
 
   return (
     <CommandDialog open={open} onOpenChange={changeOpen}>

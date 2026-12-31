@@ -45,6 +45,7 @@ export async function highlightBlogContent(html: string): Promise<string> {
     const highlighted = highlighter.codeToHtml(code, {
       lang: safeLang,
       theme: "github-dark",
+      colorReplacements: { "#6a737d": "#9ba7b5" },
     });
 
     // Wrap with our custom styles
@@ -53,7 +54,7 @@ export async function highlightBlogContent(html: string): Promise<string> {
     <span class="w-3 h-3 rounded-full bg-red-500/70"></span>
     <span class="w-3 h-3 rounded-full bg-yellow-500/70"></span>
     <span class="w-3 h-3 rounded-full bg-green-500/70"></span>
-    <span class="ml-2 text-xs text-white/30 font-mono">${lang}</span>
+    <span class="ml-2 text-xs text-white/70 font-mono">${lang}</span>
   </div>
   ${highlighted}
 </div>`;

@@ -50,7 +50,7 @@ export default function AboutClient() {
       <nav aria-label="Social profiles" className="mt-8">
         {profiles.map(({ title, href, icon: Icon }) => (
           <a key={href} className="directory-link" href={href} target="_blank" rel="noreferrer">
-            <Icon size={18} /> <strong>{title}</strong>
+            <Icon size={18} aria-hidden /> <strong>{title}</strong>
             <ArrowUpRight size={14} />
           </a>
         ))}

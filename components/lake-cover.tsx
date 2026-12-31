@@ -139,18 +139,25 @@ export default function LakeCover({ wish }: { wish: number }) {
     if ((root.dataset.cover ?? "ladakh") === scene) return;
     // Wait for the chosen image before fading out the visible scene.
     let cancelled = false;
-    const next = new Image();
-    next.src = root.classList.contains("dark") ? scenes[scene].night : scenes[scene].day;
-    next
-      .decode()
-      .then(() => {
-        if (!cancelled) root.dataset.cover = scene;
-      })
-      .catch(() => {
-        if (!cancelled && next.complete && next.naturalWidth) root.dataset.cover = scene;
-      });
+    // Allow the saved preference to hydrate before requesting another scene.
+    const frame = requestAnimationFrame(async () => {
+      const next = new Image();
+      const src = root.classList.contains("dark") ? scenes[scene].night : scenes[scene].day;
+      next.src = matchMedia("(max-width: 520px), (max-resolution: 1dppx)").matches
+        ? src.replace(".webp", "-compact.webp")
+        : src;
+      try {
+        await next.decode();
+      } catch {
+        if (!next.naturalWidth) return;
+      }
+      if (cancelled) return;
+      cover.current?.setAttribute("data-switched", "");
+      root.dataset.cover = scene;
+    });
     return () => {
       cancelled = true;
+      cancelAnimationFrame(frame);
     };
   }, [scene]);
 

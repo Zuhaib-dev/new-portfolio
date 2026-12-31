@@ -123,6 +123,7 @@ export function ProjectCard({
           return tech ? (
             <li key={tag} title={tech.label}>
               <tech.icon
+                aria-hidden
                 style={{
                   color: tech.color,
                 }}
@@ -139,7 +140,7 @@ export function ProjectCard({
           ({ href, label, Icon }) =>
             href && (
               <a key={label} href={href} target="_blank" rel="noreferrer">
-                <Icon size={14} />
+                <Icon size={14} aria-hidden />
                 {label}
               </a>
             ),

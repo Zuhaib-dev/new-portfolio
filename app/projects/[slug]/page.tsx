@@ -150,7 +150,6 @@ export default async function ProjectCaseStudy({ params }: Props) {
         </Link>
       )}
       <ArticleOutline items={items} />
-      <ProjectQuickstart slug={project.slug} quickstart={project.quickstart} />
 
       {/* Case Study Content */}
       <article className="prose dark:prose-invert max-w-none prose-h2:font-semibold prose-h2:tracking-tight prose-a:text-[var(--lake)]">
@@ -189,6 +188,7 @@ export default async function ProjectCaseStudy({ params }: Props) {
           }}
         />
       </article>
+      <ProjectQuickstart slug={project.slug} quickstart={project.quickstart} />
     </div>
   );
 }

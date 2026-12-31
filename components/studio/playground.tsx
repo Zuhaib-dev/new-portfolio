@@ -185,7 +185,7 @@ export function Playground({ sources }: { sources: Record<Example, string> }) {
           <>
             {" "}
             Save{" "}
-            <a download href="/dal-lake.webp">
+            <a download href="/dal-lake-compact.webp">
               the lake image
             </a>{" "}
             in your public folder.

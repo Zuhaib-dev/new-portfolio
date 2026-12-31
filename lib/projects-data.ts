@@ -18,7 +18,7 @@ export interface Project {
 }
 
 export const projects: Project[] = [
-  // ── Top 4 shown on homepage ──────────────────────────────────────────────
+  // ── First two shown on homepage ──────────────────────────────────────────────
   {
     slug: "flourish-ui",
     title: "Flourish UI",
@@ -59,12 +59,15 @@ export const projects: Project[] = [
       ],
     },
     content: `
-<h2>A component library shaped by digital craft</h2>
-<p><strong>Flourish UI</strong> is an ongoing exploration of polished, tactile interface design. Its collection includes 65 components and design experiments for modern web applications.</p>
-<h2>Made to feel interactive</h2>
-<p>Components combine React and Next.js with Tailwind CSS, Framer Motion, and WebGL. The collection ranges from expressive text and shader effects to navigation, galleries, forms, dashboards, and editorial layouts.</p>
-<h2>Explore and build</h2>
-<p>Browse the live library to preview the components, or visit the open-source repository to explore the implementation and contribute.</p>
+<h2>How far should a ticket tilt?</h2>
+<p>In the <a href="/playground">playground</a>, move the pointer from the middle of the Dal Lake ticket to a corner. Then move it off the ticket. I spent as much time thinking about how the ticket settles back onto the page as I did about the tilt.</p>
+<p>I adapted this example from the Admit One ticket in Flourish UI. The artwork and the booking details are specific to Kashmir. The part I wanted someone else to be able to reuse was the response to their hand.</p>
+<h2>Two springs and a flat surface</h2>
+<p>I measure the pointer against the outer wrapper, which stays flat while the ticket rotates inside it. If I measured the rotating card itself, the bounds would move under the pointer. Each axis gets its own spring. The default tilt is 12 degrees, with stiffness set to 230 and damping to 21.</p>
+<p>Try lowering the damping to 8 and replaying the motion. Watch the edge of the ticket as it comes to rest. You can send someone the link with those settings intact. On a touch screen, dragging across the ticket still scrolls the page. The ticket also respects reduced motion.</p>
+<h2>What you get when you install it</h2>
+<p>I chose to distribute editable source through a shadcn registry. That lets you change the markup or replace the animation entirely. The tradeoff is that you’ll need to review upstream fixes and merge the ones you want.</p>
+<p>You can copy the ticket directly from the playground. The quickstart below walks through a second example, Botanical Pixel Dispersion, using the registry.</p>
     `.trim(),
   },
   {
@@ -103,22 +106,18 @@ export const projects: Project[] = [
       ],
     },
     content: `
-<h2>Runtime intelligence for modern apps</h2>
-<p><strong>Traceora</strong> records browser and backend events in a bounded local timeline. Pass a trace handle to <code>trace.fetch()</code> to connect an interaction with its request under a shared trace ID.</p>
-<h2>Developer focused diagnostics</h2>
-<ul>
-  <li><strong>Browser diagnostics:</strong> Capture network timing, errors, route changes, and component lifecycle events in local DevTools.</li>
-  <li><strong>IDE navigation and network mocking:</strong> Jump from an error to its source location, or intercept a request and simulate responses.</li>
-  <li><strong>Portable reports:</strong> Export versioned, sanitized diagnostic reports for offline inspection or CI.</li>
-  <li><strong>Playwright support:</strong> Attach browser timelines to failed and flaky tests.</li>
-  <li><strong>Performance clues:</strong> Correlate render, network, and database timings with evidence-linked investigation suggestions.</li>
-  <li><strong>OpenTelemetry bridge:</strong> Convert events to spans or load OTLP-style spans into the local timeline.</li>
-  <li><strong>Framework packages:</strong> React bindings, Next.js App Router diagnostics, Vite component instrumentation, Express middleware, and Node.js integrations.</li>
-</ul>
-<h2>Packages</h2>
-<p>The ecosystem includes <code>@traceora/core</code>, <code>@traceora/react</code>, <code>@traceora/next</code>, <code>@traceora/vite-plugin</code>, <code>@traceora/express</code>, <code>@traceora/node</code>, and <code>@traceora/playwright</code>. The core package is available on npm.</p>
-<h2>Privacy-aware by default</h2>
-<p>Development instrumentation is enabled by default. The event buffer keeps the latest 1,000 events, and request bodies and headers are not captured unless explicitly enabled. Performance suggestions are investigation clues, not automatic diagnoses.</p>
+<h2>Why did the booking fail?</h2>
+<p>Try booking the sunset shikara in <a href="/lab">the Lab</a>. You’ll get a 409. The part I care about is one row above the response in the timeline. SQLite ran the update and changed zero rows.</p>
+<p>That’s the question I built Traceora to answer. When a button leaves me staring at an error, I want to know which request it sent and what the server did with it. Matching timestamps across a browser tab and a terminal gets messy as soon as two requests overlap.</p>
+<h2>Following one click</h2>
+<p>I start a trace in the click handler and call <code>trace.fetch()</code> on that handle. The route receives the trace ID and returns it with the query duration and the number of rows changed. The Lab checks the ID before adding that database event to the timeline.</p>
+<p>The query only subtracts a seat when <code>seats &gt; 0</code>. Sunset starts empty. Choose <strong>Try sunrise</strong> and the same query changes one row. The server returns 201 and the ticket updates. Each request gets its own in-memory database so the next visitor can run the same experiment.</p>
+<h2>What goes in a bug report?</h2>
+<p>Choose <strong>Export JSON</strong> after either attempt. You’ll find five events with one trace ID, from the click through the update on screen. The network duration includes the time spent waiting for the server, so adding the query duration to it would count that time twice.</p>
+<p>In a development app, Traceora keeps the latest 1,000 events locally by default and leaves out request bodies and headers unless you opt in. You can reopen a sanitized report offline or attach one to a failed Playwright test. Review the report before sharing it, especially if you’ve added custom data.</p>
+<h2>Using the timeline in another app</h2>
+<p>The React and Vite packages below add the browser timeline. From DevTools you can mock a request or jump from an error to its source. The Next.js, Express and Node packages cover server instrumentation. If your team already uses OpenTelemetry, the bridge can export spans or bring them into the local timeline.</p>
+<p>I wrote more about the design in <a href="/blogs/why-i-built-traceora">Why I Built Traceora</a>.</p>
     `.trim(),
   },
   {
@@ -132,23 +131,13 @@ export const projects: Project[] = [
     githubUrl: "https://github.com/zuhaib-dev/HealOS",
     label: "In development",
     content: `
-<h2>Streamlining Healthcare Operations</h2>
-<p>HealOS is a comprehensive, centralized platform designed to streamline healthcare operations. Whether it's managing patient records, scheduling appointments, or handling staff rosters and billing, HealOS provides a sleek, intuitive, and highly responsive interface to make hospital administration effortless.</p>
-
-<h2>Frontend Architecture</h2>
-<ul>
-  <li><strong>Core:</strong> Next.js 15 (App Router) & React 19 with strict client/server component separation.</li>
-  <li><strong>Styling & UI:</strong> Tailwind CSS v4 using modern logical properties, custom Emerald Prestige Design System, and Framer Motion.</li>
-  <li><strong>State & Data:</strong> Zustand for global state and TanStack React Query for server state caching.</li>
-</ul>
-
-<h2>Backend Infrastructure</h2>
-<ul>
-  <li><strong>API & Runtime:</strong> Node.js & Express.js written in strictly typed TypeScript.</li>
-  <li><strong>Database:</strong> MongoDB & Mongoose for NoSQL data modeling.</li>
-  <li><strong>Real-time:</strong> Socket.io for immediate clinical updates via Pub/Sub.</li>
-  <li><strong>Integrations:</strong> JWT for Role-Based Access Control (RBAC) and Razorpay API for online billing.</li>
-</ul>
+<h2>When an appointment moves</h2>
+<p>Moving a visit to Friday sounds simple until you look at the other screens involved. Is the staff member working that day? Which appointment belongs on the patient record? I’m building HealOS around the work a receptionist has to do while someone is waiting at the desk.</p>
+<h2>Who owns the schedule?</h2>
+<p>I split the Next.js dashboard state by who can change it. Zustand holds choices local to the interface. React Query caches the records the Express API reads from MongoDB. That gives me a place to refresh a schedule without losing what someone has selected on screen.</p>
+<h2>Two desks, one appointment</h2>
+<p>Socket.io carries updates between sessions. The test I care about as development continues is what happens when one desk goes offline, another edits the booking and the first reconnects. That first screen needs to catch up even if it missed the original event.</p>
+<p>The same dashboard brings staff schedules and patient records together with Razorpay billing. Access depends on the signed-in staff member’s role.</p>
     `.trim(),
   },
   {
@@ -161,101 +150,66 @@ export const projects: Project[] = [
     demoUrl: "https://rydexx.netlify.app/",
     githubUrl: "https://github.com/zuhaib-dev/rydex",
     content: `
-<h2>The Vision</h2>
-<p>Finding a reliable, fast, and affordable vehicle rental shouldn't require jumping through hoops. I built <strong>Rydexx</strong> to act as the ultimate middleman between vehicle owners and renters, bringing the "Uber" experience to standard long-term and short-term rentals.</p>
-
-<h2>Architecture & Tech Stack</h2>
-<p>Rydexx is built to scale. I chose <strong>Next.js</strong> for its superior routing and server-side rendering capabilities, ensuring the platform is incredibly fast and SEO-optimized.</p>
-<ul>
-  <li><strong>Authentication:</strong> Handled securely by <strong>Auth.js (NextAuth)</strong>, offering seamless credential and social logins.</li>
-  <li><strong>Database:</strong> <strong>MongoDB</strong> provides the flexible schema needed to handle diverse vehicle types, booking histories, and user profiles.</li>
-  <li><strong>Media Storage:</strong> All vehicle images and user avatars are instantly uploaded and optimized via <strong>Cloudinary</strong>.</li>
-  <li><strong>Real-time Comm:</strong> Integrated <strong>ZegoCloud</strong> for potential real-time chat/support features between renters and owners.</li>
-</ul>
-
-<h2>Overcoming Challenges</h2>
-<p>The biggest hurdle was managing the booking state and preventing double-bookings. I implemented a robust date-range checking system using MongoDB queries to ensure a vehicle's calendar is locked the moment a transaction is initiated.</p>
-<p>The UI relies heavily on <strong>Tailwind CSS</strong> and <strong>Framer Motion</strong> to give users a premium, native-app feel right in their browser.</p>
+<h2>Is the car free for the whole weekend?</h2>
+<p>Imagine a car booked for Saturday. A renter asking for Friday through Sunday can pick two dates that look free and still run into a conflict. I built the availability check around the full rental period.</p>
+<h2>Checking for overlap</h2>
+<p>Rydexx checks the requested range against bookings for that vehicle in MongoDB. Looking for overlap catches the Saturday booking even when it falls entirely inside the proposed rental. The same check applies to a bike, car or truck.</p>
+<h2>Where the calendar stops helping</h2>
+<p>The Next.js listing shows the owner’s photos from Cloudinary. Auth.js identifies the person making the request. The tricky case is two signed-in renters looking at the same open dates. Both calendars can be accurate when they load, which is why I also check availability during booking.</p>
     `.trim(),
   },
   {
     slug: "resumind",
     title: "Resumind",
     description:
-      "A full-stack AI resume builder leveraging GPT-3.5 to generate optimized, role-specific content with instant editing and export features.",
+      "Draft a résumé for a specific role, edit the wording in a live preview and export an A4 PDF.",
     image: "/projects/resumind.webp",
     tags: ["Next.js", "TypeScript", "Tailwind CSS", "React"],
     demoUrl: "https://resumind-ebon.vercel.app/",
     githubUrl: "https://github.com/Zuhaib-dev/Resumind",
     content: `
-<h2>The Problem</h2>
-<p>Crafting a resume that actually gets past Applicant Tracking Systems (ATS) is a nightmare for most job seekers. They spend hours formatting Word documents instead of focusing on their actual achievements. <strong>Resumind</strong> was born to automate this entirely.</p>
-
-<h2>How It Works</h2>
-<p>Under the hood, Resumind uses the <strong>OpenAI GPT-3.5 API</strong>. Users input their raw experiences, skills, and the specific job role they are targeting. The AI then processes this data, extracting key metrics and rewriting bullet points to be action-oriented and ATS-friendly.</p>
-
-<h2>Technical Implementation</h2>
-<ul>
-  <li><strong>Frontend:</strong> Built entirely in <strong>React</strong> and <strong>Next.js</strong>, offering a blazingly fast, client-side editor where users see their resume update in real-time.</li>
-  <li><strong>State Management:</strong> Complex form states are managed efficiently to ensure the live preview never lags, even with heavy text inputs.</li>
-  <li><strong>Export:</strong> Implemented a robust PDF generation engine that takes the DOM node of the resume preview and cleanly exports it to a perfectly formatted A4 PDF.</li>
-</ul>
-
-<h2>The Result</h2>
-<p>A completely frictionless tool that takes a user from a blank screen to an interview-ready PDF in under 5 minutes.</p>
+<h2>One project, two job applications</h2>
+<p>For a frontend role I’d lead with what I built on screen. For a backend role I might lead with the query behind it. I wanted to reuse the same project notes without spending another evening adjusting a document layout.</p>
+<h2>Keeping the draft editable</h2>
+<p>Resumind sends the experience, skills and target role to GPT-3.5 for a first draft. The React editor puts the wording beside a live preview. That makes it easy to cut a vague sentence or replace a suggested number with one you can actually back up.</p>
+<h2>The last line on the page</h2>
+<p>A single extra line can push a heading onto a second page. I use the rendered preview as the source for the A4 PDF so you can see where a shorter bullet would help before you export.</p>
     `.trim(),
   },
   {
     slug: "roomify",
     title: "Roomify",
     description:
-      "AI-powered architectural visualization SaaS that transforms 2D floor plans into photorealistic 3D renders. Powered by Claude & Gemini with permanent hosting, KV storage, and a global community feed.",
+      "Turn a 2D floor plan into a concept render with Claude and Gemini, then share it in a community feed.",
     image: "/projects/roomify.webp",
     tags: ["React", "Vite", "TypeScript", "Tailwind CSS", "Puter", "Claude", "Gemini"],
     demoUrl: "https://airoomify.netlify.app/",
     githubUrl: "https://github.com/Zuhaib-dev/Roomify",
     content: `
-<h2>Redefining Architectural Visualization</h2>
-<p>For decades, turning a flat 2D floor plan into a 3D visualization required expensive software like AutoCAD or SketchUp, plus hours of manual modeling. <strong>Roomify</strong> democratizes this process using cutting-edge generative AI.</p>
-
-<h2>The AI Engine</h2>
-<p>The core innovation of Roomify is its multi-model AI approach. It leverages both <strong>Claude</strong> and <strong>Gemini</strong> to analyze uploaded 2D floor plans. The AI understands spatial relationships, wall placements, and room types, and then generates stunning, photorealistic 3D interior renders.</p>
-
-<h2>Infrastructure & Hosting</h2>
-<p>Roomify utilizes <strong>Puter.js</strong> for its backend architecture. This provided an incredible advantage:</p>
-<ul>
-  <li><strong>Permanent Hosting:</strong> Ensuring the app remains live without continuous DevOps maintenance.</li>
-  <li><strong>KV Storage:</strong> Fast, globally distributed key-value storage keeps track of user generations and the global community feed.</li>
-  <li><strong>Global Feed:</strong> Users can publish their best generations to a Pinterest-style community board.</li>
-</ul>
-
-<h2>Why Vite?</h2>
-<p>I chose <strong>Vite</strong> + <strong>React</strong> for the frontend because the application relies heavily on massive image processing and complex state. Vite's instant HMR (Hot Module Replacement) made the development cycle incredibly fast.</p>
+<h2>What would this room feel like?</h2>
+<p>I can read the dimensions of a living room on a plan and still have trouble picturing the walk between the sofa and the door. I built Roomify to get a first impression of that space from a floor plan.</p>
+<h2>From a plan to a render</h2>
+<p>The React app takes a 2D plan and uses Claude and Gemini to interpret the layout and generate an interior view. I’d compare the doors and windows in the result with the original drawing first. An image can look convincing even when the model has moved a doorway.</p>
+<h2>Saving a version worth discussing</h2>
+<p>Puter’s key-value store keeps track of generations and the community feed. You can publish a render to show someone the look you have in mind. For exact dimensions, I’d still use the original plan.</p>
     `.trim(),
   },
   {
     slug: "carepulse",
     title: "CarePulse",
     description:
-      "A real-time healthcare dashboard for hospitals, tracking patient vitals via API integrations and providing automated, actionable alerts to healthcare professionals.",
+      "A dashboard prototype that shows how incoming patient readings trigger alerts alongside historical data.",
     image: "/projects/carepulse.webp",
     tags: ["React.js", "Nextjs", "Tailwind CSS", "Typescript", "Appwrite"],
     demoUrl: "https://hms-seven-green.vercel.app/",
     githubUrl: "https://github.com/Zuhaib-dev/HMS",
     content: `
-<h2>Modernizing Healthcare Operations</h2>
-<p>Hospitals generate thousands of data points per minute, but much of that data is siloed. <strong>CarePulse</strong> is designed as a centralized, real-time command center for healthcare professionals to monitor patient vitals, manage appointments, and track critical alerts.</p>
-
-<h2>Backend as a Service (BaaS) with Appwrite</h2>
-<p>To ensure HIPAA-level security and real-time capabilities without writing a massive custom backend, I utilized <strong>Appwrite</strong>. It handles:</p>
-<ul>
-  <li><strong>Secure Authentication:</strong> Role-based access control ensuring doctors only see relevant patient data.</li>
-  <li><strong>Real-time Databases:</strong> When a patient's vitals cross a dangerous threshold, the database pushes a real-time event directly to the Next.js frontend, triggering a dashboard alert instantly.</li>
-  <li><strong>Storage:</strong> Securely holding medical documents and patient history files.</li>
-</ul>
-
-<h2>The Dashboard Experience</h2>
-<p>The UI is heavily data-driven. Using <strong>Tailwind CSS</strong>, I designed a dark-mode optimized dashboard that reduces eye strain for nurses working night shifts. The layout prioritizes the most critical data (active emergencies) while allowing deep dives into historical patient metrics.</p>
+<h2>What changed since I last looked?</h2>
+<p>I built CarePulse to explore how a dashboard can show incoming readings while keeping the patient’s history within reach. An alert needs enough context for the person looking at it to understand which reading changed.</p>
+<h2>From a database update to an alert</h2>
+<p>Appwrite handles sign-in, role-based access and document storage. The Next.js interface subscribes to database updates. When a reading crosses a configured threshold, the dashboard surfaces the alert alongside the patient’s other information.</p>
+<h2>What the demo can show</h2>
+<p>The demo shows the path from a new reading to a visible alert. A separate question is what happens if updates stop arriving. Before using a system like this in practice, I’d want to test how clearly it distinguishes an old reading from a fresh one after a connection drops.</p>
     `.trim(),
   },
   // ── Extra projects shown on /projects page ───────────────────────────────

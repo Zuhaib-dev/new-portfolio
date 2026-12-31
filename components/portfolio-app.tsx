@@ -17,11 +17,15 @@ export default function PortfolioApp() {
 
   useEffect(() => {
     if (process.env.NODE_ENV !== "production" || !("serviceWorker" in navigator)) return;
-    void navigator.serviceWorker
-      .register("/portfolio-sw.js", { scope: "/", updateViaCache: "none" })
-      .catch(() => {
-        // Storage restrictions must never prevent browsing.
-      });
+    function register() {
+      void navigator.serviceWorker
+        .register("/portfolio-sw.js", { scope: "/", updateViaCache: "none" })
+        .catch(() => {
+          // Storage restrictions must never prevent browsing.
+        });
+    }
+    if (document.readyState === "complete") register();
+    else window.addEventListener("load", register, { once: true });
 
     // The router normally requests a data stream. Offline, use the cached HTML instead.
     function followOffline(event: MouseEvent) {
@@ -49,7 +53,10 @@ export default function PortfolioApp() {
       location.assign(anchor.href);
     }
     document.addEventListener("click", followOffline, true);
-    return () => document.removeEventListener("click", followOffline, true);
+    return () => {
+      window.removeEventListener("load", register);
+      document.removeEventListener("click", followOffline, true);
+    };
   }, []);
 
   useEffect(() => {

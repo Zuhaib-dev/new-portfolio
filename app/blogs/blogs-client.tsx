@@ -35,7 +35,7 @@ export default function BlogsClient({ blogs }: { blogs: Post[] }) {
   return (
     <>
       <div className="archive-options">
-        <a href="/rss.xml" aria-label="Subscribe via RSS">
+        <a href="/rss.xml">
           <Rss size={14} />
           RSS feed
         </a>

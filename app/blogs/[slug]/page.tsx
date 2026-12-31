@@ -172,7 +172,7 @@ export default async function BlogPostPage({ params }: Props) {
                 "height",
                 "loading",
               ],
-              pre: ["class", "data-language"],
+              pre: ["class", "data-language", { name: "tabindex", values: ["0"] }],
               code: ["class", "data-language"],
             },
             allowedSchemes: ["https", "http", "mailto"],
@@ -189,6 +189,10 @@ export default async function BlogPostPage({ params }: Props) {
           font-size: 0.875rem;
           line-height: 1.7;
           overflow-x: auto;
+        }
+        .code-block pre:focus-visible {
+          outline: 2px solid #93c5fd;
+          outline-offset: -3px;
         }
         .code-block .shiki code {
           background: transparent !important;

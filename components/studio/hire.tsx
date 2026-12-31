@@ -57,7 +57,7 @@ function Postcard() {
     <button
       className="postcard"
       type="button"
-      aria-label={day ? "Show Dal Lake at night" : "Show Dal Lake at sunrise"}
+      title={day ? "Show Dal Lake at night" : "Show Dal Lake at sunrise"}
       onClick={() => {
         setDay(!day);
         feedback("toggle");

@@ -25,8 +25,8 @@ function Cover({ track }: { track: Playback | null }) {
       height={60}
       alt=""
       onError={(event) => {
-        if (event.currentTarget.getAttribute("src") !== "/dal-lake.webp") {
-          event.currentTarget.src = "/dal-lake.webp";
+        if (event.currentTarget.getAttribute("src") !== "/dal-lake-sleeve.webp") {
+          event.currentTarget.src = "/dal-lake-sleeve.webp";
         }
       }}
     />

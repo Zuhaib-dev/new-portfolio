@@ -25,7 +25,7 @@
     --input: 240 5.9% 90%;
     --ring: 240 5.9% 10%;
     --radius: 0.5rem;
-    --sans: "Inter Variable", system-ui, sans-serif;
+    --sans: var(--portfolio-sans), system-ui, sans-serif;
     --night-lake: #9cabff;
     --error-text: #ac2938;
     --night-error-text: #ff9f9f;
@@ -47,7 +47,7 @@
     --edge: clamp(16px, 4vw, 24px);
     --column: 42.5rem;
     --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-    --display: "Playfair Display Variable", Georgia, serif;
+    --display: var(--portfolio-display), Georgia, serif;
   }
 
   .dark {
@@ -192,6 +192,17 @@ body {
 .dark .lake-scene { background-image: url("/dal-lake.webp"); }
 .winter .ladakh { background-image: url("/ladakh-day.webp"); }
 .dark .winter .ladakh { background-image: url("/ladakh-night.webp"); }
+@media (max-width: 520px), (max-resolution: 1dppx) {
+  .lake-scene { background-image: url("/dal-lake-morning-compact.webp"); }
+  .dark .lake-scene { background-image: url("/dal-lake-compact.webp"); }
+  .winter .ladakh { background-image: url("/ladakh-day-compact.webp"); }
+  .dark .winter .ladakh { background-image: url("/ladakh-night-compact.webp"); }
+}
+/* Keep the previous scene available for crossfades after the first switch. */
+html:not([data-cover="dal-lake"]) .winter:not([data-switched]) .dal-lake,
+html[data-cover="dal-lake"] .winter:not([data-switched]) .ladakh {
+  background-image: none;
+}
 .winter .dal-lake { opacity: 0; }
 [data-cover="dal-lake"] .winter .dal-lake { opacity: 1; }
 .landscape.winter::after {

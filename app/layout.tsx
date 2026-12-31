@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next/types";
-import "@fontsource-variable/inter";
-import "@fontsource-variable/playfair-display/wght-italic.css";
+import localFont from "next/font/local";
 import "./globals.css";
 import "./portfolio.css";
 import { ThemeProvider } from "@/components/theme-provider";
@@ -20,6 +19,19 @@ import { Toaster } from "@/components/ui/toaster";
 import { portfolioImage } from "@/lib/social-image";
 import { WebMCPForm } from "@/components/webmcp-form";
 
+
+const sans = localFont({
+  src: "../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2",
+  weight: "100 900",
+  variable: "--portfolio-sans",
+});
+const display = localFont({
+  src: "../node_modules/@fontsource-variable/playfair-display/files/playfair-display-latin-wght-italic.woff2",
+  weight: "400 900",
+  style: "italic",
+  variable: "--portfolio-display",
+  adjustFontFallback: "Times New Roman",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://zuhaib-dev.vercel.app"),
@@ -120,10 +132,29 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html lang="en" className={`${sans.variable} ${display.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         {/* Restore the cover before the first paint, alongside the theme. */}
-        <script dangerouslySetInnerHTML={{ __html: `try{if(localStorage.getItem("portfolio-cover")==="dal-lake")document.documentElement.dataset.cover="dal-lake"}catch{}` }} />
+        <script dangerouslySetInnerHTML={{ __html: `
+          (() => {
+            let lake = false, theme = "dark";
+            try {
+              lake = localStorage.getItem("portfolio-cover") === "dal-lake";
+              theme = localStorage.getItem("theme") || theme;
+            } catch {}
+            if (lake) document.documentElement.dataset.cover = "dal-lake";
+            if (location.pathname !== "/") return;
+            const dark = theme === "dark" || (theme === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
+            const name = lake ? (dark ? "dal-lake" : "dal-lake-morning") : (dark ? "ladakh-night" : "ladakh-day");
+            const compact = matchMedia("(max-width: 520px), (max-resolution: 1dppx)").matches;
+            const link = document.createElement("link");
+            link.rel = "preload";
+            link.as = "image";
+            link.fetchPriority = "high";
+            link.href = "/" + name + (compact ? "-compact" : "") + ".webp";
+            document.head.appendChild(link);
+          })();
+        ` }} />
         <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-friendly content" />
         <link rel="alternate" type="text/markdown" href="/index.md" title="Markdown representation" />
 
@@ -291,7 +322,7 @@ export default function RootLayout({
           }}
         />
         {/* WebMCP Context Registration */}
-        <script src="/mcp-context.js"></script>
+        <script defer src="/mcp-context.js"></script>
       </head>
 
       <body className="min-h-screen">
@@ -311,8 +342,9 @@ export default function RootLayout({
             projects={projects.map(({slug, title, image, tags}) => ({slug, title, image, tags}))}
             articles={blogs.map(({slug, title, coverImage, tags}) => ({slug, title, image: coverImage, tags}))}
           />
+          <a className="skip-content" href="#main-content">Skip to main content</a>
           <Header />
-          <main id="main-content">
+          <main id="main-content" tabIndex={-1}>
             {children}
           </main>
           <footer className="site-footer">

@@ -47,3 +47,4 @@ export function preference<T extends string>(key: string, initial: T, options: r
 
 export const useScene = preference<Scene>("portfolio-cover", "ladakh", ["ladakh", "dal-lake"]);
 export const useSnow = preference("portfolio-snow", "on", ["on", "off"] as const);
+export const useShortcuts = preference("portfolio-shortcuts", "on", ["on", "off"] as const);

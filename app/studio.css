@@ -272,7 +272,7 @@
   .studio button:not(:disabled, .solid):hover {
     color: var(--lake);
   }
-  .studio .solid:not(:disabled):hover {
+  .studio .solid:not([aria-disabled="true"]):hover {
     background: color-mix(in srgb, hsl(var(--foreground)) 89%, hsl(var(--background)));
   }
 }
@@ -321,7 +321,7 @@
   outline: 2px solid var(--lake);
   outline-offset: 3px;
 }
-.studio .solid:disabled {
+.studio .solid[aria-disabled="true"] {
   cursor: progress;
   color: var(--ink);
   background: hsl(var(--muted));
@@ -335,5 +335,12 @@
   }
   .studio button:active {
     transform: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .studio button,
+  .studio-foot a {
+    min-height: 44px;
   }
 }

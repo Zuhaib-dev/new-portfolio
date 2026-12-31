@@ -1,12 +1,17 @@
 "use client";
 import { feedback } from "./sound-provider";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Check, Copy, Terminal } from "lucide-react";
 import type { Project } from "@/lib/projects-data";
 
 export function ProjectQuickstart({ slug, quickstart }: Pick<Project, "quickstart" | "slug">) {
-  const [copiedStep, setCopiedStep] = useState<number | null>(null);
+  const [result, setResult] = useState<{ index: number; success: boolean } | null>(null);
+  useEffect(() => {
+    if (!result?.success) return;
+    const timeout = window.setTimeout(() => setResult(null), 1800);
+    return () => window.clearTimeout(timeout);
+  }, [result]);
 
   if (!quickstart) return null;
 
@@ -14,11 +19,10 @@ export function ProjectQuickstart({ slug, quickstart }: Pick<Project, "quickstar
     try {
       await navigator.clipboard.writeText(code);
       feedback("copied");
-      setCopiedStep(index);
-      window.setTimeout(() => setCopiedStep(null), 1800);
+      setResult({ index, success: true });
     } catch {
       feedback("error");
-      setCopiedStep(null);
+      setResult({ index, success: false });
     }
   };
 
@@ -44,9 +48,12 @@ export function ProjectQuickstart({ slug, quickstart }: Pick<Project, "quickstar
         </div>
       </div>
 
+      <p role="status" className="sr-only">
+        {result?.success && `Copied step ${result.index + 1}.`}
+      </p>
       <ol className="divide-y divide-border/40">
         {quickstart.steps.map((step, index) => {
-          const copied = copiedStep === index;
+          const copied = result?.index === index && result.success;
           return (
             <li key={step.title} className="grid grid-cols-1 gap-4 py-6">
               <div>
@@ -67,7 +74,7 @@ export function ProjectQuickstart({ slug, quickstart }: Pick<Project, "quickstar
                   <button
                     type="button"
                     onClick={() => copyCode(step.code, index)}
-                    className="inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-xs text-white/75 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400"
+                    className="inline-flex min-h-10 items-center gap-1.5 rounded-md px-2 py-1 text-xs text-white/75 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400"
                     aria-label={copied ? "Copied code" : `Copy ${step.title}`}
                   >
                     {copied ? (
@@ -78,6 +85,11 @@ export function ProjectQuickstart({ slug, quickstart }: Pick<Project, "quickstar
                     {copied ? "Copied" : "Copy"}
                   </button>
                 </div>
+                {result?.index === index && !result.success && (
+                  <p role="alert" className="px-4 pt-3 text-sm text-white">
+                    Copy failed. Select the code below to copy it manually.
+                  </p>
+                )}
                 <pre className="max-w-full overflow-x-auto p-4 text-xs leading-relaxed text-slate-200 whitespace-pre-wrap [overflow-wrap:anywhere]">
                   <code>{step.code}</code>
                 </pre>
