@@ -1,5 +1,4 @@
 "use client";
-import { track } from "@/lib/analytics";
 
 import { useCallback } from "react";
 import { flushSync } from "react-dom";
@@ -33,7 +32,6 @@ export function useThemeSwitch() {
 
   return useCallback(() => {
     const target = nextTheme();
-    track("theme_changed", { theme: target });
     const root = document.documentElement;
     if (active) {
       // A second tap wins even if the first snapshot is still being prepared.

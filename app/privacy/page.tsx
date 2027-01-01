@@ -3,23 +3,20 @@ export default function PrivacyPolicy() {
     <div className="archive journal">
       <h1 className="text-4xl font-bold tracking-tight">Privacy Policy</h1>
       <div className="privacy-copy">
-        <h2>Optional analytics</h2>
+        <h2>Site analytics</h2>
         <p>
-          If you choose Allow, I use PostHog to see which pages people visit, how they find
-          the site and which projects lead to enquiries. PostHog uses browser storage to
-          recognize repeat visits and groups activity by device, browser and approximate location.
-          I also measure actions like résumé clicks and how far readers scroll through a post.
+          I use Microsoft Clarity to see how visitors navigate the site, where they click and
+          how far they scroll. Clarity can create heatmaps and masked recordings of page
+          interactions. I mask contact forms and command searches and request that Clarity
+          keep analytics and advertising cookies off.
         </p>
         <p>
-          PostHog can create click maps and play back a reconstruction of a visit. I mask
-          input values and exclude contact forms and command searches from recordings.
-          After a successful enquiry, I send a confirmation event with random visitor and
-          session IDs. Your name, email and message stay out of that event.
-        </p>
-        <p>
-          You can change your choice at the bottom of this page. Declining stops future
-          PostHog tracking in this browser. I also respect Do Not Track and Global Privacy
-          Control for PostHog.
+          I skip Clarity if you previously declined analytics in this browser or if your
+          browser sends a Do Not Track or Global Privacy Control signal. You can read more
+          in the{" "}
+          <a className="underline" href="https://privacy.microsoft.com/privacystatement">
+            Microsoft Privacy Statement
+          </a>.
         </p>
         <h2>Site reliability and visits</h2>
         <p>

@@ -1,5 +1,4 @@
 "use client";
-import { track } from "@/lib/analytics";
 import { useEffect, useRef, useState } from "react";
 import { EventEmitter, EventStore, createDiagnosticReport, type TraceEvent } from "@traceora/core";
 import {
@@ -99,7 +98,6 @@ export function Checkout() {
         metadata: { status: res.status },
       });
       setResult(data.booked ? "booked" : "sold");
-      track("lab_checkout", { result: data.booked ? "booked" : "sold_out" });
       feedback(data.booked ? "success" : "error");
       setDetail(2);
     } catch {
@@ -129,7 +127,6 @@ export function Checkout() {
     a.href = href;
     a.download = "dal-lake-" + events[0].traceId + ".json";
     a.click();
-    track("lab_report_downloaded");
     setTimeout(() => URL.revokeObjectURL(href), 1000);
     feedback("copied");
   }

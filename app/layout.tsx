@@ -8,7 +8,7 @@ import Header from "@/components/header";
 import { CommandMenu } from "@/components/command-menu";
 import { projects } from "@/lib/projects-data";
 import { blogs } from "@/lib/blogs";
-import { AnalyticsChoice } from "@/components/analytics-choice";
+import Script from "next/script";
 import DeferredUI from "@/components/deferred-ui";
 import SoundProvider from "@/components/sound-provider";
 import Link from "next/link";
@@ -344,7 +344,6 @@ export default function RootLayout({
           <main id="main-content" tabIndex={-1}>
             {children}
           </main>
-          <AnalyticsChoice />
           <footer className="site-footer">
             <span>© {new Date().getFullYear()} Zuhaib Rashid</span>
             <Link href="/privacy">Privacy</Link>
@@ -362,6 +361,25 @@ export default function RootLayout({
           <DeferredUI />
           <Toaster />
         </ThemeProvider>
+        {process.env.NODE_ENV === "production" && process.env.VERCEL_ENV === "production" && (
+          <Script id="microsoft-clarity" strategy="lazyOnload">
+            {`(function (w, d) {
+              if (w.navigator.doNotTrack === "1" || w.navigator.globalPrivacyControl) return;
+              try {
+                if (w.localStorage.getItem("portfolio:analytics:v1") === "decline") return;
+              } catch { return; }
+
+              w.clarity = w.clarity || function () {
+                (w.clarity.q = w.clarity.q || []).push(arguments);
+              };
+              w.clarity("consentv2", { ad_Storage: "denied", analytics_Storage: "denied" });
+              var script = d.createElement("script");
+              script.async = true;
+              script.src = "https://www.clarity.ms/tag/tpjufkrsmw";
+              d.head.appendChild(script);
+            })(window, document);`}
+          </Script>
+        )}
       </body>
     </html>
   );

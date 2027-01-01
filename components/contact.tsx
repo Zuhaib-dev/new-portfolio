@@ -1,5 +1,4 @@
 "use client";
-import { enquiryHeaders, track } from "@/lib/analytics";
 import { feedback } from "./sound-provider";
 
 import { Input } from "@/components/ui/input";
@@ -21,7 +20,6 @@ function CopyAddress() {
         clearTimeout(timer.current);
         try {
           await navigator.clipboard.writeText(email);
-          track("email_copied");
           feedback("copied");
           setResult("Copied");
         } catch {
@@ -79,7 +77,7 @@ export default function Contact({
     try {
       const response = await fetch("/api/send-email", {
         method: "POST",
-        headers: { "Content-Type": "application/json", ...enquiryHeaders() },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify(brief ? { ...formData, subject: brief.subject } : formData),
       });
       const data = await response.json().catch(() => null);
@@ -134,7 +132,7 @@ export default function Contact({
           </button>
         </div>
       ) : (
-        <form className="ph-no-capture" onSubmit={handleSubmit} aria-busy={isSubmitting}>
+        <form data-clarity-mask="true" onSubmit={handleSubmit} aria-busy={isSubmitting}>
           <fieldset disabled={isSubmitting}>
             <input
               type="text"

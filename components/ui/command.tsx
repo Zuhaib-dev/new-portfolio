@@ -44,7 +44,7 @@ const CommandDialog = ({ children, ...props }: DialogPrimitive.DialogProps) => (
   <Dialog {...props}>
     <DialogPrimitive.Portal>
       <DialogPrimitive.Overlay className="palette-backdrop" />
-      <DialogPrimitive.Content className="palette">
+      <DialogPrimitive.Content data-clarity-mask="true" className="palette">
         <DialogTitle className="sr-only">Search Zuhaib’s portfolio</DialogTitle>
         <DialogDescription className="sr-only">
           Find a page, project, article or action. Move with the arrow keys and select with Enter.

@@ -1,5 +1,4 @@
 "use client";
-import { track } from "@/lib/analytics";
 import { feedback } from "./sound-provider";
 
 import Link from "next/link";
@@ -22,7 +21,6 @@ function CopyButton({ value, label }: { value: string; label: string }) {
   async function copy() {
     try {
       await navigator.clipboard.writeText(value);
-      track(value === email ? "email_copied" : "cli_copied");
       feedback("copied");
       setStatus("Copied");
     } catch {

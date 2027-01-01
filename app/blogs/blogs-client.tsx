@@ -62,7 +62,7 @@ export default function BlogsClient({ blogs }: { blogs: Post[] }) {
           </button>
         </div>
       </div>
-      <div className="post-filters">
+      <div data-clarity-mask="true" className="post-filters">
         <label>
           <Search size={16} />
           <input

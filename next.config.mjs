@@ -1,13 +1,8 @@
 import { withSentryConfig } from "@sentry/nextjs/config";
 
-const posthogHost = process.env.NEXT_PUBLIC_POSTHOG_HOST;
-const region = posthogHost === "https://eu.i.posthog.com" ? "eu" : "us";
-const posthogAssets = "https://" + region + "-assets.i.posthog.com";
-
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   devIndicators: false,
-  env: { NEXT_PUBLIC_ANALYTICS_ENV: process.env.VERCEL_ENV || "development" },
   outputFileTracingIncludes: {
     "/api/mcp": ["./public/llms.txt", "./public/agents.md", "./public/openapi.json"],
     "/api/mcp/message": ["./public/llms.txt", "./public/agents.md", "./public/openapi.json"],
@@ -66,11 +61,11 @@ const nextConfig = {
             key: 'Content-Security-Policy',
             value: `
               default-src 'self';
-              script-src 'self' 'unsafe-inline'${process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""} https://vercel.live ${posthogAssets};
+              script-src 'self' 'unsafe-inline'${process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""} https://vercel.live https://www.clarity.ms https://scripts.clarity.ms;
               style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
-              img-src 'self' https://i.scdn.co https://image-cdn-ak.spotifycdn.com https://image-cdn-fa.spotifycdn.com blob: data: https://github-readme-stats.vercel.app https://github-readme-streak-stats.herokuapp.com https://github-readme-activity-graph.vercel.app https://github-profile-trophy.vercel.app https://rydexx.netlify.app;
+              img-src 'self' https://*.clarity.ms https://c.bing.com https://i.scdn.co https://image-cdn-ak.spotifycdn.com https://image-cdn-fa.spotifycdn.com blob: data: https://github-readme-stats.vercel.app https://github-readme-streak-stats.herokuapp.com https://github-readme-activity-graph.vercel.app https://github-profile-trophy.vercel.app https://rydexx.netlify.app;
               font-src 'self' https://fonts.gstatic.com;
-              connect-src 'self' ${posthogAssets} https://${region}.i.posthog.com https://sentry.io https://*.sentry.io https://*.ingest.us.sentry.io https://github-readme-activity-graph.vercel.app https://github-contributions-api.jogruber.de;
+              connect-src 'self' https://*.clarity.ms https://c.bing.com https://sentry.io https://*.sentry.io https://*.ingest.us.sentry.io https://github-readme-activity-graph.vercel.app https://github-contributions-api.jogruber.de;
               worker-src 'self' blob:;
               object-src 'none';
               frame-src 'self' https://drive.google.com;

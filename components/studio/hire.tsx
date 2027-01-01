@@ -1,5 +1,4 @@
 "use client";
-import { track } from "@/lib/analytics";
 
 import Image from "next/image";
 import Link from "next/link";
@@ -204,7 +203,6 @@ export function Hire() {
               onClick={() => {
                 if (i !== active) {
                   select(i);
-                  track("hire_option_selected", { option: label });
                   feedback("select");
                 }
               }}

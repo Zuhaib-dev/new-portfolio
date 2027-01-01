@@ -1,5 +1,4 @@
 "use client";
-import { track } from "@/lib/analytics";
 
 import { Volume2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
@@ -39,7 +38,6 @@ export default function NamePronunciation() {
     if (clip.error) clip.load();
     try {
       await clip.play();
-      track("pronunciation_played");
     } catch (error) {
       if (error instanceof DOMException && error.name === "AbortError") return;
       setState("error");

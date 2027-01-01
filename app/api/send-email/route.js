@@ -1,5 +1,4 @@
-import { after, NextResponse } from "next/server";
-import { analyticsProject, enquiryEvent } from "@/lib/analytics-config";
+import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 import { contactSchema, deliverContact } from "@/lib/mail/contact";
 import { getClientIp, rateLimit } from "@/lib/rate-limit";
@@ -49,23 +48,6 @@ export async function POST(request) {
       transport.sendMail(mail),
     );
     if (!confirmed) console.warn("Contact message accepted, but the confirmation email failed.");
-    const event = enquiryEvent(request.headers);
-    if (analyticsProject && event) {
-      after(async () => {
-        try {
-          const response = await fetch(analyticsProject.host + "/i/v0/e/", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ api_key: analyticsProject.token, ...event }),
-            signal: AbortSignal.timeout(3000),
-            redirect: "error",
-          });
-          if (!response.ok) console.warn("Analytics delivery failed", response.status);
-        } catch {
-          console.warn("Analytics delivery unavailable");
-        }
-      });
-    }
     return received();
   } catch (error) {
     // Transport errors may contain addresses and message text. Only log a diagnostic code.
