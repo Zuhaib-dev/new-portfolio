@@ -139,7 +139,7 @@ export function ProjectCard({
         {links.map(
           ({ href, label, Icon }) =>
             href && (
-              <a key={label} href={href} target="_blank" rel="noreferrer">
+              <a key={label} data-destination={label} href={href} target="_blank" rel="noreferrer">
                 <Icon size={14} aria-hidden />
                 {label}
               </a>

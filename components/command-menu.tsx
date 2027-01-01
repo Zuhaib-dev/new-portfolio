@@ -1,4 +1,5 @@
 "use client";
+import { track } from "@/lib/analytics";
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
@@ -137,6 +138,7 @@ function PaletteResults({ projects, articles, close }: SearchIndex & { close: ()
     });
   };
   const go = (href: string) => {
+    track("command_selected", { destination: href });
     feedback("collapse");
     close();
     router.push(href);
@@ -201,6 +203,7 @@ function PaletteResults({ projects, articles, close }: SearchIndex & { close: ()
                       if (key === scene) return;
                       feedback("select");
                       setScene(key);
+                      track("cover_changed", { cover: key });
                     }}
                   >
                     <Image
@@ -401,6 +404,7 @@ export function CommandMenu(index: SearchIndex) {
   const [open, setOpen] = useState(false);
   const changeOpen = useCallback((value: boolean) => {
     feedback(value ? "expand" : "collapse");
+    if (value) track("command_menu_opened");
     setOpen(value);
   }, []);
   const router = useRouter();
@@ -438,6 +442,7 @@ export function CommandMenu(index: SearchIndex) {
       }
       const page = navigation.find((item) => item.key === key);
       if (page) {
+        track("shortcut_used", { destination: page.href });
         if (page.href.includes("#")) feedback("section");
         router.push(page.href);
       }

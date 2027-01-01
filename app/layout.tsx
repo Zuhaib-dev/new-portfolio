@@ -8,12 +8,10 @@ import Header from "@/components/header";
 import { CommandMenu } from "@/components/command-menu";
 import { projects } from "@/lib/projects-data";
 import { blogs } from "@/lib/blogs";
-import { Analytics } from "@vercel/analytics/next";
-import Script from "next/script";
+import { AnalyticsChoice } from "@/components/analytics-choice";
 import DeferredUI from "@/components/deferred-ui";
 import SoundProvider from "@/components/sound-provider";
 import Link from "next/link";
-import { GoogleTagManager } from "@next/third-parties/google";
 import { Toaster } from "@/components/ui/toaster";
 
 import { portfolioImage } from "@/lib/social-image";
@@ -337,7 +335,6 @@ export default function RootLayout({
         >
           <SoundProvider />
           <PortfolioApp />
-          {process.env.NODE_ENV === "production" && <Analytics />}
           <CommandMenu
             projects={projects.map(({slug, title, image, tags}) => ({slug, title, image, tags}))}
             articles={blogs.map(({slug, title, coverImage, tags}) => ({slug, title, image: coverImage, tags}))}
@@ -347,6 +344,7 @@ export default function RootLayout({
           <main id="main-content" tabIndex={-1}>
             {children}
           </main>
+          <AnalyticsChoice />
           <footer className="site-footer">
             <span>© {new Date().getFullYear()} Zuhaib Rashid</span>
             <Link href="/privacy">Privacy</Link>
@@ -364,23 +362,6 @@ export default function RootLayout({
           <DeferredUI />
           <Toaster />
         </ThemeProvider>
-
-        {process.env.NODE_ENV === "production" && (
-          <>
-            <Script
-              id="microsoft-clarity"
-              strategy="lazyOnload"
-              dangerouslySetInnerHTML={{
-                __html: `(function(c,l,a,r,i,t,y){
-                  c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-                  t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-                  y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-                })(window, document, "clarity", "script", "tpjufkrsmw");`,
-              }}
-            />
-            <GoogleTagManager gtmId="GTM-W2WHDB77" />
-          </>
-        )}
       </body>
     </html>
   );

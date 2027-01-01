@@ -93,9 +93,10 @@ export default async function ProjectCaseStudy({ params }: Props) {
             {project.weeklyDownloads || project.label}
           </p>
         )}
-        <div className="my-5 flex flex-wrap gap-2">
+        <div data-project={slug} className="my-5 flex flex-wrap gap-2">
           {project.githubUrl && (
             <a
+              data-destination="GitHub"
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
@@ -107,6 +108,7 @@ export default async function ProjectCaseStudy({ params }: Props) {
           )}
           {project.demoUrl && (
             <a
+              data-destination="Live demo"
               href={project.demoUrl}
               target="_blank"
               rel="noopener noreferrer"
@@ -118,6 +120,7 @@ export default async function ProjectCaseStudy({ params }: Props) {
           )}
           {project.npmUrl && (
             <a
+              data-destination="npm"
               href={project.npmUrl}
               target="_blank"
               rel="noopener noreferrer"

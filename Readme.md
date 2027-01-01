@@ -165,7 +165,7 @@ I'm currently open to **freelance projects** and **full-time opportunities** —
 | **🧈 Smooth Scroll** | Butter-smooth scrolling powered by Lenis |
 | **📈 SEO & Semantic Web** | Open Graph, Twitter Cards, BreadcrumbList, FAQPage, Service JSON-LD schemas |
 | **🛡️ Security Headers** | CSP, RFC 8288 Link headers, IETF `RateLimit-*` & `Idempotency-Key` headers |
-| **📊 Analytics** | Vercel Analytics + Microsoft Clarity integration |
+| **📊 Analytics** | PostHog analytics with opt-in session replay |
 
 ---
 
@@ -183,7 +183,7 @@ I'm currently open to **freelance projects** and **full-time opportunities** —
 | **Forms** | React Hook Form + Zod validation |
 | **Email** | Nodemailer (API route) |
 | **Integrations** | Spotify API, GitHub API, WebMCP |
-| **Analytics** | Vercel Analytics, Microsoft Clarity |
+| **Analytics** | PostHog, Sentry, CountAPI |
 | **PWA** | Web App Manifest and a native service worker |
 | **Code Highlighting** | Shiki |
 | **Deployment** | Vercel |
@@ -312,6 +312,16 @@ This project is licensed under the **MIT License** — see the [LICENSE](LICENSE
   <br />
   © 2026 All rights reserved.
 </p>
+
+## Portfolio analytics
+
+Set `NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN` to the public project token (`phc_…`) and `NEXT_PUBLIC_POSTHOG_HOST` to the region's ingestion URL (`https://us.i.posthog.com` for US Cloud). Add both to Vercel Production and redeploy. Never use a personal API key. PostHog loads only on production builds with `VERCEL_ENV=production` and visitor opt-in. Change the choice on `/privacy`. Development and preview builds are excluded.
+
+Use PostHog Web Analytics for referrers, page views, devices and time on page. Enable session replay and add the production site URLs in Heatmaps. Sentry handles exceptions and performance, with replay off. The public visit counter remains independent.
+
+- For a hiring funnel, use `$pageview` filtered by pathname (for example `/projects/traceora`), then `$pageview` on `/hire`, then `enquiry_sent`. The last event comes from the server after mail acceptance. It excludes the enquiry contents.
+- Compare `resume_download_clicked`, `resume_opened`, `email_clicked` and `email_copied` separately. A click does not prove a completed download or a delivered email.
+- Break down `project_link_clicked` by project and destination. Use `article_progress` with percent 100 to estimate end-of-article reach. Use `lab_checkout` and `playground_copied` to measure hands-on use.
 
 ## Listening widget
 

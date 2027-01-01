@@ -1,4 +1,5 @@
 "use client";
+import { track } from "@/lib/analytics";
 import { useEffect, useRef, useState } from "react";
 import { Check, Code2, Copy, Flower2, Link2, RotateCcw, RotateCw, Ticket } from "lucide-react";
 import { LakeTicket } from "./examples/ticket";
@@ -54,6 +55,7 @@ export function Playground({ sources }: { sources: Record<Example, string> }) {
     history.replaceState(history.state, "", url);
   }
   function choose(item: Example) {
+    if (item !== kind) track("playground_selected", { component: item });
     update(item, defaults);
     setReplay((n) => n + 1);
     feedback("select");
@@ -67,6 +69,7 @@ export function Playground({ sources }: { sources: Record<Example, string> }) {
     try {
       await navigator.clipboard.writeText(value);
       setCopied(label);
+      track("playground_copied", { component: kind, type: label });
       setFallback("");
       feedback("copied");
       timer.current = setTimeout(() => setCopied(""), 1900);

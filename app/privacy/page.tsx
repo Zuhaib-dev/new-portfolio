@@ -3,23 +3,30 @@ export default function PrivacyPolicy() {
     <div className="archive journal">
       <h1 className="text-4xl font-bold tracking-tight">Privacy Policy</h1>
       <div className="privacy-copy">
-        <p className="text-muted-foreground">Last updated: December 2026</p>
-
-        <h2 className="mt-8 mb-4">Overview</h2>
-        <p className="text-muted-foreground leading-relaxed">
-          Welcome to zuhaibrashid.com. I respect your privacy and am committed to protecting any
-          personal data you may share with me. This policy outlines what data is collected and how
-          it is used.
+        <h2>Optional analytics</h2>
+        <p>
+          If you choose Allow, I use PostHog to see which pages people visit, how they find
+          the site and which projects lead to enquiries. PostHog uses browser storage to
+          recognize repeat visits and groups activity by device, browser and approximate location.
+          I also measure actions like résumé clicks and how far readers scroll through a post.
         </p>
-
-        <h2 className="mt-8 mb-4">Information Collection and Use</h2>
-        <p className="text-muted-foreground leading-relaxed">
-          This website may collect basic analytics data (like page views and visitor counts) to
-          improve user experience. We use tools such as Vercel Analytics and Microsoft Clarity,
-          which may collect anonymous usage data.
+        <p>
+          PostHog can create click maps and play back a reconstruction of a visit. I mask
+          input values and exclude contact forms and command searches from recordings.
+          After a successful enquiry, I send a confirmation event with random visitor and
+          session IDs. Your name, email and message stay out of that event.
         </p>
-
-        <h2 className="mt-8 mb-4">Third-Party Services</h2>
+        <p>
+          You can change your choice at the bottom of this page. Declining stops future
+          PostHog tracking in this browser. I also respect Do Not Track and Global Privacy
+          Control for PostHog.
+        </p>
+        <h2>Site reliability and visits</h2>
+        <p>
+          Separately, I use Sentry to diagnose errors and slow requests. It can receive
+          technical details such as the affected page, browser and error stack. Sentry session
+          recordings are off.
+        </p>
         <p className="text-muted-foreground leading-relaxed">
           We count a homepage visit once per browser tab session using a session storage flag.
           Our server sends CountAPI a shared counter name. It does not forward your IP address,
